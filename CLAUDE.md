@@ -22,12 +22,14 @@ Doc-split zoals de zusters: `README.md` (wat, hoe bouwen), dit bestand (regels),
   `build/` en draagt `"demo": true`; fixtures in `test/fixtures/` zijn gemarkeerd als verzonnen.
 - **Per station alleen gemeten prijzen.** Het CBS-gemiddelde is een aparte, gelabelde
   referentielijn; schaal nooit een landelijke reeks naar een station toe.
-- **Voor de bronnen is nog geen toestemming.** Het ANWB-antwoord bevat een copyright-veld dat
-  herpubliceren verbiedt zonder schriftelijke toestemming, en brandstof-zoeker.nl (de kandidaat voor
-  terugvullen) weert AI-crawlers in `robots.txt`. Haal van geen van beide data op en zet de
-  verzamelaar niet live voordat de eigenaar daarover besloten heeft (`todo.md`, bovenaan).
-- **De vorm van de bronnen is maar deels geverifieerd.** De parser voor de ANWB en het CBS is
-  geschreven tegen andermans broncode en nooit tegen een echt antwoord gedraaid.
+- **De toestemming voor de bronnen regelt de eigenaar zelf** (besluit 2026-12-02): het ANWB-antwoord
+  bevat een copyright-veld dat herpubliceren verbiedt zonder schriftelijke toestemming. De
+  verzamelaar draait op zijn verzoek; breid het ophalen niet uit (vaker, meer velden, andere
+  eindpunten) zonder het te vragen. Van brandstof-zoeker.nl zijn alleen drie pagina's opgehaald als
+  proef; in bulk terugvullen gebeurt pas als de eigenaar daarom vraagt.
+- **De bronnen zijn op 2026-12-02 vanaf een GitHub-runner gecontroleerd**: de ANWB-parser en de
+  CBS-parser kloppen met het echte antwoord (zie `plan.md` → Proef). Verandert een bron van vorm,
+  dan wordt de verzamelaar rood in plaats van onzin te schrijven; laat dat zo.
 - **De bundel staat in `index.html`**, niet in een los `app.js` (zie `design.md`). `scripts/build.mjs`
   controleert dat het invoegen en de stempel in `sw.js` gelukt zijn.
 - **Niet-code mag direct naar `main`; code gaat via een branch.**

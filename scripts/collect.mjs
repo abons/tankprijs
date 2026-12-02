@@ -24,7 +24,7 @@ const ANWB_URL =
   "https://api.anwb.nl/routing/points-of-interest/v3/all?type-filter=FUEL_STATION&bounding-box-filter=50.7,3.3,53.6,7.3";
 const CBS_URL = "https://opendata.cbs.nl/ODataApi/odata/80416ned/TypedDataSet";
 // Neutraal: wat het is, geen naam, e-mail of repo-eigenaar.
-const HEADERS = { Accept: "application/json", "User-Agent": "tankprijs-verzamelaar/1.0" };
+const HEADERS = { Accept: "application/json", "User-Agent": "Mozilla/5.0 (compatible; fuel-price-collector/1.0)" };
 const TIMEOUT_MS = 60_000;
 
 const { values: opt } = parseArgs({

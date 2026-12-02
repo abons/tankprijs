@@ -151,6 +151,31 @@ Geen historie, open API, tijdlijn of wetsvoorstel genoemd; geen kabinetsreactie 
 Wordt er teruggevuld, dan zijn die punten waarnemingen uit een andere bron: markeer ze zo in de
 data en schaal nooit een landelijke reeks naar een station toe.
 
+### Proef vanaf een GitHub-runner (2026-12-02, gemeten)
+
+Een eenmalige workflow op de branch `probe` (`scripts/probe.mjs`) haalde de bronnen op.
+
+- **ANWB**: 200 in 1,3 s, 9,8 MB, zonder sleutel. 7454 rijen, waarvan 3878 in Nederland (de rest
+  België en Duitsland, met id's die met `xavvy_` beginnen; Nederland is `appitup_<nummer>`).
+  `value` is euro per liter (bijvoorbeeld 2.099); er komen prijzen van 0 voor. De parser gaf
+  3878 stations, 3859 met een prijs, 12.469 prijzen, 257 overgeslagen en geen onbruikbare rijen;
+  het vangnet sloeg niet aan. Velden per station: `id`, `coordinates`, `title`, `address`, `type`,
+  `prices` (met `fuelName`, `fuelType`, `value`, `currency`, `priceTier`), `openingHours`,
+  `shopOpeningHours`. Het antwoord heeft een veld `copyright`.
+- **CBS**: 200, 7632 dagen vanaf 2006-01-01, kolommen `Perioden` (`20261123`), `BenzineEuro95_1`,
+  `Diesel_2`, `Lpg_3` in euro per liter. De laatste dag was 23 november: negen dagen achter.
+- **brandstof-zoeker.nl**: drie stationspagina's gaven 200 (±54 kB elk, geen blokkade voor een
+  runner). De grafiekdata staat inline als `myChart_<brandstof>.labels = [...]` en
+  `.datasets = [[prijzen],[adviesprijs]]`. Per station 294 à 295 punten van 2025-12-02 t/m
+  2026-12-02, met bij alle drie dezelfde gaten (29-05 t/m 05-06, tot 07/08-06, en 24-08 t/m 28-10).
+  De prijs verandert op ±195 van de 294 dagen: het zijn echte dagwaarden. De pagina bevat ook
+  postcode en coördinaten.
+- **Dezelfde data als de ANWB? Zelfde prijzen, niet dezelfde stroom.** Bij BP Cartesiusweg
+  (Utrecht) waren Euro 95, diesel en LPG om 13:05 exact gelijk aan de ANWB. Bij TinQ Atoomweg
+  (Utrecht) en TinQ Bornholmstraat (Groningen) gaf de ANWB voor alle drie de brandstoffen precies
+  de prijs die brandstof-zoeker voor **gisteren** toont; brandstof-zoeker stond al 1 à 2 cent
+  lager. De ANWB loopt daar dus een prijswijziging achter. Drie stations is een kleine steekproef.
+
 ## Architectuur
 
 ```

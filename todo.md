@@ -3,37 +3,25 @@
 Alleen wat nog open is. De keuzes staan in `design.md`, de achtergrond in `plan.md`. De PWA is
 gebouwd en met demodata gecontroleerd; de Android-kant heeft een eigen lijst in `android/todo.md`.
 
-## Eerst: toestemming voor de bronnen (besluiten van de eigenaar, blokkeren livegang)
+## Toestemming voor de bronnen (de eigenaar regelt dit zelf)
 
-- [ ] **ANWB.** Het antwoord van het eindpunt bevat zelf een copyright-veld dat kopiëren,
-      herpubliceren en verspreiden verbiedt zonder schriftelijke toestemming van de ANWB (gezien in
-      de lokale sessie, 2026-12-02). De verzamelaar committen naar een publieke repo en publiceren
-      op Pages valt daaronder. Kiezen: schriftelijke toestemming vragen, een andere bron voor de
-      actuele prijs zoeken, of de app alleen voor eigen gebruik houden (private repo, geen
-      publieke Pages). **Tot dit besluit de branch `pwa` niet naar `main`: die push start de
-      dagelijkse verzamelaar.**
-- [ ] **brandstof-zoeker.nl (N-ovate BV)** voor het terugvullen van een jaar historie: de data
-      staat er (zie `plan.md` → Bronnenonderzoek), maar er zijn geen voorwaarden gepubliceerd en
-      `robots.txt` weert AI-crawlers. Toestemming of een export vragen; zonder ja niet ophalen.
+- [ ] **ANWB**: schriftelijke toestemming vragen. Het antwoord bevat een copyright-veld dat
+      kopiëren, herpubliceren en verspreiden zonder die toestemming verbiedt. De verzamelaar draait
+      intussen op verzoek van de eigenaar.
+- [ ] **brandstof-zoeker.nl (N-ovate BV)**: toestemming of een export vragen voor het terugvullen
+      van een jaar historie. `robots.txt` weert AI-crawlers; er zijn geen voorwaarden gepubliceerd.
 
-## Vóór livegang: bronnen verifiëren
+## Bronnen (gecontroleerd op 2026-12-02, zie `plan.md` → Proef)
 
-- [ ] `npm run collect` één keer lokaal draaien tegen de echte ANWB en het dagbestand bekijken.
-      Bekend uit de lokale sessie: het eindpunt werkt zonder sleutel, id's hebben de vorm
-      `appitup_3553`, er is geen tijdstempel per prijs. Nog vastleggen: de eenheid van `value`, het
-      aantal stations met een prijs, en of `src/core/anwb.ts` het copyright-veld en de rest van de
-      echte vorm goed verwerkt.
-- [ ] De drempels van het vangnet in `src/core/anwb.ts` ijken op het echte aantal (nu een gok:
-      minstens 1000 stations met een prijs bij de eerste run; App-it-up noemt 3750 stations).
-- [ ] Eén echt, ingekort ANWB-antwoord als fixture naast de verzonnen fixture zetten, alleen als de
-      toestemming dat toelaat.
-- [ ] Veldnamen en periodeformaat van CBS-tabel 80416ned controleren
-      (`https://opendata.cbs.nl/ODataApi/odata/80416ned/TypedDataSet`); `src/core/cbs.ts` zoekt de
-      kolommen op naam.
+- [ ] Eén keer nagaan of ANWB-id's over dagen gelijk blijven (twee dagbestanden naast elkaar leggen).
+- [ ] De ANWB liep bij twee van de drie vergeleken stations een prijswijziging achter op
+      brandstof-zoeker. Na een paar weken bekijken hoe vaak de dagmeting een dag naijlt.
 
 ## Livegang
 
-- [ ] De branch `pwa` naar `main` (review door de eigenaar); de push start de workflow.
+- [ ] De branch `pwa` naar `main` zetten (de cloudsessie mocht dat niet zelf); de push start de
+      deploy. Daarna de workflow `pages` één keer met de hand starten (Actions → pages → Run
+      workflow) voor de eerste meting, anders komt die pas om 10:37 UTC.
 - [ ] Eerste run bekijken: komt er een commit in `data/`, slaagt de deploy, staat de app op
       `https://abons.github.io/tankprijs/`? Mag de bot naar `main` pushen (Settings → Actions →
       General → Workflow permissions)?

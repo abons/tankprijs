@@ -3,8 +3,9 @@
 Een kleine app die snel opent en voor de tankstations in je buurt twee dingen toont: de **huidige
 prijs** van je brandstof en het **prijsverloop over een jaar**, als grafiek per station.
 
-**Status (2026-12-02):** de PWA is gebouwd en met demodata in een browser gecontroleerd, maar nog
-**niet live** en nog **nooit tegen echte data gedraaid**. De Android-app staat als voorwerk in
+**Status (2026-12-02):** de PWA is gebouwd en de bronnen zijn vanaf GitHub gecontroleerd, maar de
+app is nog **niet live**: dat gebeurt zodra de branch `pwa` op `main` staat. Daarna staat hij op
+https://abons.github.io/tankprijs/ en groeit de historie per station vanaf die dag. De Android-app staat als voorwerk in
 `android/` en is nog niet gebouwd. Wat open staat, staat in [`todo.md`](todo.md).
 
 ## Wat het is
@@ -24,7 +25,7 @@ prijs** van je brandstof en het **prijsverloop over een jaar**, als grafiek per 
 - De historie groeit vanaf de eerste dag; tot die tijd toont de grafiek het landelijke
   daggemiddelde van het CBS als referentielijn.
 - De ANWB-bron is geen officiële open API: het antwoord verbiedt herpubliceren zonder schriftelijke
-  toestemming. Zolang die er niet is, gaat de verzamelaar niet live (zie `todo.md`).
+  toestemming. Die vraagt de eigenaar zelf aan.
 
 ## Bouwen
 
