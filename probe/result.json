@@ -1,0 +1,756 @@
+{
+ "at": "2026-12-02T12:05:07.922Z",
+ "anwb": {
+  "http": {
+   "status": 200,
+   "ms": 1253,
+   "bytes": 9830306,
+   "type": "application/json",
+   "server": null
+  },
+  "topKeys": [
+   "value",
+   "appliedFilters",
+   "totalResults",
+   "filterConfiguration",
+   "copyright"
+  ],
+  "top_copyright": "This website is owned by ANWB. The intellectual property rights, including the copyrights, in the material contained in this website and any ANWB trademarks and brands included in that material belong to ANWB and/or its licensors and/or its suppliers. No material, information, software, products or services obtained from this website may be modified, copied, licensed, reproduced, republished, sold, distributed, researched, recovered or otherwise disposed in any form, without the prior written approval of ANWB.",
+  "rows": 7454,
+  "firstRowKeys": [
+   "id",
+   "coordinates",
+   "title",
+   "address",
+   "type",
+   "prices",
+   "openingHours",
+   "shopOpeningHours"
+  ],
+  "firstRow": {
+   "id": "appitup_367",
+   "coordinates": {
+    "latitude": 51.31459,
+    "longitude": 3.36059
+   },
+   "title": "Tankstation",
+   "address": {
+    "streetAddress": "Rondweg 5",
+    "postalCode": "4524KC",
+    "city": "Sluis",
+    "country": "Nederland",
+    "iso3CountryCode": "NLD"
+   },
+   "type": "FUEL_STATION",
+   "prices": [
+    {
+     "fuelName": "Euro 95 (E10)",
+     "fuelType": "EURO95",
+     "value": 2.099,
+     "currency": "EUR",
+     "priceTier": {
+      "max": 3,
+      "value": 3
+     }
+    },
+    {
+     "fuelName": "Diesel (B7)",
+     "fuelType": "DIESEL",
+     "value": 2.109,
+     "currency": "EUR",
+     "priceTier": {
+      "max": 3,
+      "value": 1
+     }
+    }
+   ],
+   "openingHours": [
+    {
+     "dayOfWeek": [
+      "MONDAY",
+      "TUESDAY",
+      "WEDNESDAY",
+      "THURSDAY",
+      "FRIDAY",
+      "SATURDAY",
+      "SUNDAY"
+     ],
+     "opens": "00:00",
+     "closes": "24:00"
+    }
+   ],
+   "shopOpeningHours": null
+  },
+  "firstRowWithPrices": {
+   "id": "appitup_367",
+   "coordinates": {
+    "latitude": 51.31459,
+    "longitude": 3.36059
+   },
+   "title": "Tankstation",
+   "address": {
+    "streetAddress": "Rondweg 5",
+    "postalCode": "4524KC",
+    "city": "Sluis",
+    "country": "Nederland",
+    "iso3CountryCode": "NLD"
+   },
+   "type": "FUEL_STATION",
+   "prices": [
+    {
+     "fuelName": "Euro 95 (E10)",
+     "fuelType": "EURO95",
+     "value": 2.099,
+     "currency": "EUR",
+     "priceTier": {
+      "max": 3,
+      "value": 3
+     }
+    },
+    {
+     "fuelName": "Diesel (B7)",
+     "fuelType": "DIESEL",
+     "value": 2.109,
+     "currency": "EUR",
+     "priceTier": {
+      "max": 3,
+      "value": 1
+     }
+    }
+   ],
+   "openingHours": [
+    {
+     "dayOfWeek": [
+      "MONDAY",
+      "TUESDAY",
+      "WEDNESDAY",
+      "THURSDAY",
+      "FRIDAY",
+      "SATURDAY",
+      "SUNDAY"
+     ],
+     "opens": "00:00",
+     "closes": "24:00"
+    }
+   ],
+   "shopOpeningHours": null
+  },
+  "fuels": {
+   "EURO95": {
+    "n": 6564,
+    "min": 0,
+    "max": 2.64,
+    "currencies": {
+     "EUR": 6564
+    }
+   },
+   "DIESEL": {
+    "n": 7269,
+    "min": 0,
+    "max": 2.679,
+    "currencies": {
+     "EUR": 7269
+    }
+   },
+   "EURO98": {
+    "n": 4575,
+    "min": 0,
+    "max": 2.859,
+    "currencies": {
+     "EUR": 4575
+    }
+   },
+   "AUTOGAS": {
+    "n": 1406,
+    "min": 0,
+    "max": 1.369,
+    "currencies": {
+     "EUR": 1406
+    }
+   },
+   "DIESEL_SPECIAL": {
+    "n": 1990,
+    "min": 0,
+    "max": 2.909,
+    "currencies": {
+     "EUR": 1990
+    }
+   },
+   "CNG": {
+    "n": 255,
+    "min": 0,
+    "max": 2.529,
+    "currencies": {
+     "EUR": 255
+    }
+   }
+  },
+  "countries": {
+   "NLD": 3878,
+   "BEL": 1861,
+   "DEU": 1715
+  },
+  "idShapes": [
+   "appitup_N",
+   "xavvy_M|BEL|N",
+   "xavvy_N-Nc-N-N-acdcN",
+   "xavvy_N-NdN-NbbN-eaef-eNfN",
+   "xavvy_N-N-N-N-acdcN",
+   "xavvy_N-eNaN-N-N-acdcN",
+   "xavvy_N-NdNb-N-N-acdcN",
+   "xavvy_N-cNf-N-N-acdcN",
+   "xavvy_Ncba-NfN-N-NeNc-NdNaabN",
+   "xavvy_Na-cNb-NfdN-Nddf-NeNaaN"
+  ],
+  "parser": {
+   "counts": {
+    "rows": 7454,
+    "stations": 3878,
+    "withPrice": 3859,
+    "prices": 12469,
+    "skippedPrices": 257,
+    "foreign": 3576,
+    "invalid": 0
+   },
+   "implausible": null,
+   "sample": [
+    {
+     "id": "appitup_367",
+     "n": "Tankstation",
+     "a": "Rondweg 5",
+     "c": "Sluis",
+     "lat": 51.31459,
+     "lon": 3.36059,
+     "prices": {
+      "EURO95": 2099,
+      "DIESEL": 2109
+     }
+    },
+    {
+     "id": "appitup_372",
+     "n": "Esso Aers",
+     "a": "St Annastraat 50",
+     "c": "Sluis",
+     "lat": 51.3109,
+     "lon": 3.37791,
+     "prices": {
+      "EURO95": 2019,
+      "DIESEL": 2039,
+      "EURO98": 2289
+     }
+    }
+   ]
+  }
+ },
+ "cbs": {
+  "http": {
+   "status": 200,
+   "ms": 3201,
+   "bytes": 782682,
+   "type": "application/json",
+   "server": null
+  },
+  "topKeys": [
+   "odata.metadata",
+   "value"
+  ],
+  "rows": 7632,
+  "firstRow": {
+   "ID": 0,
+   "Perioden": "20060101",
+   "BenzineEuro95_1": 1.325,
+   "Diesel_2": 1.003,
+   "Lpg_3": 0.543
+  },
+  "lastRows": [
+   {
+    "ID": 7629,
+    "Perioden": "20261121",
+    "BenzineEuro95_1": 2.113,
+    "Diesel_2": 2.218,
+    "Lpg_3": 1.022
+   },
+   {
+    "ID": 7630,
+    "Perioden": "20261122",
+    "BenzineEuro95_1": 2.114,
+    "Diesel_2": 2.219,
+    "Lpg_3": 1.022
+   },
+   {
+    "ID": 7631,
+    "Perioden": "20261123",
+    "BenzineEuro95_1": 2.104,
+    "Diesel_2": 2.22,
+    "Lpg_3": 1.013
+   }
+  ],
+  "parser": {
+   "days": 7632,
+   "first": "2006-01-01",
+   "last": "2026-11-23",
+   "lastValue": [
+    2104,
+    2220,
+    1013
+   ]
+  }
+ },
+ "bz": [
+  {
+   "slug": "bp-cartesiusweg-utrecht-831",
+   "http": {
+    "status": 200,
+    "ms": 1389,
+    "bytes": 54363,
+    "type": "text/html; charset=UTF-8",
+    "server": "nginx"
+   },
+   "hasGraphSettings": true,
+   "snippet": "graphSettings = window.graphSettings || [];\n\n                                    let myChart_diesel = {};\n            myChart_diesel.id = 'myChart_diesel';\n            myChart_diesel.title = 'Diesel bij BP Cartesiusweg';\n\n            myChart_diesel.datalabels = [\"Diesel\",\"Adviesprijs\"];\n            myChart_diesel.datasets = [[\"1.769\",\"1.709\",\"1.749\",\"1.749\",\"1.699\",\"1.749\",\"1.749\",\"1.739\",\"1.679\",\"1.719\",\"1.719\",\"1.669\",\"1.719\",\"1.719\",\"1.709\",\"1.649\",\"1.689\",\"1.679\",\"1.609\",\"1.659\",\"1.659\",\"1.669\",\"1.619\",\"1.679\",\"1.679\",\"1.629\",\"1.679\",\"1.679\",\"1.679\",\"1.639\",\"1.739\",\"1.739\",\"1.699\",\"1.749\",\"1.749\",\"1.749\",\"1.739\",\"1.789\",\"1.789\",\"1.749\",\"1.799\",\"1.799\",\"1.799\",\"1.769\",\"1.819\",\"1.819\",\"1.7",
+   "title": "⛽ Tankstation BP Cartesiusweg · Utrecht · Diesel, Euro 95, LPG · Brandstof-zoeker.nl",
+   "coords": [
+    "lat=52.098234",
+    "lon=5.086337"
+   ],
+   "postcode": "3534BD",
+   "charts": [],
+   "anwb": [
+    {
+     "id": "appitup_3551",
+     "title": "Esso Cartesiusweg",
+     "address": {
+      "streetAddress": "Cartesiusweg 127",
+      "postalCode": "3534BC",
+      "city": "Utrecht",
+      "country": "Nederland",
+      "iso3CountryCode": "NLD"
+     },
+     "coordinates": {
+      "latitude": 52.10008,
+      "longitude": 5.08617
+     },
+     "prices": [
+      {
+       "fuelName": "Euro 95 (E10)",
+       "fuelType": "EURO95",
+       "value": 2.039,
+       "currency": "EUR",
+       "priceTier": {
+        "max": 3,
+        "value": 1
+       }
+      },
+      {
+       "fuelName": "Diesel (B7)",
+       "fuelType": "DIESEL",
+       "value": 2.179,
+       "currency": "EUR",
+       "priceTier": {
+        "max": 3,
+        "value": 2
+       }
+      },
+      {
+       "fuelName": "Super Plus 98 (E5)",
+       "fuelType": "EURO98",
+       "value": 2.579,
+       "currency": "EUR",
+       "priceTier": {
+        "max": 3,
+        "value": 3
+       }
+      },
+      {
+       "fuelName": "Premium diesel",
+       "fuelType": "DIESEL_SPECIAL",
+       "value": 2.519,
+       "currency": "EUR",
+       "priceTier": {
+        "max": 3,
+        "value": 3
+       }
+      }
+     ]
+    },
+    {
+     "id": "appitup_3553",
+     "title": "BP Cartesiusweg",
+     "address": {
+      "streetAddress": "Cartesiusweg 140",
+      "postalCode": "3534BD",
+      "city": "Utrecht",
+      "country": "Nederland",
+      "iso3CountryCode": "NLD"
+     },
+     "coordinates": {
+      "latitude": 52.09836,
+      "longitude": 5.08665
+     },
+     "prices": [
+      {
+       "fuelName": "Euro 95 (E10)",
+       "fuelType": "EURO95",
+       "value": 2.049,
+       "currency": "EUR",
+       "priceTier": {
+        "max": 3,
+        "value": 1
+       }
+      },
+      {
+       "fuelName": "Diesel (B7)",
+       "fuelType": "DIESEL",
+       "value": 2.189,
+       "currency": "EUR",
+       "priceTier": {
+        "max": 3,
+        "value": 2
+       }
+      },
+      {
+       "fuelName": "LPG",
+       "fuelType": "AUTOGAS",
+       "value": 1.079,
+       "currency": "EUR",
+       "priceTier": {
+        "max": 3,
+        "value": 2
+       }
+      },
+      {
+       "fuelName": "Super Plus 98 (E5)",
+       "fuelType": "EURO98",
+       "value": 2.549,
+       "currency": "EUR",
+       "priceTier": {
+        "max": 3,
+        "value": 3
+       }
+      },
+      {
+       "fuelName": "Premium diesel",
+       "fuelType": "DIESEL_SPECIAL",
+       "value": 2.499,
+       "currency": "EUR",
+       "priceTier": {
+        "max": 3,
+        "value": 3
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "tinq-utrecht-atoomweg-832",
+   "http": {
+    "status": 200,
+    "ms": 288,
+    "bytes": 54651,
+    "type": "text/html; charset=UTF-8",
+    "server": "nginx"
+   },
+   "hasGraphSettings": true,
+   "snippet": "graphSettings = window.graphSettings || [];\n\n                                    let myChart_diesel = {};\n            myChart_diesel.id = 'myChart_diesel';\n            myChart_diesel.title = 'Diesel bij TinQ Utrecht - Atoomweg';\n\n            myChart_diesel.datalabels = [\"Diesel\",\"Adviesprijs\"];\n            myChart_diesel.datasets = [[\"1.729\",\"1.709\",\"1.719\",\"1.719\",\"1.679\",\"1.699\",\"1.699\",\"1.699\",\"1.669\",\"1.689\",\"1.679\",\"1.659\",\"1.679\",\"1.679\",\"1.669\",\"1.639\",\"1.649\",\"1.639\",\"1.619\",\"1.639\",\"1.639\",\"1.639\",\"1.619\",\"1.639\",\"1.639\",\"1.619\",\"1.639\",\"1.639\",\"1.649\",\"1.639\",\"1.709\",\"1.709\",\"1.689\",\"1.709\",\"1.709\",\"1.739\",\"1.749\",\"1.769\",\"1.789\",\"1.779\",\"1.799\",\"1.799\",\"1.779\",\"1.769\",\"1.789\",\"1.7",
+   "title": "⛽ Tankstation TinQ Utrecht - Atoomweg · Utrecht · Diesel, Euro 95, Super plus · Brandstof-zoeker.nl",
+   "coords": [
+    "lat=52.099573",
+    "lon=5.069204"
+   ],
+   "postcode": "3542AB",
+   "charts": [],
+   "anwb": [
+    {
+     "id": "appitup_3505",
+     "title": "TinQ Atoomweg",
+     "address": {
+      "streetAddress": "Atoomweg 2",
+      "postalCode": "3542AB",
+      "city": "Utrecht",
+      "country": "Nederland",
+      "iso3CountryCode": "NLD"
+     },
+     "coordinates": {
+      "latitude": 52.09952,
+      "longitude": 5.0693
+     },
+     "prices": [
+      {
+       "fuelName": "Euro 95 (E10)",
+       "fuelType": "EURO95",
+       "value": 2.049,
+       "currency": "EUR",
+       "priceTier": {
+        "max": 3,
+        "value": 1
+       }
+      },
+      {
+       "fuelName": "Diesel (B7)",
+       "fuelType": "DIESEL",
+       "value": 2.189,
+       "currency": "EUR",
+       "priceTier": {
+        "max": 3,
+        "value": 2
+       }
+      },
+      {
+       "fuelName": "Super Plus 98 (E5)",
+       "fuelType": "EURO98",
+       "value": 2.399,
+       "currency": "EUR",
+       "priceTier": {
+        "max": 3,
+        "value": 2
+       }
+      }
+     ]
+    },
+    {
+     "id": "appitup_10616",
+     "title": "OG Clean Fuels",
+     "address": {
+      "streetAddress": "Atoomweg 40",
+      "postalCode": "3542AB",
+      "city": "Utrecht",
+      "country": "Nederland",
+      "iso3CountryCode": "NLD"
+     },
+     "coordinates": {
+      "latitude": 52.105412,
+      "longitude": 5.066989
+     },
+     "prices": [
+      {
+       "fuelName": "CNG",
+       "fuelType": "CNG",
+       "value": 1.799,
+       "currency": "EUR",
+       "priceTier": {
+        "max": 3,
+        "value": 3
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "tinq-groningen-bornholmstraat-10072",
+   "http": {
+    "status": 200,
+    "ms": 270,
+    "bytes": 54933,
+    "type": "text/html; charset=UTF-8",
+    "server": "nginx"
+   },
+   "hasGraphSettings": true,
+   "snippet": "graphSettings = window.graphSettings || [];\n\n                                    let myChart_diesel = {};\n            myChart_diesel.id = 'myChart_diesel';\n            myChart_diesel.title = 'Diesel bij TinQ Groningen - Bornholmstraat';\n\n            myChart_diesel.datalabels = [\"Diesel\",\"Adviesprijs\"];\n            myChart_diesel.datasets = [[\"1.749\",\"1.739\",\"1.739\",\"1.739\",\"1.709\",\"1.719\",\"1.719\",\"1.719\",\"1.699\",\"1.709\",\"1.699\",\"1.689\",\"1.699\",\"1.699\",\"1.689\",\"1.669\",\"1.669\",\"1.659\",\"1.649\",\"1.659\",\"1.659\",\"1.659\",\"1.649\",\"1.659\",\"1.659\",\"1.649\",\"1.659\",\"1.659\",\"1.669\",\"1.669\",\"1.729\",\"1.729\",\"1.719\",\"1.729\",\"1.729\",\"1.759\",\"1.779\",\"1.789\",\"1.809\",\"1.809\",\"1.819\",\"1.819\",\"1.799\",\"1.799\",\"1.8",
+   "title": "⛽ Tankstation TinQ Groningen - Bornholmstraat · Groningen · Diesel, Euro 95, Super plus · Brandstof-zoeker.nl",
+   "coords": [
+    "lat=53.211238",
+    "lon=6.593711"
+   ],
+   "postcode": "9723AW",
+   "charts": [],
+   "anwb": [
+    {
+     "id": "appitup_6395",
+     "title": "Fieten Olie",
+     "address": {
+      "streetAddress": "Bornholmstraat 56",
+      "postalCode": "9723AZ",
+      "city": "Groningen",
+      "country": "Nederland",
+      "iso3CountryCode": "NLD"
+     },
+     "coordinates": {
+      "latitude": 53.206021,
+      "longitude": 6.598928
+     },
+     "prices": [
+      {
+       "fuelName": "Euro 95 (E10)",
+       "fuelType": "EURO95",
+       "value": 1.959,
+       "currency": "EUR",
+       "priceTier": {
+        "max": 3,
+        "value": 1
+       }
+      },
+      {
+       "fuelName": "Diesel (B7)",
+       "fuelType": "DIESEL",
+       "value": 2.069,
+       "currency": "EUR",
+       "priceTier": {
+        "max": 3,
+        "value": 1
+       }
+      },
+      {
+       "fuelName": "Super Plus 98 (E5)",
+       "fuelType": "EURO98",
+       "value": 2.309,
+       "currency": "EUR",
+       "priceTier": {
+        "max": 3,
+        "value": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "appitup_28357",
+     "title": "Argos Winschoterweg",
+     "address": {
+      "streetAddress": "Bornholmstraat 99",
+      "postalCode": "9723AW",
+      "city": "Groningen",
+      "country": "Nederland",
+      "iso3CountryCode": "NLD"
+     },
+     "coordinates": {
+      "latitude": 53.204353,
+      "longitude": 6.613049
+     },
+     "prices": [
+      {
+       "fuelName": "Euro 95 (E10)",
+       "fuelType": "EURO95",
+       "value": 2.049,
+       "currency": "EUR",
+       "priceTier": {
+        "max": 3,
+        "value": 1
+       }
+      },
+      {
+       "fuelName": "Diesel (B7)",
+       "fuelType": "DIESEL",
+       "value": 2.169,
+       "currency": "EUR",
+       "priceTier": {
+        "max": 3,
+        "value": 2
+       }
+      },
+      {
+       "fuelName": "Super Plus 98 (E5)",
+       "fuelType": "EURO98",
+       "value": 2.259,
+       "currency": "EUR",
+       "priceTier": {
+        "max": 3,
+        "value": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "appitup_28417",
+     "title": "TinQ Bornholmstraat",
+     "address": {
+      "streetAddress": "Bornholmstraat 27-29",
+      "postalCode": "9723AW",
+      "city": "Groningen",
+      "country": "Nederland",
+      "iso3CountryCode": "NLD"
+     },
+     "coordinates": {
+      "latitude": 53.212379,
+      "longitude": 6.594368
+     },
+     "prices": [
+      {
+       "fuelName": "Euro 95 (E10)",
+       "fuelType": "EURO95",
+       "value": 1.959,
+       "currency": "EUR",
+       "priceTier": {
+        "max": 3,
+        "value": 1
+       }
+      },
+      {
+       "fuelName": "Diesel (B7)",
+       "fuelType": "DIESEL",
+       "value": 2.109,
+       "currency": "EUR",
+       "priceTier": {
+        "max": 3,
+        "value": 1
+       }
+      },
+      {
+       "fuelName": "Super Plus 98 (E5)",
+       "fuelType": "EURO98",
+       "value": 2.339,
+       "currency": "EUR",
+       "priceTier": {
+        "max": 3,
+        "value": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "appitup_28705",
+     "title": "OG Clean Fuels (bij Argos)",
+     "address": {
+      "streetAddress": "Bornholmstraat 99",
+      "postalCode": "9723AW",
+      "city": "Groningen",
+      "country": "Nederland",
+      "iso3CountryCode": "NLD"
+     },
+     "coordinates": {
+      "latitude": 53.204495,
+      "longitude": 6.613086
+     },
+     "prices": [
+      {
+       "fuelName": "CNG",
+       "fuelType": "CNG",
+       "value": 1.799,
+       "currency": "EUR",
+       "priceTier": {
+        "max": 3,
+        "value": 3
+       }
+      }
+     ]
+    },
+    {
+     "id": "appitup_28997",
+     "title": "Holthausen Energy Point",
+     "address": {
+      "streetAddress": "Bornholmstraat 35",
+      "postalCode": "9723AW",
+      "city": "Groningen",
+      "country": "Nederland",
+      "iso3CountryCode": "NLD"
+     },
+     "coordinates": {
+      "latitude": 53.209572,
+      "longitude": 6.595831
+     },
+     "prices": []
+    }
+   ]
+  }
+ ],
+ "bzRobots": {
+  "http": {
+   "status": 200,
+   "ms": 164,
+   "bytes": 946,
+   "type": "text/plain; charset=utf-8",
+   "server": "nginx"
+  },
+  "text": "Sitemap: https://www.brandstof-zoeker.nl/sitemaps/sitemap_index.xml.gz\n\nUser-agent: *\nAllow: /\nAllow: /ajax/vars.js\nDisallow: /ajax/\nDisallow: /link/\n\nUser-agent: Googlebot-Image\nDisallow: /images/grid/\nDisallow: /images/uc/\n\nUser-agent: Baiduspider\nDisallow: /\nUser-agent: Bytespider\nDisallow: /\nUser-agent: CCBot\nDisallow: /\nUser-agent: ChatGPT\nDisallow: /\nUser-agent: ClaudeBot\nDisallow: /\nUser-agent: Claude-SearchBot\nDisallow: /\nUser-agent: CriteoBot\nDisallow: /\nUser-agent: FacebookBot\nDisallow: /\nUser-agent: Google-Extended\nDisallow: /\nUser-agent: GPTBot\nDisallow: /\nUser-agent: GrapeshotCrawler\nDisallow: /\nUser-agent: Heritrix\nDisallow: /\nUser-agent: MJ12bot\nDisallow: /\nUser-agent: OAI-SearchBot\nDisallow: /\nUser-agent: Omgili\nDisallow: /\nUser-agent: Omgilibot\nDisallow: /\nUser-agent: proximic\nDisallow: /\nUser-agent: SemrushBot\nDisallow: /\nUser-agent: Yandex\nDisallow: /\nUser-agent: Yeti\nDisallow: /\nUser-agent: YoudaoBot\nDisallow: /\n"
+ }
+}
