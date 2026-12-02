@@ -36,11 +36,8 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
     env:
       # Alleen verzamelen bij de klok of een handmatige start, en alleen op main: een handmatige
       # start vanaf een andere branch zou anders data van die branch naar main proberen te pushen.
@@ -83,5 +80,16 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: build
+
+  # Een eigen job, zoals in GitHub's starterworkflow voor Pages. In één job vond deploy-pages bij de
+  # handmatig gestarte runs van 2026-12-02 het zojuist geüploade artefact niet ("Found 0
+  # artifact(s)"), terwijl het er wel was; de push-run met dezelfde stappen slaagde.
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
       - id: deploy
         uses: actions/deploy-pages@v4
