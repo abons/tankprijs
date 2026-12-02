@@ -3,9 +3,8 @@
 Een kleine app die snel opent en voor de tankstations in je buurt twee dingen toont: de **huidige
 prijs** van je brandstof en het **prijsverloop over een jaar**, als grafiek per station.
 
-**Status (2026-12-02):** de PWA is gebouwd en de bronnen zijn vanaf GitHub gecontroleerd, maar de
-app is nog **niet live**: dat gebeurt zodra de branch `pwa` op `main` staat. Daarna staat hij op
-https://abons.github.io/tankprijs/ en groeit de historie per station vanaf die dag. De Android-app staat als voorwerk in
+**Live: https://abons.github.io/tankprijs/** (sinds 2026-12-02; de historie per station groeit
+vanaf die dag). De Android-app staat als voorwerk in
 `android/` en is nog niet gebouwd. Wat open staat, staat in [`todo.md`](todo.md).
 
 ## Wat het is

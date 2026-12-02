@@ -19,12 +19,9 @@ gebouwd en met demodata gecontroleerd; de Android-kant heeft een eigen lijst in 
 
 ## Livegang
 
-- [ ] De branch `pwa` naar `main` zetten (de cloudsessie mocht dat niet zelf); de push start de
-      deploy. Daarna de workflow `pages` één keer met de hand starten (Actions → pages → Run
-      workflow) voor de eerste meting, anders komt die pas om 10:37 UTC.
-- [ ] Eerste run bekijken: komt er een commit in `data/`, slaagt de deploy, staat de app op
-      `https://abons.github.io/tankprijs/`? Mag de bot naar `main` pushen (Settings → Actions →
-      General → Workflow permissions)?
+- [ ] De live pagina zelf openen: de cloudsessie zag de deploy slagen (2026-12-02, met 3882
+      stations en 593 kaartvakken) maar kon `abons.github.io` niet bereiken.
+- [ ] De eerste geplande run (10:37 UTC) bekijken: komt er een tweede dagbestand en een deploy?
 - [ ] Op Android en iOS: openen, buurt kiezen, toevoegen aan het beginscherm, offline openen.
 - [ ] Opentijd meten op een echte telefoon (de 44 ms is een desktop tegen localhost).
 - [ ] Nagaan of de dagelijkse commit van de bot voorkomt dat GitHub de geplande workflow na
