@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Alleen wat het platform als resource wil hebben. De UI-teksten staan in de code, in het
+         Nederlands, zoals de PWA; er komt geen vertaling (één taal is beter dan een halve). -->
+    <string name="app_name">Tankprijs</string>
+    <string name="widget_label">Goedkoopste in de buurt</string>
+    <string name="widget_description">De goedkoopste prijs in je buurt en bij welk station</string>
+</resources>

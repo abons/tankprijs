@@ -38,12 +38,12 @@ const HALO = `fill="#eee" stroke="${CARD}" stroke-width="3" paint-order="stroke"
 const WEEKDAYS = ["zo", "ma", "di", "wo", "do", "vr", "za"] as const;
 const MONTHS = ["jan", "feb", "mrt", "apr", "mei", "jun", "jul", "aug", "sep", "okt", "nov", "dec"] as const;
 
-/** `2026-12-02` → "di 2 dec", met [year] "di 2 dec 2026". Eigen tabellen: overal dezelfde tekst, ook in de tests. */
+/** `2026-12-02` → "di 2 dec", met [year] "di 2 dec '26" (kort: de uitlezing moet op één regel van een smal scherm passen). Eigen tabellen: overal dezelfde tekst, ook in de tests. */
 export function dayLabel(iso: string, year = false): string {
   const ms = dayMs(iso);
   if (Number.isNaN(ms)) return "";
   const d = new Date(ms);
-  return `${WEEKDAYS[d.getUTCDay()]} ${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]}${year ? ` ${d.getUTCFullYear()}` : ""}`;
+  return `${WEEKDAYS[d.getUTCDay()]} ${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]}${year ? ` '${String(d.getUTCFullYear()).slice(2)}` : ""}`;
 }
 
 export interface ChartInput {
@@ -74,6 +74,8 @@ export interface PriceChart {
   /** Index van de eerste en de laatste meting van het station in beeld, of -1. */
   first: number;
   last: number;
+  /** De metingen beslaan zo weinig van de as dat de labels zijn weggelaten; een kortere periode toont ze wel. */
+  cramped: boolean;
   /** Hetzelfde als de grafiek, in één zin: het tekstalternatief. */
   summary: string;
 }
@@ -86,10 +88,21 @@ const val = (p: readonly Milli[], i: number): Milli => {
   return typeof v === "number" && v > 0 ? v : 0;
 };
 
-/** De stapgrootte van de y-as in duizendsten: de kleinste nette stap die hoogstens vijf vakken geeft. */
-export function niceStep(span: number): number {
-  for (const step of [10, 20, 50, 100, 200, 500, 1000]) if (span / step <= 5) return step;
-  return 2000;
+/**
+ * De y-as voor waarden tussen [lo] en [hi] (duizendsten): niet vanaf nul, want een cent verschil op
+ * twee euro is wat je wilt zien, maar ook niet zo strak dat een vlakke week eruitziet als een
+ * bergrit. Minstens 6 cent hoog, boven en onder lucht voor de labels van hoogste en laagste prijs,
+ * en de kleinste nette stap die hoogstens zeven vakken geeft.
+ */
+export function yAxis(lo: number, hi: number): { min: number; max: number; step: number } {
+  const span = Math.max(hi - lo, 60);
+  const mid = (hi + lo) / 2;
+  for (const step of [10, 20, 50, 100, 200, 500, 1000, 2000, 5000]) {
+    const min = Math.max(0, Math.floor((mid - span * 0.64) / step) * step);
+    const max = Math.ceil((mid + span * 0.64) / step) * step;
+    if ((max - min) / step <= 7) return { min, max, step };
+  }
+  return { min: 0, max: Math.ceil(hi / 10_000) * 10_000 + 10_000, step: 10_000 };
 }
 
 /**
@@ -135,16 +148,7 @@ export function priceChart(input: ChartInput): PriceChart | null {
   }
   if (all.length === 0) return null;
 
-  // De y-as: niet vanaf nul (een cent verschil op twee euro is wat je wilt zien), maar ook niet zo
-  // strak dat een vlakke week eruitziet als een bergrit. Minstens 6 cent hoog, en boven en onder
-  // lucht voor de labels van hoogste en laagste prijs.
-  const lo = Math.min(...all);
-  const hi = Math.max(...all);
-  const span = Math.max(hi - lo, 60);
-  const mid = (hi + lo) / 2;
-  const step = niceStep(span * 1.3);
-  const yMin = Math.max(0, Math.floor((mid - span * 0.65) / step) * step);
-  const yMax = Math.ceil((mid + span * 0.65) / step) * step;
+  const { min: yMin, max: yMax, step } = yAxis(Math.min(...all), Math.max(...all));
 
   const x = (i: number): number => PAD_L + ((i - start) / days) * PLOT_W;
   const y = (milli: Milli): number => PAD_T + ((yMax - milli) / (yMax - yMin)) * PLOT_H;
@@ -218,6 +222,7 @@ export function priceChart(input: ChartInput): PriceChart | null {
   let summary = `Prijsverloop ${input.label}: `;
   const first = own[0] ?? -1;
   const last = own[own.length - 1] ?? -1;
+  const cramped = own.length > 1 && x(last) - x(first) < 24;
   if (own.length > 0) {
     let iMin = own[0]!;
     let iMax = own[0]!;
@@ -231,8 +236,12 @@ export function priceChart(input: ChartInput): PriceChart | null {
       return `<text x="${f(xx)}" y="${f(yy)}" text-anchor="middle" ${HALO} font-size="12" font-weight="700">${formatMilli(val(p, i))}</text>`;
     };
     const flat = val(p, iMin) === val(p, iMax);
-    parts.push(label(iMax, true));
-    if (!flat) parts.push(label(iMin, false));
+    // Een paar dagen op een as van een jaar is een stipje: twee labels erbovenop maken het onleesbaar.
+    // De uitlezing noemt de prijs dan al, en een kortere periode laat de dagen zelf zien.
+    if (!cramped) {
+      parts.push(label(iMax, true));
+      if (!flat) parts.push(label(iMin, false));
+    }
     // De laatste prijs: een stip met een rand in de kaartkleur, zodat hij loskomt van de lijn.
     parts.push(`<circle cx="${f(x(last))}" cy="${f(y(val(p, last)))}" r="4" fill="${ACCENT}" stroke="${CARD}" stroke-width="2"/>`);
     const day = (i: number): string => dayLabel(addDays(from, i));
@@ -257,5 +266,5 @@ export function priceChart(input: ChartInput): PriceChart | null {
   const svg =
     `<svg viewBox="0 0 ${CHART_W} ${CHART_H}" width="100%" role="img" aria-label="${esc(summary)}" ` +
     `font-family="system-ui, sans-serif" style="display:block;touch-action:pan-y">${parts.join("")}</svg>`;
-  return { svg, i0, i1, indexAt, x, y, count: own.length, first, last, summary };
+  return { svg, i0, i1, indexAt, x, y, count: own.length, first, last, cramped, summary };
 }

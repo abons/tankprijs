@@ -61,6 +61,7 @@
   .readout { height: 22px; line-height: 22px; margin-top: 6px; font-size: 14px; color: #c9c9c9; white-space: nowrap;
              overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
   .readout b { color: #eee; }
+  @media (max-width: 359px) { .readout { font-size: 12.5px; } }
   /* De verhouding van de viewBox, ook vóór de SVG er is: verversen laat de lijst eronder niet springen. */
   .chart { aspect-ratio: 340 / 190; margin: 2px -4px 0; border-radius: 8px; cursor: crosshair; }
   .chart .none { height: 100%; display: flex; align-items: center; justify-content: center; text-align: center;
@@ -86,7 +87,11 @@
   .st[aria-pressed=true] { border-left-color: #7fd4a0; background: #202522; }
   .st[aria-pressed=true] .nm { font-weight: 800; }
   .st .l { flex: 1; min-width: 0; }
-  .st .nm, .st .ad { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .st .nm { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  /* Een lang adres kort in, de afstand niet: die wil je altijd kunnen lezen. */
+  .st .ad { display: flex; white-space: pre; }
+  .st .ad span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .st .ad span:last-child { flex: none; }
   .st .nm { font-weight: 600; }
   .st .ad { font-size: 13px; color: #b5b5b5; margin-top: 2px; }
   .st .r { flex: none; text-align: right; }

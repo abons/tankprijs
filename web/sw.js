@@ -1,6 +1,6 @@
 /* Twee soorten verzoeken, twee regels.
  *
- * De shell (HTML, app.js, iconen) is cache-first: de app moet openen zonder op het net te wachten,
+ * De shell (de pagina met de app erin, en de iconen) is cache-first: de app moet openen zonder op het net te wachten,
  * ook bij de pomp zonder bereik. VERSION wordt bij elke build door `scripts/build.mjs` gestempeld
  * (hier staat de letterlijke `v1` die hij zoekt); `skipWaiting`/`clients.claim` plus de reload in
  * main.ts maken dat een nieuwe versie zichzelf doorzet in plaats van achter een oude tab te wachten.
@@ -11,7 +11,8 @@
 const VERSION = "v1";
 /* Eén vaste naam: de data overleeft een nieuwe shell, anders is na elke deploy het vangnet leeg. */
 const DATA = "data";
-const SHELL = ["./", "app.js", "manifest.webmanifest", "icon.svg", "icon-192.png", "icon-512.png", "icon-maskable-512.png"];
+/* Geen app.js: de bouwstap zet de bundel in de pagina zelf (zie scripts/build.mjs). */
+const SHELL = ["./", "manifest.webmanifest", "icon.svg", "icon-192.png", "icon-512.png", "icon-maskable-512.png"];
 const DATA_PREFIX = new URL("data/", self.registration.scope).pathname;
 
 self.addEventListener("install", (e) => {
@@ -41,7 +42,14 @@ self.addEventListener("fetch", (e) => {
           e.waitUntil(caches.open(DATA).then((c) => c.put(e.request, copy)));
         }
         return resp;
-      }).catch(() => caches.match(e.request, { cacheName: DATA }).then((hit) => hit ?? Response.error()))
+      }).catch(() => caches.match(e.request, { cacheName: DATA }).then((hit) => {
+        if (!hit) return Response.error();
+        // Het vangnet zegt erbij dat het het vangnet is: de app toont dan "verversen lukte niet" in
+        // plaats van te doen alsof hij net heeft nagevraagd.
+        const headers = new Headers(hit.headers);
+        headers.set("x-vangnet", "1");
+        return new Response(hit.body, { status: hit.status, statusText: hit.statusText, headers });
+      }))
     );
     return;
   }

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Familie-afspraak (2026-10-25): een debug-build krijgt een oranje icoonachtergrond, zodat hij
+         naast de echte app herkenbaar is. Alleen het icoon; niets wat in de app getekend wordt. -->
+    <color name="ic_launcher_background">#E8590C</color>
+</resources>

@@ -142,8 +142,9 @@ function renderChart(): void {
   if (st.price === 0) notes.push("Geen actuele prijs: dit station is de laatste dagen niet gemeten.");
   if (chart !== null && chart.count > 0 && chart.first - chart.i0 > Math.max(7, settings.period * 0.1)) {
     notes.push(
-      `De metingen van dit station beginnen op ${dayLabel(addDays(shown.from, chart.first), true)}. ` +
-        "De historie groeit vanaf de start van de app elke dag een dag mee.",
+      `Van dit station zijn er prijzen vanaf ${dayLabel(addDays(shown.from, chart.first), true)}. ` +
+        "De historie begint bij de start van de app en groeit elke dag mee." +
+        (chart.cramped ? " Met 1M zie je de eerste dagen beter." : ""),
     );
   } else if (chart !== null && chart.count === 0) {
     notes.push("Nog geen metingen van dit station in deze periode; de historie groeit vanaf de start van de app.");
@@ -162,11 +163,14 @@ function readout(i: number | null): void {
   const at = i ?? (chart.last >= 0 ? chart.last : chart.i1);
   const own = chartSeries[at] ?? 0;
   const nat = shown.nat?.[at] ?? 0;
+  // Zonder kruisdraad: de laatste meting, kort. Het landelijke cijfer hoort daar niet bij, want het
+  // CBS loopt een week achter en op die dag staat er dus bijna altijd niets.
   const date = dayLabel(addDays(shown.from, at), true);
+  const price = own > 0 ? `€ ${formatMilli(own)}` : "geen meting";
   readoutOut.innerHTML =
-    `<b>${i === null && own > 0 ? "Laatste meting " : ""}${date}</b> · ` +
-    (own > 0 ? `€ ${formatMilli(own)}` : "geen meting") +
-    (shown.nat === null ? "" : ` · landelijk ${nat > 0 ? `€ ${formatMilli(nat)}` : "—"}`);
+    i === null
+      ? own > 0 ? `Laatste meting <b>${dayLabel(addDays(shown.from, at))}</b> · ${price}` : ""
+      : `<b>${date}</b> · ${price}` + (shown.nat === null ? "" : ` · landelijk ${nat > 0 ? `€ ${formatMilli(nat)}` : "—"}`);
 
   const set = (id: string, on: boolean, attrs: Record<string, number>): void => {
     const node = svg.querySelector(id);
@@ -209,7 +213,7 @@ function renderList(): void {
       return (
         `<li><button type="button" class="st" data-id="${esc(s.id)}" aria-pressed="${on}">` +
         `<span class="l"><span class="nm">${esc(s.n || "Station")}</span>` +
-        `<span class="ad">${esc(where === "" ? km(s.km) : `${where} · ${km(s.km)}`)}</span></span>` +
+        `<span class="ad">${where === "" ? "" : `<span>${esc(where)}</span>`}<span>${where === "" ? "" : " · "}${km(s.km)}</span></span></span>` +
         `<span class="r">${price}<span class="tag">${on && s.price === 0 ? "geen actuele prijs · " : ""}${tag}</span></span>` +
         `</button></li>`
       );
@@ -229,7 +233,7 @@ function renderEmpty(): void {
     // Er is (nog) geen set voor deze instellingen: of hij komt eraan, of het net deed het niet.
     html =
       net === "failed"
-        ? `<p><b>Geen verbinding</b></p><p>Er zijn nog geen prijzen bewaard voor ${esc(place.name)}, en ophalen lukt nu niet. ` +
+        ? `<p><b>Geen verbinding</b></p><p>Er zijn nog geen prijzen van ${esc(FUEL_LABEL[settings.fuel])} bewaard voor ${esc(place.name)}, en ophalen lukt nu niet. ` +
           `Zodra je weer bereik hebt, staan ze er.</p><button type="button" class="btn pri" data-act="retry">Opnieuw proberen</button>`
         : `<p>Prijzen ophalen…</p>`;
   } else if (near.length === 0) {
@@ -298,8 +302,12 @@ async function getJson(url: string): Promise<unknown> {
   const resp = await fetch(url, { cache: "no-cache", signal });
   if (resp.status === 404) return null;
   if (!resp.ok) throw new Error(`${url}: ${resp.status}`);
+  // De service worker gaf zijn bewaarde kopie omdat het net niet antwoordde (zie sw.js).
+  if (resp.headers.get("x-vangnet") !== null) fromCache = true;
   return resp.json();
 }
+/** Of er sinds het begin van de lopende verversing een antwoord uit het vangnet kwam. */
+let fromCache = false;
 
 function parseMeta(v: unknown): Meta {
   const m = v as Partial<Meta> | null;
@@ -322,7 +330,8 @@ async function loadTiles(fuel: Fuel, keys: string[], updated: string): Promise<T
       const raw = await getJson(`data/${fuel}/${key}.json`);
       const tile = raw === null ? null : parseTile(raw);
       if (raw !== null && tile === null) throw new Error(`vak ${key}: onbekende vorm`);
-      tileCache.set(id, tile);
+      // Een kopie uit het vangnet kan van een oudere publicatie zijn: niet onthouden, straks opnieuw vragen.
+      if (!fromCache) tileCache.set(id, tile);
       return tile;
     }),
   );
@@ -344,6 +353,7 @@ async function refresh(): Promise<void> {
   const key = setKey(settings);
   const { fuel, radius } = settings;
   net = "loading";
+  fromCache = false;
   if (!matches()) render();
   try {
     const meta = parseMeta(await getJson("data/meta.json"));
@@ -351,7 +361,7 @@ async function refresh(): Promise<void> {
     lastCheck = Date.now();
     const have = shown !== null && shown.key === key;
     if (have && shown!.updated >= meta.updated && shown!.from === meta.from && shown!.demo === (meta.demo === true)) {
-      net = "idle";
+      net = fromCache ? "failed" : "idle";
       renderStatus();
       return;
     }
@@ -381,7 +391,7 @@ async function refresh(): Promise<void> {
       demo: meta.demo === true,
       stations: nearby(tiles, place.lat, place.lon, radius, meta.from, meta.n),
     };
-    net = "idle";
+    net = fromCache ? "failed" : "idle";
     saveSet();
     render();
   } catch {
@@ -541,8 +551,11 @@ function choosePlace(place: Place): void {
 
 el("head").addEventListener("click", openSettings);
 el("done").addEventListener("click", () => dialog.close());
+// Tikken naast de dialoog sluit hem. Op de plek en niet op `e.target`: de opvulling ván de dialoog
+// is ook "de dialoog zelf", en dan sluit een tik net naast een knop hem ongevraagd.
 dialog.addEventListener("click", (e) => {
-  if (e.target === dialog) dialog.close();
+  const r = dialog.getBoundingClientRect();
+  if (e.target === dialog && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) dialog.close();
 });
 fuelSelect.addEventListener("change", () => {
   const fuel = FUELS.find((f) => f === fuelSelect.value);
@@ -621,7 +634,7 @@ document.addEventListener("visibilitychange", () => {
   if (document.visibilityState === "visible" && settings.place !== null && Date.now() - lastCheck > 10 * 60_000) void refresh();
 });
 window.addEventListener("online", () => {
-  if (net === "failed") void refresh();
+  if (net !== "idle") void refresh();
 });
 
 if ("serviceWorker" in navigator) {

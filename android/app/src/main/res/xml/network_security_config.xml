@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Alles is https (abons.github.io). Dit bestand weigert cleartext expliciet, zoals in de rest van
+     de familie. ⚠️ Pas vanaf API 24 gelezen, en minSdk is 21: daaronder houdt alleen het ontbreken
+     van elke http://-literal in de app het dicht (afspraken.md, "minSdk stays 21"). -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Framework-Material (geen AppCompat), donker, zonder actiebalk. Dezelfde achtergrond als de
+         app tekent, zodat het venster bij een koude start niet eerst wit of grijs flitst. -->
+    <style name="AppTheme" parent="@android:style/Theme.Material.NoActionBar">
+        <!-- Vanaf API 35 genegeerd (edge-to-edge is daar verplicht; MainActivity zet de marges),
+             daaronder nog wel gebruikt. -->
+        <item name="android:statusBarColor">#121213</item>
+        <item name="android:navigationBarColor">#121213</item>
+        <item name="android:windowBackground">@color/window_bg</item>
+        <item name="android:colorAccent">#7FD4A0</item>
+    </style>
+</resources>

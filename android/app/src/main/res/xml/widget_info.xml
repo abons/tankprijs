@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  updatePeriodMillis = 24 uur: het plan vraagt één keer per dag, en de bron meet één keer per dag.
+  ⚠️ Het systeem telt vanaf het plaatsen van de widget, niet vanaf het middaguur waarop de data
+  verschijnt; zie todo.md. targetCellWidth/Height en previewLayout zijn API 31+ en worden daaronder
+  genegeerd.
+-->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:minWidth="110dp"
+    android:minHeight="40dp"
+    android:targetCellWidth="2"
+    android:targetCellHeight="1"
+    android:minResizeWidth="110dp"
+    android:minResizeHeight="40dp"
+    android:resizeMode="horizontal|vertical"
+    android:updatePeriodMillis="86400000"
+    android:initialLayout="@layout/widget"
+    android:previewLayout="@layout/widget"
+    android:description="@string/widget_description"
+    android:widgetCategory="home_screen" />

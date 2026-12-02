@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Zelfde waarde als Palette.BG; src/debug overschrijft hem met oranje (afspraken.md, 2026-10-25). -->
+    <color name="ic_launcher_background">#121213</color>
+    <color name="window_bg">#121213</color>
+</resources>

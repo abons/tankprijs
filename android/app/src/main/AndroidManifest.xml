@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- meta.json, de kaartvakken en places.json van abons.github.io. Alleen https. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <!--
+      Alleen voor de knop "Gebruik mijn locatie", en pas gevraagd als die knop ingedrukt wordt
+      (MainActivity.requestLocation), nooit bij het starten: de buurt is bewaard. Grof is genoeg voor
+      een straal van 2-15 km. Geen FINE, geen BACKGROUND.
+    -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+
+    <!-- Locatie is optioneel (plaatsnaam kan ook); zonder deze regels sluit Play toestellen zonder
+         netwerklocatie uit, omdat COARSE impliciet die hardware vereist. -->
+    <uses-feature android:name="android.hardware.location" android:required="false" />
+    <uses-feature android:name="android.hardware.location.network" android:required="false" />
+
+    <!--
+      allowBackup="false": er valt niets te bewaren dat niet in tien seconden opnieuw gekozen is
+      (brandstof, straal, buurt), en de buurt is een locatie die we dan niet in een back-up hoeven
+      uit te leggen. De datacache staat in noBackupFilesDir en ging sowieso niet mee.
+    -->
+    <application
+        android:allowBackup="false"
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:theme="@style/AppTheme"
+        android:supportsRtl="true">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <receiver
+            android:name=".PriceWidget"
+            android:exported="true"
+            android:label="@string/widget_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info" />
+        </receiver>
+    </application>
+</manifest>

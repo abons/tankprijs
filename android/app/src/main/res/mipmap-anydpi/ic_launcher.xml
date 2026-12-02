@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Icoon voor API 21-25 (geen adaptieve iconen): zelfde lijn op een eigen donker vlak. De kleur
+     van het vlak komt uit @color/ic_launcher_background, zodat de debug-build ook hier oranje is. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="@color/ic_launcher_background" android:pathData="M0,0 h108 v108 h-108 z" />
+    <path android:strokeColor="#2C2C2E" android:strokeWidth="2" android:pathData="M30,72 L78,72" />
+    <path android:strokeColor="#7FD4A0" android:strokeWidth="5" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M30,64 L42,52 L52,58 L64,40 L78,46" />
+    <path android:fillColor="#7FD4A0" android:pathData="M64,40 m-4,0 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0" />
+</vector>
