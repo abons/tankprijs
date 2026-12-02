@@ -1,0 +1,20 @@
+// Eén module, geen versiecatalogus: de app heeft geen runtime-dependencies, dus er valt niets te
+// centraliseren. Repositories gelijk aan wordguesser-src, zodat de lokale machine niets nieuws hoeft
+// te leren.
+pluginManagement {
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+rootProject.name = "Tankprijs"
+include(":app")

@@ -1,0 +1,87 @@
+# Eén workflow voor alles: de dagelijkse meting, en het bouwen en publiceren van app + data op
+# GitHub Pages.
+#
+# - schedule / workflow_dispatch (op main): verzamelen (ANWB + CBS), data/ committen naar main, en
+#   daarna in dezelfde run testen, bouwen en deployen. Dat moet in één run: een push met de
+#   standaard-GITHUB_TOKEN start bewust geen nieuwe workflow, dus de commit zelf deployt niets.
+# - push op main: alleen testen, bouwen, deployen.
+#
+# ⚠️ Eenmalig in de repo-instellingen: Settings → Pages → Source = "GitHub Actions".
+# ⚠️ GitHub zet een geplande workflow uit na 60 dagen zonder activiteit in de repo. Of de
+#    dagelijkse commit van de bot daarvoor telt, is nog niet nagegaan (todo.md).
+name: pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    # Besloten: de meting "rond het middaguur Europe/Amsterdam". Cron rekent in UTC en kent geen
+    # zomertijd: Nederland is UTC+1 in de winter en UTC+2 in de zomer. Voor 11:30–13:00 lokaal in
+    # beide moet de UTC-tijd tussen 10:30 en 11:00 liggen. 10:37 UTC = 11:37 (winter) / 12:37 (zomer).
+    # Niet op :00 of :30: daar plant iedereen, en GitHub start geplande runs dan vaak pas na
+    # tientallen minuten. Met 10:37 blijft er ruim 20 minuten speling voordat de zomer-run na 13:00 valt.
+    - cron: "37 10 * * *"
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+# Eén run tegelijk; wachtende runs vouwt de group samen. Een lopende run NIET afbreken: die kan al
+# een Pages-deployment hebben aangemaakt (die blijft dan "in progress" hangen tot hij uittimet), of
+# halverwege de commit van data/ zitten. Zelfde stand als in e-charge.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    env:
+      # Alleen verzamelen bij de klok of een handmatige start, en alleen op main: een handmatige
+      # start vanaf een andere branch zou anders data van die branch naar main proberen te pushen.
+      COLLECT: ${{ github.event_name != 'push' && github.ref == 'refs/heads/main' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+
+      # ANWB-falen of een verdacht klein antwoord maakt deze stap rood en schrijft niets; dan wordt
+      # er ook niets gedeployd en blijft de vorige publicatie staan. CBS-falen is alleen een waarschuwing.
+      - name: Verzamelen
+        if: env.COLLECT == 'true'
+        run: npm run collect
+        timeout-minutes: 5
+
+      - name: data/ committen
+        if: env.COLLECT == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/
+          if git diff --cached --quiet; then
+            echo "Niets veranderd in data/, geen commit."
+            exit 0
+          fi
+          git commit -m "data: meting $(TZ=Europe/Amsterdam date +%F)"
+          # Kwam er tijdens de meting een push op main, dan eerst daarop zetten. Dat botst alleen als
+          # die push zelf data/ raakte; dan wordt de run rood en is er niets half gepusht.
+          git pull --rebase origin main
+          git push origin HEAD:main
+
+      # Met een grens: een lus die niet eindigt blijft anders zes uur hangen in plaats van rood te worden.
+      - run: npm test
+        timeout-minutes: 5
+      - run: npm run build
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: build
+      - id: deploy
+        uses: actions/deploy-pages@v4

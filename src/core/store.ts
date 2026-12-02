@@ -30,12 +30,15 @@ export function mergeStations(known: readonly Station[], found: readonly Station
       index.set(f.id, stations.length);
       stations.push({ id: f.id, n: f.n, a: f.a, c: f.c, lat: f.lat, lon: f.lon });
       added++;
-    } else if (s.n !== f.n || s.a !== f.a || s.c !== f.c) {
+    } else {
       // Een leeg veld in het antwoord wist geen bekende waarde: liever oud dan niets.
-      s.n = f.n || s.n;
-      s.a = f.a || s.a;
-      s.c = f.c || s.c;
-      updated++;
+      const n = f.n || s.n;
+      const a = f.a || s.a;
+      const c = f.c || s.c;
+      if (n !== s.n || a !== s.a || c !== s.c) {
+        Object.assign(s, { n, a, c });
+        updated++;
+      }
     }
   }
   return { stations, added, updated };

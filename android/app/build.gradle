@@ -1,0 +1,103 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+}
+
+// Release-ondertekening komt uit local.properties (gitignored), zoals in wordguesser-src. Er komt
+// hier nooit een buildConfigField met een geheim: dat belandt als platte tekst in de APK.
+def localProperties = new Properties()
+def localPropsFile = rootProject.file("local.properties")
+if (localPropsFile.exists()) {
+    localPropsFile.withInputStream { localProperties.load(it) }
+}
+def releaseStoreFile = localProperties.getProperty("RELEASE_STORE_FILE", "")
+def hasReleaseSigning = releaseStoreFile != null && !releaseStoreFile.isEmpty()
+
+android {
+    namespace 'com.hrbons.tankprijs'
+    // 36 zoals de familie: Play weigert sinds 2026-08-31 nieuwe apps die niet op 36 mikken.
+    compileSdk 36
+    buildToolsVersion '36.0.0'
+
+    // Geen BuildConfig: de app leest er niets uit, en een veld minder is een klasse minder in de dex.
+    buildFeatures {
+        buildConfig false
+    }
+
+    // Reproduceerbare release-APK, zelfde twee instellingen als wordguesser-src: zonder deze
+    // verschilt elke build in een versleuteld blok in de ondertekening en in de git-sha.
+    dependenciesInfo {
+        includeInApk false
+        includeInBundle true
+    }
+
+    signingConfigs {
+        release {
+            if (hasReleaseSigning) {
+                storeFile rootProject.file(releaseStoreFile)
+                storePassword localProperties.getProperty("RELEASE_STORE_PASSWORD")
+                keyAlias localProperties.getProperty("RELEASE_KEY_ALIAS")
+                keyPassword localProperties.getProperty("RELEASE_KEY_PASSWORD")
+            }
+        }
+    }
+
+    defaultConfig {
+        applicationId "com.hrbons.tankprijs"
+        // 21 zoals de familie (afspraken.md: bereik boven defence in depth). Dat maakt
+        // network_security_config pas vanaf 24 bindend; daaronder houdt "geen http://-literal" en
+        // HttpURLConnection's weigering om https→http te volgen het veilig.
+        minSdk 21
+        targetSdk 36
+        versionCode 1
+        versionName "0.1"
+    }
+
+    // Eén variant: geen flavors. wordguesser-src heeft er twee voor een kassa die hier niet bestaat.
+    buildTypes {
+        debug {
+            // Naast de release te installeren zonder handtekeningbotsing. Het oranje debug-icoon
+            // (afspraken.md, 2026-10-25) staat in src/debug/res.
+            applicationIdSuffix ".debug"
+        }
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            if (hasReleaseSigning) signingConfig signingConfigs.release
+            // De git-sha hoort niet in de APK: verandert per commit en breekt de bytevergelijking.
+            vcsInfo {
+                include false
+            }
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    kotlinOptions {
+        jvmTarget = '17'
+    }
+}
+
+// ⚠️ De valkuil uit wordguesser-src/CLAUDE.md: `ContractVectorsTest` leest
+// `../../contracts/vectors-v1.json` (de repo-wortel, buiten deze module). Dat bestand staat niet op
+// de unit-test-classpath, dus zonder deze declaratie ziet Gradle een wijziging aan de vectoren niet,
+// gaat de testtaak UP-TO-DATE en rekent de test de nieuwe vectoren nooit na — precies op het moment
+// waarvoor hij bestaat. Het pad gaat ook als systeemeigenschap mee, zodat de test niet hoeft te
+// raden vanuit welke map hij draait.
+def contractsDir = rootProject.file("../contracts")
+tasks.withType(Test).configureEach {
+    inputs.dir(contractsDir).withPathSensitivity(PathSensitivity.RELATIVE)
+    systemProperty "tankprijs.contracts", contractsDir.absolutePath
+}
+
+// Geen runtime-dependencies: alleen het Android-framework en de Kotlin-stdlib.
+// JUnit is alleen voor tests en komt nooit in de APK. Bewust GEEN org.json als testdependency
+// (wordguesser-src doet dat wel): de app leest JSON met de eigen lezer in core/Json.kt, zodat de
+// test exact de code draait die op het toestel draait. Zie Json.kt voor het waarom.
+dependencies {
+    testImplementation 'junit:junit:4.13.2'
+}

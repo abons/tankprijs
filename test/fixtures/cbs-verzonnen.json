@@ -1,0 +1,10 @@
+{
+  "_LET_OP": "VERZONNEN fixture: met de hand gemaakt naar de vorm die het plan uit het hoofd noemt (kolomnamen en Perioden niet geverifieerd), GEEN echt CBS-antwoord. Prijzen zijn bedacht.",
+  "odata.metadata": "verzonnen",
+  "value": [
+    { "ID": 0, "Perioden": "20261129", "BenzineEuro95_1": 2.101, "Diesel_2": 1.765, "Lpg_3": 0.889 },
+    { "ID": 1, "Perioden": "20261130", "BenzineEuro95_1": 2.104, "Diesel_2": 1.768, "Lpg_3": null },
+    { "ID": 2, "Perioden": "2026MM11", "BenzineEuro95_1": 2.110, "Diesel_2": 1.770, "Lpg_3": 0.890 },
+    { "ID": 3, "Perioden": "20261201", "BenzineEuro95_1": null, "Diesel_2": null, "Lpg_3": null }
+  ]
+}

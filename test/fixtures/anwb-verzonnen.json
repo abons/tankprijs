@@ -1,0 +1,71 @@
+{
+  "_LET_OP": "VERZONNEN fixture: met de hand gemaakt naar de vorm die Pumperly beschrijft, GEEN echt ANWB-antwoord. Namen, adressen, id's en prijzen zijn bedacht. Vervangen door een ingekort echt antwoord zodra iemand het eindpunt heeft kunnen aanroepen.",
+  "value": [
+    {
+      "id": "verzonnen-utrecht-oost",
+      "coordinates": { "latitude": 52.0907, "longitude": 5.1214 },
+      "title": "Voorbeeld Utrecht Oost",
+      "address": { "streetAddress": "Voorbeeldweg 1", "postalCode": "3500 AA", "city": "Utrecht", "country": "Nederland", "iso3CountryCode": "NLD" },
+      "prices": [
+        { "fuelType": "EURO95", "value": 2.139, "currency": "EUR" },
+        { "fuelType": "DIESEL", "value": 1.789, "currency": "EUR" },
+        { "fuelType": "AUTOGAS", "value": 0.899, "currency": "EUR" },
+        { "fuelType": "ADBLUE", "value": 0.799, "currency": "EUR" }
+      ]
+    },
+    {
+      "id": "verzonnen-utrecht-west",
+      "coordinates": { "latitude": 52.0801, "longitude": 5.0855 },
+      "title": "Voorbeeld Utrecht West",
+      "address": { "streetAddress": "Proefstraat 2", "city": "Utrecht", "iso3CountryCode": "NLD" },
+      "prices": [
+        { "fuelType": "EURO95", "value": 2.119, "currency": "EUR" },
+        { "fuelType": "EURO98", "value": 2.289, "currency": "EUR" }
+      ]
+    },
+    {
+      "id": "verzonnen-antwerpen",
+      "coordinates": { "latitude": 51.2194, "longitude": 4.4025 },
+      "title": "Voorbeeld Antwerpen",
+      "address": { "streetAddress": "Testlei 3", "city": "Antwerpen", "country": "België", "iso3CountryCode": "BEL" },
+      "prices": [{ "fuelType": "EURO95", "value": 1.859, "currency": "EUR" }]
+    },
+    {
+      "id": "verzonnen-zonder-prijzen",
+      "coordinates": { "latitude": 52.3676, "longitude": 4.9041 },
+      "title": "Voorbeeld Amsterdam",
+      "address": { "streetAddress": "Nergensgracht 4", "city": "Amsterdam", "iso3CountryCode": "NLD" }
+    },
+    {
+      "id": "verzonnen-onzinprijzen",
+      "coordinates": { "latitude": 53.2194, "longitude": 6.5665 },
+      "title": "Voorbeeld Groningen",
+      "address": { "streetAddress": "Fantasieplein 5", "city": "Groningen", "iso3CountryCode": "NLD" },
+      "prices": [
+        { "fuelType": "EURO95", "value": 213.9, "currency": "EUR" },
+        { "fuelType": "DIESEL", "value": "1.799", "currency": "EUR" },
+        { "fuelType": "AUTOGAS", "value": 0, "currency": "EUR" },
+        { "fuelType": "CNG", "value": 1.499, "currency": "USD" },
+        { "fuelType": "EURO98", "value": 2.309, "currency": "EUR" }
+      ]
+    },
+    {
+      "id": "verzonnen-zonder-adres",
+      "coordinates": { "latitude": 50.8514, "longitude": 5.691 },
+      "title": "Voorbeeld zonder adres",
+      "prices": [{ "fuelType": "DIESEL", "value": 1.749 }]
+    },
+    {
+      "id": "verzonnen-zonder-coordinaten",
+      "title": "Voorbeeld zonder coördinaten",
+      "address": { "city": "Nergenshuizen", "iso3CountryCode": "NLD" },
+      "prices": [{ "fuelType": "EURO95", "value": 2.099, "currency": "EUR" }]
+    },
+    {
+      "id": "verzonnen-duitsland",
+      "coordinates": { "latitude": 51.4556, "longitude": 7.4116 },
+      "title": "Voorbeeld Duitsland zonder landcode",
+      "prices": [{ "fuelType": "EURO95", "value": 1.899, "currency": "EUR" }]
+    }
+  ]
+}

@@ -92,6 +92,29 @@ De cloudsessie kon `api.anwb.nl` en `opendata.cbs.nl` niet bereiken. Een lokale 
 4. Lees de gebruiksvoorwaarden van de ANWB-site na op geautomatiseerd ophalen en meld de eigenaar
    wat daar staat. Eén verzoek per dag is licht, maar het besluit is aan hem.
 
+### Bronnenonderzoek (2026-12-02): terugvullen per station kan niet
+
+Een zoektocht naar externe bronnen voor prijshistorie per station leverde niets bruikbaars op.
+Niet alles kon geopend worden (onder meer acm.nl, archive.org en de TomTom-documentatie waren
+geblokkeerd); wat daarover staat komt uit zoekresultaten.
+
+- Geen openbare dataset of API met een jaar dagprijzen per Nederlands station gevonden. De enige
+  echte stationsreeks (DANS, P. Heijnen) loopt van 2005 tot april 2011.
+- `TechnologicNick/tanken` archiveert de ANWB elk uur, maar is een zelf te hosten server zonder
+  publieke dump. `petervroon-tech/Brandstof-informatie` verwijderde zelf verzonnen prijzen
+  (27 november 2026) en is geen bron.
+- De ANWB levert **geen tijdstempel per prijs**: de datum in de grafiek is de dag van ophalen.
+- **Voorwaardenrisico**: Pumperly noemt het ANWB-eindpunt een commerciële API en andere projecten
+  waarschuwen dat hergebruik beperkt is. Dagelijks archiveren en publiceren kan in strijd zijn met
+  de voorwaarden. Beoordelen vóór de verzamelaar live gaat (staat in `todo.md`).
+- De ACM adviseerde volgens zoekresultaten op 5 november 2026 een meldplicht voor actuele
+  pompprijzen met een gratis open API voor erkende informatiediensten. Alleen een advies, zonder
+  wetsvoorstel of tijdlijn; op termijn mogelijk een officiële bron.
+- Wayback Machine en commerciële aanbieders met historie zijn niet gecontroleerd.
+
+Conclusie: per station alleen echt gemeten prijzen tonen, met het CBS-gemiddelde als aparte,
+duidelijk gelabelde referentielijn. Geen landelijke reeks naar een station toe schalen.
+
 ## Architectuur
 
 ```
@@ -121,8 +144,9 @@ Doel: de repo groeit weinig en elke dag is alleen een toevoeging.
 
 - `data/<FUEL>/<ty>_<tx>.json`: per kaartvak en brandstofsoort de stations in dat vak met hun
   prijzen over de laatste 366 dagen (`from`, `n`, en per station een array van `n` getallen).
-  Voorstel vakgrootte: 0,2° breedte × 0,3° lengte (ongeveer 22 × 20 km), zodat een straal tot
-  15 km hooguit vier vakken raakt. Een station zonder één prijs in het venster blijft weg.
+  Voorstel vakgrootte: 0,2° breedte × 0,3° lengte (ongeveer 22 × 20 km), een straal van
+  5 km raakt één tot vier vakken, 15 km hooguit negen (de lezer filtert daarna op afstand).
+  Een station zonder één prijs in het venster blijft weg.
 - `data/meta.json`: datum van de laatste verzameling, het venster, en de CBS-reeks per
   brandstofsoort uitgelijnd op hetzelfde venster. Dit is het eerste en kleinste verzoek van de app.
 - `data/places.json`: plaatsnaam → middelpunt, afgeleid van de plaatsen van de stations. Hiermee

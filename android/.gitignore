@@ -1,0 +1,19 @@
+# Gradle / IDE
+.gradle/
+.kotlin/
+/build
+/app/build
+/captures
+.idea/
+*.iml
+.DS_Store
+
+# Machine-eigen: het SDK-pad en de ondertekening staan hier. Nooit committen.
+local.properties
+
+# Release-ondertekening — nooit keystores committen
+*.keystore
+*.jks
+
+# Lokale agent-instellingen
+.claude/settings.local.json
