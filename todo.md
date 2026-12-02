@@ -1,46 +1,58 @@
 # Todo
 
-Alleen wat nog open is. Het volledige plan met de dataopzet en de achtergrond staat in `plan.md`.
-Er is nog niets gebouwd.
+Alleen wat nog open is. De keuzes staan in `design.md`, de achtergrond in `plan.md`. De PWA is
+gebouwd en met demodata gecontroleerd; de Android-kant heeft een eigen lijst in `android/todo.md`.
 
-## Eerst: bronnen verifiëren (lokaal, de cloudsessie mocht deze hosts niet bereiken)
+## Vóór livegang: bronnen verifiëren (de cloudsessie kon deze hosts niet bereiken)
 
 - [ ] ANWB-eindpunt aanroepen
       (`https://api.anwb.nl/routing/points-of-interest/v3/all?type-filter=FUEL_STATION&bounding-box-filter=50.7,3.3,53.6,7.3`)
-      en vastleggen: werkt het zonder sleutel, hoeveel stations, eenheid van `value`, vorm en
-      stabiliteit van `id` (twee aanroepen vergelijken), en of er een tijdstempel per prijs is.
-- [ ] Eén echt ANWB-antwoord (ingekort) bewaren als testfixture.
-- [ ] Veldnamen van CBS-tabel 80416ned controleren
-      (`https://opendata.cbs.nl/ODataApi/odata/80416ned/TypedDataSet`).
-- [ ] Gebruiksvoorwaarden van de ANWB nalezen op geautomatiseerd ophalen en aan de eigenaar melden.
-- [ ] Wijkt een bron af van `plan.md`, dan eerst het plan bijwerken.
+      en vastleggen: werkt het zonder sleutel, hoeveel stations met een prijs, de eenheid van
+      `value`, en of de id's (vorm `appitup_2913`) tussen twee aanroepen gelijk blijven.
+- [ ] `npm run collect` één keer lokaal draaien tegen de echte bron en het dagbestand bekijken.
+      Klopt de vorm niet met `src/core/anwb.ts`, pas dan de parser en de fixture aan.
+- [ ] De drempels van het vangnet in `src/core/anwb.ts` ijken op het echte aantal (nu een gok:
+      minstens 1000 stations met een prijs bij de eerste run).
+- [ ] Eén echt, ingekort ANWB-antwoord als fixture naast de verzonnen fixture zetten.
+- [ ] Veldnamen en periodeformaat van CBS-tabel 80416ned controleren
+      (`https://opendata.cbs.nl/ODataApi/odata/80416ned/TypedDataSet`); `src/core/cbs.ts` zoekt de
+      kolommen op naam.
+- [ ] **Besluit van de eigenaar:** de gebruiksvoorwaarden van de ANWB nalezen op geautomatiseerd
+      ophalen en publiceren, en beslissen of de verzamelaar live mag.
 
-## Fase 1 — PWA
+## Livegang
 
-- [ ] Projectskelet naar het model van `abons/e-charge`: `package.json`, `tsconfig.json`,
-      `scripts/build.mjs`, Pages-workflow, en de docs `README.md`, `CLAUDE.md`, `design.md`.
-- [ ] Pure modules met tests in `src/core/`: ANWB-antwoord inlezen, stationslijst en dagbestand,
-      kaartvakken, afstand, datums in `Europe/Amsterdam`, grafiek als SVG.
-- [ ] Verzamelaar `scripts/collect.mjs` en de dagelijkse workflow (verzamelen, committen, bouwen en
-      deployen in één run). Eén keer met de hand draaien en het eerste dagbestand bekijken.
-- [ ] Scherm: kopregel, grafiek met 1M / 3M / 1J en CBS-referentielijn, lijst van stations,
-      instellingen in een dialoog.
-- [ ] Snel openen: service worker voor de shell, laatst getoonde set uit `localStorage` direct
-      tekenen, daarna pas `meta.json` en kaartvakken ophalen.
-- [ ] Manifest en iconen.
-- [ ] Controle in een echte browser op telefoonbreedte: eerste bezoek, offline openen, buurt zonder
-      stations, station zonder prijs vandaag, grafiek met maar een paar dagen data.
-- [ ] Live testen op Android en iOS (toevoegen aan beginscherm).
+- [ ] De branch `pwa` naar `main` (review door de eigenaar); de push start de workflow.
+- [ ] Eerste run bekijken: komt er een commit in `data/`, slaagt de deploy, staat de app op
+      `https://abons.github.io/tankprijs/`? Mag de bot naar `main` pushen (Settings → Actions →
+      General → Workflow permissions)?
+- [ ] Op Android en iOS: openen, buurt kiezen, toevoegen aan het beginscherm, offline openen.
+- [ ] Opentijd meten op een echte telefoon (de 44 ms is een desktop tegen localhost).
 - [ ] Nagaan of de dagelijkse commit van de bot voorkomt dat GitHub de geplande workflow na
       60 dagen uitschakelt.
 
-## Fase 2 — native Android (pas als de PWA live is en de verzamelaar een paar weken draait)
+## Historie terugvullen (onderzoek, zie `plan.md` → Bronnenonderzoek)
 
-- [ ] Bestandsindeling van de data vastleggen als contract met testvectoren, zoals `contracts/` in
-      `abons/wordguesser-src`.
-- [ ] App naar het model van `wordguesser-src`: pure Kotlin, alleen het framework, UI in code,
-      geen runtime-dependencies.
-- [ ] Zelfde scherm als de PWA: grafiek op een `Canvas`, lijst, instellingen in `SharedPreferences`,
-      eerst tekenen uit lokale cache.
-- [ ] Widget op het beginscherm met de goedkoopste prijs in de buurt.
-- [ ] Koude start meten met `am start -S -W` en vergelijken met de PWA.
+- [ ] De prompt in `docs/prompt-historie-zoeken.md` draaien in een sessie met een echte browser:
+      bevestigen of brandstof-zoeker.nl een jaargrafiek per station heeft waarvan de data op te
+      halen is, en wat de voorwaarden zijn. Daarna bordertanker.nl en pompwijzer.nl.
+- [ ] **Besluit van de eigenaar** na die uitkomst: terugvullen of niet. Zo ja: teruggevulde punten
+      als waarneming uit een andere bron markeren (vraagt een uitbreiding van het datacontract).
+
+## Bekende zwakke plekken
+
+- [ ] De testvectoren voor `tilesAround` vangen een verkeerde constante niet (met 100 in plaats
+      van 111,195 km per graad slagen ze nog). Een vector toevoegen op een vakgrens.
+- [ ] Het automatisch opnieuw proberen bij het `online`-event werkte in twee testruns niet; de knop
+      "Opnieuw proberen" wel. Uitzoeken op een echt toestel.
+- [ ] `places.json` komt bij het allereerste bezoek niet in de service-worker-cache.
+- [ ] Twee verschillen tussen PWA en Android (sorteren bij gelijke prijs en afstand; de plaatsnaam
+      na "Gebruik mijn locatie"): gelijktrekken en in het contract of de vectoren vastleggen.
+- [ ] Plaatsnamen met wisselende hoofdletters in de bron zouden dubbel in `places.json` komen;
+      bekijken zodra er echte data is.
+- [ ] De workflow commit de dagmeting vóór de tests draaien: bij rode tests staat de data wel op
+      `main`, maar is er geen deploy. Zo bedoeld; bevestigen bij de eerste storing.
+
+## Fase 2 — native Android
+
+- [ ] Zie `android/todo.md`. Eerste punt daar: er is nog nooit een `gradlew` gedraaid.
