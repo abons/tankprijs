@@ -1,0 +1,226 @@
+# Tankprijs — plan voor een lokale sessie
+
+Dit plan is opgesteld in een cloudsessie op 2026-12-02 en is bedoeld als startpunt voor een lokale
+Claude Code-sessie. Er is nog **niets gebouwd**. Alles onder "Niet geverifieerd" moet de lokale
+sessie eerst zelf controleren; de cloudsessie mocht de databronnen niet bereiken.
+
+## Doel
+
+Een app die **heel snel opent** en twee dingen toont voor de tankstations in de buurt van de
+gebruiker:
+
+1. de **huidige prijs** van de gekozen brandstof (standaard Euro 95);
+2. het **prijsverloop over een jaar** per station, als grafiek zoals Pricewatch van Tweakers.
+
+De brandstofsoort, de straal en de buurt zijn instellingen die lokaal op het toestel bewaard worden.
+Geen account, geen login, geen backend, geen tracking.
+
+## Besluiten van de eigenaar
+
+- **Eerst een PWA** (zodat iOS hem kan gebruiken), **daarna een native Android-app** voor sneller
+  openen. Beide lezen dezelfde data.
+- Licht en snel, in de stijl van de bestaande apps:
+  - `abons/e-charge` is het model voor de PWA: plain TypeScript + DOM, esbuild, `web/`-shell,
+    pure modules in `src/core/` met tests, eigen SVG-grafiek (`src/core/chart.ts`), GitHub Pages
+    via Actions, en de doc-split `README.md` / `CLAUDE.md` / `design.md` / `todo.md`.
+  - `abons/wordguesser-src` is het model voor de native app: pure Kotlin, alleen het
+    Android-framework, UI in code, geen runtime-dependencies. Gemeten koude start daar: ±220–250 ms.
+  - `abons/Volleybal` is een voorbeeld van een PWA op externe data (Nevobo).
+- Nog open: de **naam van de repo** (voorstel: `abons/tankprijs`) en hoe de gebruiker zijn buurt
+  kiest (voorstel hieronder: GPS of plaatsnaam, bewaard zodat openen geen GPS-vraag kost).
+
+## Het kernprobleem: jaarhistorie per station bestaat nergens
+
+- Actuele prijzen per station zijn op te halen (ANWB, zie onder). **Historie per station niet.**
+- De app moet die historie dus zelf opbouwen met een dagelijkse verzamelaar. De grafiek begint leeg
+  en is pas na een jaar gevuld. Dit is aan de eigenaar gemeld.
+- Een PWA of app kan dat niet zelf: die draait alleen als hij open is. De verzamelaar draait daarom
+  op GitHub Actions.
+- Overbrugging: het landelijke daggemiddelde van het CBS over het afgelopen jaar als grijze
+  referentielijn in de grafiek (alleen Euro 95, diesel en LPG).
+- "Dagprijs" betekent hier één meting per dag (voorstel: rond het middaguur). Schommelingen binnen
+  een dag zijn niet zichtbaar.
+
+## Databronnen
+
+### ANWB (actuele prijzen per station)
+
+- `GET https://api.anwb.nl/routing/points-of-interest/v3/all?type-filter=FUEL_STATION&bounding-box-filter=<zuid>,<west>,<noord>,<oost>`
+- Bounding box voor heel Nederland: `50.7,3.3,53.6,7.3`. Eén verzoek, geen sleutel.
+- Vorm van het antwoord volgens de broncode van het open-source project Pumperly
+  (`src/scrapers/netherlands.ts` in `GeiserX/Pumperly`):
+
+  ```ts
+  { value: Array<{
+      id: string;
+      coordinates: { latitude: number; longitude: number };
+      title: string;
+      address?: { streetAddress?: string; postalCode?: string; city?: string;
+                  country?: string; iso3CountryCode?: string };
+      prices?: Array<{ fuelType: string; value: number; currency: string }>;
+  }> }
+  ```
+
+- Brandstofcodes: `EURO95`, `EURO98`, `DIESEL`, `DIESEL_SPECIAL`, `AUTOGAS`, `CNG`.
+- Het antwoord bevat ook Belgische stations: filter op `iso3CountryCode === "NLD"` en op de
+  bounding box.
+- Dit is **geen officiële open API**. De ANWB kan hem zonder aankondiging wijzigen of afsluiten.
+  De verzamelaar moet dan rood worden en niets overschrijven.
+
+### CBS (landelijk daggemiddelde, referentielijn)
+
+- StatLine-tabel **80416ned**, "Pompprijzen motorbrandstoffen; brandstofsoort, per dag", open data,
+  CC-BY 4.0, wordt ongeveer wekelijks bijgewerkt en loopt dus achter.
+- OData: `https://opendata.cbs.nl/ODataApi/odata/80416ned/TypedDataSet`.
+
+### Niet geverifieerd — eerst controleren
+
+De cloudsessie kon `api.anwb.nl` en `opendata.cbs.nl` niet bereiken. Een lokale sessie kan dat wel.
+
+1. Roep het ANWB-eindpunt aan en leg vast: werkt het zonder sleutel, hoeveel stations komen terug,
+   wat is de eenheid van `value` (verwacht: euro per liter, bijvoorbeeld `2.139`), hoe ziet `id`
+   eruit (lengte, stabiel tussen twee aanroepen), en hoe vers zijn de prijzen (staat er een
+   tijdstempel per prijs in het antwoord?).
+2. Bewaar één echt antwoord (ingekort) als testfixture.
+3. Controleer de veldnamen van CBS-tabel 80416ned (verwacht iets als `Perioden`,
+   `BenzineEuro95_1`, `Diesel_2`, `Lpg_3`; dit is uit het hoofd en kan afwijken).
+4. Lees de gebruiksvoorwaarden van de ANWB-site na op geautomatiseerd ophalen en meld de eigenaar
+   wat daar staat. Eén verzoek per dag is licht, maar het besluit is aan hem.
+
+## Architectuur
+
+```
+GitHub Actions (dagelijks)            GitHub Pages                 Toestel
+┌──────────────────────────┐   ┌───────────────────────┐   ┌──────────────────────┐
+│ collect: ANWB + CBS      │   │ app-shell (PWA)       │   │ PWA (fase 1)         │
+│  → data/days/<datum>.json│ → │ data/meta.json        │ → │ native app (fase 2)  │
+│ build: kaartvakken       │   │ data/<FUEL>/<vak>.json│   │ tekent eerst uit     │
+│ deploy                   │   │ data/places.json      │   │ lokale cache         │
+└──────────────────────────┘   └───────────────────────┘   └──────────────────────┘
+```
+
+### Opslag in de repo (wat gecommit wordt)
+
+Doel: de repo groeit weinig en elke dag is alleen een toevoeging.
+
+- `data/stations.json`: lijst van stations, **alleen aanvullen**, de positie in de lijst is de
+  index van het station en verandert nooit. Per station: id, naam, adres, plaats, lat, lon. Naam en
+  adres mogen op hun plaats bijgewerkt worden.
+- `data/days/<jjjj-mm-dd>.json`: per brandstofsoort één array met prijzen, uitgelijnd op die index.
+  Prijs als geheel getal in duizendsten van een euro (`2139`), `0` = geen prijs. Naar schatting
+  ±80 KB per dag.
+- `data/cbs.json`: datum → landelijke prijzen, wordt aangevuld.
+- De datum is de kalenderdag in `Europe/Amsterdam`.
+
+### Wat de bouwstap publiceert (niet gecommit)
+
+- `data/<FUEL>/<ty>_<tx>.json`: per kaartvak en brandstofsoort de stations in dat vak met hun
+  prijzen over de laatste 366 dagen (`from`, `n`, en per station een array van `n` getallen).
+  Voorstel vakgrootte: 0,2° breedte × 0,3° lengte (ongeveer 22 × 20 km), zodat een straal tot
+  15 km hooguit vier vakken raakt. Een station zonder één prijs in het venster blijft weg.
+- `data/meta.json`: datum van de laatste verzameling, het venster, en de CBS-reeks per
+  brandstofsoort uitgelijnd op hetzelfde venster. Dit is het eerste en kleinste verzoek van de app.
+- `data/places.json`: plaatsnaam → middelpunt, afgeleid van de plaatsen van de stations. Hiermee
+  kan de gebruiker een buurt kiezen zonder GPS en zonder externe geocoder. Wordt alleen opgehaald
+  als de instellingen open gaan.
+
+### Workflow
+
+- Eén workflow met `push` op `main`, `workflow_dispatch` en een dagelijkse `schedule`.
+- Bij `schedule`: verzamelen, committen naar `main`, daarna in dezelfde run testen, bouwen en
+  deployen. Een push met de standaard-`GITHUB_TOKEN` start geen nieuwe workflow, dus de deploy moet
+  in dezelfde run zitten.
+- Rechten: `contents: write` voor de commit, `pages: write` en `id-token: write` voor de deploy.
+- `concurrency`-groep zoals in e-charge (`cancel-in-progress: false`).
+- Faalt het ophalen of komt er verdacht weinig terug (bijvoorbeeld minder dan de helft van het
+  aantal bekende stations), dan schrijft de verzamelaar niets en wordt de run rood.
+- Let op: GitHub schakelt geplande workflows uit na 60 dagen zonder activiteit in de repo.
+  Controleer of de dagelijkse commit van de bot daarvoor als activiteit telt.
+
+## Fase 1 — PWA
+
+### Scherm (één scherm)
+
+- **Kopregel** "Euro 95 · 5 km · Utrecht", tikken opent de instellingen.
+- **Grafiek** van het gekozen station: prijsverloop als lijn, knoppen 1M / 3M / 1J (standaard 1J),
+  CBS-gemiddelde als grijze referentielijn met legenda, labels op laagste en hoogste prijs,
+  kruisdraad met uitlezing (datum, prijs) onder de vinger. Eén y-as, in euro's, niet vanaf nul.
+  Het venster blijft de gekozen periode, ook als er nog weinig eigen data is: de lege ruimte is
+  eerlijk en de CBS-lijn vult hem.
+- **Lijst** van stations binnen de straal, goedkoopste bovenaan: naam, adres, afstand, prijs van
+  vandaag. Tikken zet dat station in de grafiek. Een station zonder recente prijs staat onderaan.
+- **Instellingen** in een `<dialog>`: brandstofsoort, straal, buurt (knop "Gebruik mijn locatie" of
+  een plaatsnaam uit `places.json`). Alles in `localStorage`.
+- Eerste keer openen zonder buurt: direct de buurtkeuze tonen.
+- Dezelfde tokens als de zusters: `#121213` achtergrond, `#1c1c1d` kaart, `#2c2c2e` rand,
+  `#7fd4a0` accent, `system-ui`, één telefoonkolom.
+
+### Snel openen
+
+- Service worker cache-first voor de shell, met de versie-stempel uit `scripts/build.mjs` van
+  e-charge (inclusief de controle dat de stempel gelukt is) en `cache: "reload"` bij installeren.
+- De app bewaart de laatst getoonde set (stations in de straal met hun reeksen) in `localStorage`
+  en **tekent die meteen**, vóór enig netwerkverzoek.
+- Daarna haalt hij `meta.json` op; alleen als de datum nieuwer is dan de bewaarde set, haalt hij
+  de kaartvakken op en tekent opnieuw.
+- Geen GPS-vraag bij openen: de buurt is bewaard. GPS alleen op de knop.
+- Geen framework, geen grafiekbibliotheek, geen webfont.
+
+### Pure modules met tests (`src/core/`)
+
+- ANWB-antwoord inlezen en valideren (met de echte fixture uit de verificatiestap).
+- Stationslijst aanvullen en dagbestand maken.
+- Kaartvakken: sleutel van een punt, vakken rond een punt en straal, vakken bouwen uit dagbestanden.
+- Afstand (haversine) en sorteren.
+- Datums in `Europe/Amsterdam`, inclusief de wissel van zomer- en wintertijd.
+- Grafiek: SVG-string plus schaalfuncties, zoals `priceChart` in e-charge.
+
+### Stappen
+
+1. Verificatie van de bronnen (zie "Niet geverifieerd"). Wijkt het formaat af, pas dan eerst dit
+   plan aan.
+2. Projectskelet naar e-charge: `package.json`, `tsconfig.json`, `scripts/build.mjs`, workflow,
+   de vier docs.
+3. Pure modules met tests.
+4. Verzamelaar (`scripts/collect.mjs`) en de geplande workflow. Eén keer met de hand draaien en het
+   eerste dagbestand bekijken.
+5. Scherm, instellingen, service worker, manifest en iconen.
+6. Controle in een echte browser op telefoonbreedte, ook: eerste bezoek, offline openen, een buurt
+   zonder stations, een station zonder prijs vandaag, en een grafiek met maar een paar dagen data.
+7. Repo-instelling: Settings → Pages → Source = "GitHub Actions". Daarna live testen op Android en
+   iOS (toevoegen aan beginscherm).
+
+## Fase 2 — native Android
+
+- Naar het model van `wordguesser-src`: pure Kotlin, alleen het framework, UI in code, geen
+  runtime-dependencies, kleine APK. Voorstel package: `com.hrbons.tankprijs`.
+- Leest **dezelfde** bestanden van GitHub Pages (`meta.json`, kaartvakken, `places.json`). De
+  bestandsindeling is daarmee een contract tussen de bouwstap, de PWA en de app: leg hem vast met
+  testvectoren zoals `contracts/` in wordguesser-src, en wijzig hem alleen met een versienummer.
+- Zelfde scherm: grafiek op een `Canvas`, lijst eronder, instellingen in `SharedPreferences`.
+- Tekent eerst uit een lokale cache, ververst daarna.
+- **Widget op het beginscherm** met de goedkoopste prijs in de buurt: de snelste vorm, want de app
+  hoeft niet open. Verversen één keer per dag is genoeg.
+- Rechten: `INTERNET`, en locatie alleen als de gebruiker op "Gebruik mijn locatie" tikt.
+- Bouwen en meten op de machine van de eigenaar (Gradle, toestel of emulator), volgens de
+  afspraken van de familie in `wordguesser-src/docs/afspraken.md`. Meet de koude start met
+  `am start -S -W`, zoals in `docs/stand.md`.
+- Begin hieraan pas als de PWA live is en de verzamelaar een paar weken zonder storing draait.
+
+## Risico's
+
+| Risico | Gevolg | Maatregel |
+|---|---|---|
+| ANWB sluit of wijzigt het eindpunt | geen nieuwe dagen | rode run, bestaande data blijft; bron wisselen is één module |
+| Antwoord heeft een andere vorm dan Pumperly beschrijft | verzamelaar klopt niet | verificatiestap vóór het bouwen, echte fixture in de tests |
+| Stations-id's zijn niet stabiel | historie per station breekt | in de verificatiestap twee aanroepen vergelijken; anders koppelen op positie en naam |
+| Verzamelaar slaat dagen over | gaten in de grafiek | lijn doortrekken over korte gaten, breken bij lange |
+| Repo groeit door dagbestanden | trage clone | compact formaat; na een jaar meten en zo nodig oude jaren archiveren |
+| Geplande workflow wordt uitgeschakeld | stille stilstand | de app toont de datum van de laatste verzameling |
+
+## Buiten het plan
+
+- Prijzen buiten Nederland.
+- Meldingen bij een prijsdaling.
+- Meer dan één meting per dag.
+- Routeplanning of navigatie naar een station.
