@@ -26,8 +26,11 @@ Geen account, geen login, geen backend, geen tracking.
   - `abons/wordguesser-src` is het model voor de native app: pure Kotlin, alleen het
     Android-framework, UI in code, geen runtime-dependencies. Gemeten koude start daar: ±220–250 ms.
   - `abons/Volleybal` is een voorbeeld van een PWA op externe data (Nevobo).
-- Nog open: de **naam van de repo** (voorstel: `abons/tankprijs`) en hoe de gebruiker zijn buurt
-  kiest (voorstel hieronder: GPS of plaatsnaam, bewaard zodat openen geen GPS-vraag kost).
+- **Niet-code-wijzigingen** (docs, plan, todo) mogen direct naar `main`, eventueel met een korte
+  review. Code gaat via een branch.
+- De repo is `abons/tankprijs`.
+- Nog open: hoe de gebruiker zijn buurt kiest (voorstel hieronder: GPS of plaatsnaam, bewaard
+  zodat openen geen GPS-vraag kost).
 
 ## Het kernprobleem: jaarhistorie per station bestaat nergens
 

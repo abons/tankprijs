@@ -19,7 +19,6 @@ Er is nog niets gebouwd.
 
 - [ ] Buurt kiezen via GPS-knop en plaatsnaam (voorstel in `plan.md`), of anders.
 - [ ] Tijdstip van de dagelijkse meting (voorstel: rond het middaguur).
-- [ ] Plan op `main` zetten: `plan.md` en dit bestand staan nu op de branch `plan`.
 
 ## Fase 1 — PWA
 
