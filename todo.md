@@ -15,11 +15,6 @@ Er is nog niets gebouwd.
 - [ ] Gebruiksvoorwaarden van de ANWB nalezen op geautomatiseerd ophalen en aan de eigenaar melden.
 - [ ] Wijkt een bron af van `plan.md`, dan eerst het plan bijwerken.
 
-## Open besluiten van de eigenaar
-
-- [ ] Buurt kiezen via GPS-knop en plaatsnaam (voorstel in `plan.md`), of anders.
-- [ ] Tijdstip van de dagelijkse meting (voorstel: rond het middaguur).
-
 ## Fase 1 — PWA
 
 - [ ] Projectskelet naar het model van `abons/e-charge`: `package.json`, `tsconfig.json`,

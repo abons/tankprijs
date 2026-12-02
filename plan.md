@@ -29,8 +29,10 @@ Geen account, geen login, geen backend, geen tracking.
 - **Niet-code-wijzigingen** (docs, plan, todo) mogen direct naar `main`, eventueel met een korte
   review. Code gaat via een branch.
 - De repo is `abons/tankprijs`.
-- Nog open: hoe de gebruiker zijn buurt kiest (voorstel hieronder: GPS of plaatsnaam, bewaard
-  zodat openen geen GPS-vraag kost).
+- **Buurt kiezen** (besloten 2026-12-02): één keer via de knop "Gebruik mijn locatie" of een
+  plaatsnaam; de keuze wordt bewaard, zodat openen geen GPS-vraag kost.
+- **Meetmoment** (besloten 2026-12-02): de dagelijkse meting draait rond het middaguur
+  (`Europe/Amsterdam`).
 
 ## Het kernprobleem: jaarhistorie per station bestaat nergens
 
@@ -41,7 +43,7 @@ Geen account, geen login, geen backend, geen tracking.
   op GitHub Actions.
 - Overbrugging: het landelijke daggemiddelde van het CBS over het afgelopen jaar als grijze
   referentielijn in de grafiek (alleen Euro 95, diesel en LPG).
-- "Dagprijs" betekent hier één meting per dag (voorstel: rond het middaguur). Schommelingen binnen
+- "Dagprijs" betekent hier één meting per dag, rond het middaguur. Schommelingen binnen
   een dag zijn niet zichtbaar.
 
 ## Databronnen
