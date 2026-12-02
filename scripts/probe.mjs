@@ -1,7 +1,7 @@
 // Eenmalige proef vanaf een GitHub-runner: zijn de bronnen bereikbaar, klopt de parser met het echte
 // ANWB-antwoord, en geeft brandstof-zoeker.nl dezelfde prijzen als de ANWB? Schrijft alleen een
 // samenvatting (geen volledige dump) naar probe/result.json.
-import { writeFileSync } from "node:fs";
+import { mkdirSync, writeFileSync } from "node:fs";
 import { parseAnwb, implausible } from "../out/src/core/anwb.js";
 import { parseCbs } from "../out/src/core/cbs.js";
 
@@ -134,5 +134,6 @@ for (const page of PAGES) {
   out.bzRobots = { http: meta(r), text: r.text.slice(0, 1500) };
 }
 
+mkdirSync("probe", { recursive: true });
 writeFileSync("probe/result.json", JSON.stringify(out, null, 1) + "\n");
 console.log("ANWB", out.anwb.http.status, out.anwb.rows, "| CBS", out.cbs.http.status, out.cbs.rows, "| BZ", out.bz.map((b) => `${b.http.status}/${b.charts.length}`).join(" "));
