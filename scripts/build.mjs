@@ -1,5 +1,6 @@
 import { build, context } from "esbuild";
-import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { cpSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 
 /**
  * Bundel + statische bestanden naar build/, de map die op GitHub Pages terechtkomt.
@@ -16,10 +17,23 @@ cpSync("web", "build", { recursive: true });
  * Zonder deze stempel verandert de key nooit, en dan blijft een telefoon die de app ooit opende zijn
  * eerste `app.js` serveren, ook na een deploy. Bij de zusters heeft precies dat uren gekost.
  */
-// In CI de commit (één deploy = één versie; de dagelijkse datapublicatie van dezelfde code hoeft de
-// shell niet te verversen), lokaal de klok tot op de milliseconde: twee builds binnen dezelfde
-// minuut gaven bij de zusters een byte-identieke sw.js, en dan ziet de browser geen update.
-const stamp = process.env.GITHUB_SHA?.slice(0, 12) || new Date().toISOString().replace(/\D/g, "");
+// Een hash van de broncode van de shell (web/ en src/), niet de commit: de dagelijkse run commit
+// alleen data, en met de commit als stempel kreeg elke telefoon elke dag een "nieuwe" shell en één
+// herlaad. Bij --serve de klok tot op de milliseconde, zodat elke herbouw doorkomt.
+function sourceHash() {
+  const hash = createHash("sha256");
+  const walk = (dir) => {
+    for (const e of readdirSync(dir, { withFileTypes: true }).sort((x, y) => (x.name < y.name ? -1 : 1))) {
+      const path = `${dir}/${e.name}`;
+      if (e.isDirectory()) walk(path);
+      else hash.update(path).update(readFileSync(path));
+    }
+  };
+  walk("web");
+  walk("src");
+  return hash.digest("hex").slice(0, 12);
+}
+const stamp = process.argv.includes("--serve") ? new Date().toISOString().replace(/\D/g, "") : sourceHash();
 const NEEDLE = 'const VERSION = "v1"';
 const sw = readFileSync("build/sw.js", "utf8");
 // Zonder deze controle is een herformattering van web/sw.js (andere quotes, `let`, een spatie erbij)

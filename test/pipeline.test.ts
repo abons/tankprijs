@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, test } from "node:test";
 
-import { amsterdamDate } from "../src/core/dates.js";
+import { addDays, amsterdamDate } from "../src/core/dates.js";
 import { tileKey } from "../src/core/geo.js";
 import { CBS_FUELS, FUELS, type Meta, type Places, type Station, type Tile } from "../src/core/types.js";
 
@@ -97,7 +97,8 @@ test("publish-data: zonder data/ een geldige lege publicatie", () => {
   assert.equal(r.status, 0, r.stderr);
   assert.match(r.stdout, /lege publicatie/);
   const meta = json<Meta>(join(out, "meta.json"));
-  assert.deepEqual({ v: meta.v, n: meta.n, nat: meta.nat, updated: meta.updated }, { v: 1, n: 366, nat: {}, updated: amsterdamDate(Date.now()) });
+  assert.deepEqual({ v: meta.v, n: meta.n, nat: meta.nat, updated: meta.updated }, { v: 1, n: 366, nat: {}, updated: addDays(amsterdamDate(Date.now()), -1) });
+  // Gisteren en niet vandaag: de echte meting van vandaag moet voor een lezer nieuwer zijn dan de lege stand.
   assert.deepEqual(json(join(out, "places.json")), []);
   assert.deepEqual(readdirSync(out).sort(), ["meta.json", "places.json"]);
 });

@@ -10,7 +10,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync
 import { dirname, join } from "node:path";
 import { parseArgs } from "node:util";
 
-const { amsterdamDate } = await import("../out/src/core/dates.js");
+const { addDays, amsterdamDate } = await import("../out/src/core/dates.js");
 const { buildMeta, buildPlaces, buildTiles, windowDates } = await import("../out/src/core/tiles.js");
 
 const { values: opt } = parseArgs({
@@ -34,7 +34,9 @@ mkdirSync(opt.out, { recursive: true });
 
 const last = dayNames.at(-1);
 if (last === undefined || !Array.isArray(stations) || stations.length === 0) {
-  const meta = buildMeta(amsterdamDate(Date.now()), {});
+  // Gisteren, niet vandaag: wie de app opent vóór de eerste meting bewaart anders een lege set met
+  // de datum van vandaag, en ziet de echte meting van diezelfde dag dan niet als nieuwer.
+  const meta = buildMeta(addDays(amsterdamDate(Date.now()), -1), {});
   write(join(opt.out, "meta.json"), meta);
   write(join(opt.out, "places.json"), []);
   console.log(`LET OP: geen dagbestanden of stations in ${opt.data}/ — lege publicatie in ${opt.out}/ (venster ${meta.from} t/m ${meta.updated}).`);

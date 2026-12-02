@@ -36,8 +36,8 @@ const { values: opt } = parseArgs({
   },
 });
 
-async function getJson(url) {
-  const res = await fetch(url, { headers: HEADERS, signal: AbortSignal.timeout(TIMEOUT_MS) });
+async function getJson(url, timeoutMs = TIMEOUT_MS) {
+  const res = await fetch(url, { headers: HEADERS, signal: AbortSignal.timeout(timeoutMs) });
   if (!res.ok) throw new Error(`${url} → HTTP ${res.status}`);
   return res.json();
 }
@@ -106,8 +106,10 @@ try {
   } else {
     // OData v3 geeft per antwoord een beperkt aantal rijen en wijst dan met `odata.nextLink` door.
     let url = CBS_URL;
-    for (let page = 0; url && page < 20; page++) {
-      const json = await getJson(url);
+    // Hooguit 4 pagina's van 30 s: samen ruim binnen de tijdslimiet van de workflowstap, zodat een
+    // hangend CBS de al geschreven ANWB-meting van vandaag niet meesleept.
+    for (let page = 0; url && page < 4; page++) {
+      const json = await getJson(url, 30_000);
       add = { ...add, ...parseCbs(json) };
       url = json["odata.nextLink"];
     }

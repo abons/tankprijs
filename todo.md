@@ -42,6 +42,14 @@ gebouwd en met demodata gecontroleerd; de Android-kant heeft een eigen lijst in 
 
 ## Bekende zwakke plekken
 
+- [ ] Uit de review (2026-12-02): een push naar `main` terwijl de dagelijkse run loopt, kan daarna
+      een publicatie zonder de meting van die dag deployen (de historie blijft heel; de volgende
+      run herstelt het). En een tweede wachtende run vervangt een eerdere wachtende run.
+- [ ] Uit de review: het vangnet laat een antwoord met net meer dan de helft van de stations door,
+      en een tweede run op dezelfde dag kan daarmee een volledige meting overschrijven. Overwegen:
+      een dagbestand alleen vervangen door een voller antwoord.
+- [ ] Uit de review: bij een volledige wissel van ANWB-id's verdubbelt de stationslijst op dag één
+      en blokkeert het vangnet daarna elke run.
 - [ ] De testvectoren voor `tilesAround` vangen een verkeerde constante niet (met 100 in plaats
       van 111,195 km per graad slagen ze nog). Een vector toevoegen op een vakgrens.
 - [ ] Het automatisch opnieuw proberen bij het `online`-event werkte in twee testruns niet; de knop
