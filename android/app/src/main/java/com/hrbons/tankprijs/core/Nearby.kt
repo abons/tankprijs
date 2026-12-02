@@ -45,28 +45,31 @@ object Nearby {
      *
      * Ontdubbelen op `id`: volgens het contract staat een station in precies één vak, maar een vak
      * uit een oudere publicatie kan een station nog in een ander vak hebben als zijn coördinaten
-     * intussen zijn bijgewerkt. Dan wint het exemplaar met de nieuwste actuele prijs, en bij gelijke
-     * stand het eerst gelezen vak.
+     * intussen zijn bijgewerkt. Dan wint het eerst gelezen vak (vakken in de volgorde van
+     * [Geo.tilesAround]) — precies zoals `nearby` in de PWA, zodat beide dezelfde lijst tonen.
      */
     fun collect(tiles: List<Tile>, meta: Meta, lat: Double, lon: Double, radiusKm: Double): List<NearbyStation> {
-        val byId = LinkedHashMap<String, NearbyStation>()
+        val seen = HashSet<String>()
+        val out = ArrayList<NearbyStation>()
         for (t in tiles) {
             for (s in t.stations) {
+                if (s.id in seen) continue
                 val km = Geo.distanceKm(lat, lon, s.lat, s.lon)
-                if (km > radiusKm) continue
+                if (!(km <= radiusKm)) continue
+                seen.add(s.id)
                 val p = align(s.p, t.from, meta.from, meta.n)
-                val cand = NearbyStation(s.id, s.name, s.address, s.city, s.lat, s.lon, km, p, Price.current(p))
-                val prev = byId[s.id]
-                if (prev == null || lastKnown(cand.p) > lastKnown(prev.p)) byId[s.id] = cand
+                out.add(NearbyStation(s.id, s.name, s.address, s.city, s.lat, s.lon, km, p, Price.current(p)))
             }
         }
-        return byId.values.sortedWith(ORDER)
+        return out.sortedWith(ORDER)
     }
 
     /**
      * Goedkoopste eerst; bij gelijke prijs de dichtstbijzijnde, dan op naam en id zodat de volgorde
      * nooit van de leesvolgorde van de vakken afhangt. Een station zonder actuele prijs staat
-     * onderaan, onderling op afstand.
+     * onderaan, onderling op afstand. Zelfde als `byPrice` in de PWA, op één punt na: die vergelijkt
+     * namen met `localeCompare(…)` (taalgevoelig), deze op tekencode. Dat verschilt alleen bij twee
+     * stations met dezelfde prijs én exact dezelfde afstand.
      */
     val ORDER: Comparator<NearbyStation> = Comparator { a, b ->
         val aHas = a.price > 0
@@ -83,28 +86,27 @@ object Nearby {
     /** Het goedkoopste station met een actuele prijs, voor de widget. */
     fun cheapest(list: List<NearbyStation>): NearbyStation? = list.firstOrNull { it.price > 0 }
 
-    /** Index van de laatste bekende prijs, of -1. */
-    private fun lastKnown(p: IntArray): Int {
-        for (i in p.indices.reversed()) if (p[i] > 0) return i
-        return -1
-    }
 }
 
 /** Plaatsnamen zoeken en de dichtstbijzijnde plaats vinden, voor de buurtkeuze. */
 object Places {
 
-    private val MARKS = Regex("\\p{Mn}+")
+    private val MARKS = Regex("[\\u0300-\\u036f]")
+    private val OTHER = Regex("[^a-z0-9]+")
 
-    /** Kleine letters zonder accenten en zonder leestekens: "'s-Hertogenbosch" → "shertogenbosch". */
+    /**
+     * Gelijk aan `fold` in de PWA (nearby.ts): kleine letters, accenten weg, alles behalve a-z en 0-9
+     * wordt één spatie. "'s-Hertogenbosch" → "s hertogenbosch", te vinden met "s hert".
+     */
     fun fold(s: String): String =
         Normalizer.normalize(s, Normalizer.Form.NFD).replace(MARKS, "").lowercase()
-            .filter { it.isLetterOrDigit() }
+            .replace(OTHER, " ").trim()
 
     /**
      * Hooguit [limit] plaatsen voor zoekterm [q]: eerst die waarvan de naam met de term begint, dan
      * die waarin hij ergens voorkomt; binnen elke groep in de volgorde van `places.json` (op naam).
      */
-    fun search(places: List<Place>, q: String, limit: Int = 8): List<Place> {
+    fun search(places: List<Place>, q: String, limit: Int = 6): List<Place> {
         val f = fold(q)
         if (f.isEmpty()) return emptyList()
         val starts = ArrayList<Place>()

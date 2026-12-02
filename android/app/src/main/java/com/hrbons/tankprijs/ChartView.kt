@@ -16,6 +16,7 @@ import com.hrbons.tankprijs.core.Dates
 import com.hrbons.tankprijs.core.NearbyStation
 import com.hrbons.tankprijs.core.Period
 import com.hrbons.tankprijs.core.Price
+import com.hrbons.tankprijs.core.XAxis
 import com.hrbons.tankprijs.core.YScale
 
 /**
@@ -32,12 +33,16 @@ class ChartView(ctx: Context) : View(ctx) {
     private var station: NearbyStation? = null
     private var period: Period = Period.Y1
     private var touchIndex = Int.MIN_VALUE
+    /** De x-as hangt alleen af van venster en periode; eenmaal per [show] berekend, niet per frame. */
+    private var xAxis: XAxis? = null
 
     private val density = resources.displayMetrics.density
     private fun dp(v: Float) = v * density
     private fun sp(v: Float) = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, v, resources.displayMetrics)
 
     private val gridPaint = Paint().apply { color = Palette.BORDER; strokeWidth = dp(1f) }
+    private val tickPaint = Paint().apply { color = 0xFF5A5A5C.toInt(); strokeWidth = dp(1f) }
+    private val ringPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Palette.CARD }
     private val axisText = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Palette.MUTED; textSize = sp(11f) }
     private val linePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         color = Palette.ACCENT; style = Paint.Style.STROKE; strokeWidth = dp(2f)
@@ -49,7 +54,12 @@ class ChartView(ctx: Context) : View(ctx) {
         pathEffect = DashPathEffect(floatArrayOf(dp(4f), dp(3f)), 0f)
     }
     private val natDot = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Palette.NAT }
-    private val labelText = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Palette.TEXT; textSize = sp(11f) }
+    private val labelText = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Palette.TEXT; textSize = sp(12f); isFakeBoldText = true }
+    /** Rand in de kaartkleur om de labels, zodat de lijn eronder ze niet doorstreept (zoals de PWA). */
+    private val haloText = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        color = Palette.CARD; textSize = sp(12f); isFakeBoldText = true
+        style = Paint.Style.STROKE; strokeWidth = dp(3f); strokeJoin = Paint.Join.ROUND
+    }
     private val crossPaint = Paint().apply { color = Palette.TEXT; alpha = 120; strokeWidth = dp(1f) }
     private val boxFill = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Palette.BG }
     private val boxStroke = Paint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -70,6 +80,7 @@ class ChartView(ctx: Context) : View(ctx) {
         this.station = station
         this.period = period
         touchIndex = Int.MIN_VALUE
+        xAxis = board?.let { ChartMath.xAxis(it.from, ChartMath.visible(it.n, period), period) }
         contentDescription = describe()
         invalidate()
     }
@@ -82,8 +93,8 @@ class ChartView(ctx: Context) : View(ctx) {
         val ext = ChartMath.extremes(s.p, range) ?: return "Grafiek ${s.name}: nog geen prijzen in deze periode"
         val from = Dates.addDays(b.from, ext.first)
         val to = Dates.addDays(b.from, ext.second)
-        return "Grafiek ${s.name}, periode ${period.label}: laagste ${Price.format(s.p[ext.first])} op ${Dates.long(from)}, " +
-            "hoogste ${Price.format(s.p[ext.second])} op ${Dates.long(to)}"
+        return "Grafiek ${s.name}, periode ${period.label}: laagste ${Price.format(s.p[ext.first])} op ${Dates.dayLabel(from)}, " +
+            "hoogste ${Price.format(s.p[ext.second])} op ${Dates.dayLabel(to)}"
     }
 
     override fun onDraw(canvas: Canvas) {
@@ -95,35 +106,43 @@ class ChartView(ctx: Context) : View(ctx) {
         val scale = ChartMath.yScale(listOf(p, b.nat), range)
         if (scale == null) { drawEmpty(canvas, "Nog geen prijzen in deze periode"); return }
 
-        // Plotvlak: rechts ruimte voor de y-labels, onder voor de x-labels.
-        val labelW = scale.ticks.maxOf { axisText.measureText(ChartMath.tickLabel(it, scale.step)) } + dp(8f)
-        val left = dp(4f)
-        val top = dp(10f)
-        val right = width - labelW
-        val bottom = height - axisText.textSize - dp(8f)
+        // Plotvlak zoals de PWA: links ruimte voor de y-labels (met "€" erboven), onder voor de x-labels.
+        val labelW = scale.ticks.maxOf { axisText.measureText(ChartMath.tickLabel(it)) } + dp(10f)
+        val left = labelW
+        val top = dp(20f)
+        val right = width - dp(10f)
+        val bottom = height - axisText.textSize - dp(10f)
         val w = right - left
         val h = bottom - top
         if (w <= 0f || h <= 0f) return
         plotLeft = left
         plotWidth = w
 
-        // Rasterlijnen en y-labels.
+        // Rasterlijnen en y-labels: recessief, de lijn is wat je leest.
+        axisText.textAlign = Paint.Align.RIGHT
         for (t in scale.ticks) {
             val y = ChartMath.yOf(t, scale, top, h)
             canvas.drawLine(left, y, right, y, gridPaint)
-            canvas.drawText(ChartMath.tickLabel(t, scale.step), right + dp(6f), y + axisText.textSize / 3, axisText)
+            canvas.drawText(ChartMath.tickLabel(t), left - dp(6f), y + axisText.textSize / 3, axisText)
         }
+        canvas.drawText("€", left - dp(6f), axisText.textSize, axisText)
 
-        // x-labels; een label dat het vorige zou raken valt weg.
-        var lastEnd = Float.NEGATIVE_INFINITY
-        for (t in ChartMath.xTicks(b.from, range, period)) {
-            val x = ChartMath.xOf(t.index, range, left, w)
-            val tw = axisText.measureText(t.label)
-            val x0 = (x - tw / 2).coerceIn(left, right - tw)
-            if (x0 < lastEnd + dp(6f)) continue
-            canvas.drawLine(x, bottom, x, bottom + dp(3f), gridPaint)
-            canvas.drawText(t.label, x0, height - dp(4f), axisText)
-            lastEnd = x0 + tw
+        // x-as: streepjes en labels uit ChartMath.xAxis; een label dat het vorige zou raken valt weg
+        // (de PWA heeft een vaste breedte, een telefoon niet).
+        axisText.textAlign = Paint.Align.LEFT
+        xAxis?.let { ax ->
+            for (i in ax.ticks) {
+                val x = ChartMath.xOf(i, range, left, w)
+                canvas.drawLine(x, bottom, x, bottom + dp(4f), tickPaint)
+            }
+            var lastEnd = Float.NEGATIVE_INFINITY
+            for (l in ax.labels) {
+                val tw = axisText.measureText(l.text)
+                val x0 = (ChartMath.xOf(l.at, range, left, w) - tw / 2).coerceIn(left, right - tw)
+                if (x0 < lastEnd + dp(4f)) continue
+                canvas.drawText(l.text, x0, height - dp(4f), axisText)
+                lastEnd = x0 + tw
+            }
         }
 
         // Eerst de referentielijn, dan het station eroverheen.
@@ -131,10 +150,21 @@ class ChartView(ctx: Context) : View(ctx) {
         if (p != null) {
             drawSeries(canvas, p, range, scale, left, w, top, h, linePaint, dotPaint)
             ChartMath.extremes(p, range)?.let { (lo, hi) ->
-                if (p[lo] != p[hi]) {
-                    label(canvas, Price.format(p[hi]), ChartMath.xOf(hi, range, left, w), ChartMath.yOf(p[hi], scale, top, h) - dp(6f), left, right)
+                // Zoals de PWA: hoogste boven, laagste onder (niet bij een vlakke lijn), en geen labels
+                // als de metingen zo dicht op elkaar liggen dat ze elkaar en de lijn bedekken.
+                if (!ChartMath.cramped(p, range)) {
+                    label(canvas, Price.format(p[hi]), ChartMath.xOf(hi, range, left, w), ChartMath.yOf(p[hi], scale, top, h) - dp(8f), left, right)
+                    if (p[lo] != p[hi]) {
+                        label(canvas, Price.format(p[lo]), ChartMath.xOf(lo, range, left, w), ChartMath.yOf(p[lo], scale, top, h) + labelText.textSize + dp(4f), left, right)
+                    }
                 }
-                label(canvas, Price.format(p[lo]), ChartMath.xOf(lo, range, left, w), ChartMath.yOf(p[lo], scale, top, h) + labelText.textSize + dp(4f), left, right)
+            }
+            // De laatste prijs: een stip met een rand in de kaartkleur, zodat hij loskomt van de lijn.
+            ChartMath.segments(p, range).lastOrNull()?.last()?.let { i ->
+                val x = ChartMath.xOf(i, range, left, w)
+                val y = ChartMath.yOf(p[i], scale, top, h)
+                canvas.drawCircle(x, y, dp(5f), ringPaint)
+                canvas.drawCircle(x, y, dp(3.5f), dotPaint)
             }
         }
 
@@ -165,6 +195,7 @@ class ChartView(ctx: Context) : View(ctx) {
         val tw = labelText.measureText(text)
         val x0 = (x - tw / 2).coerceIn(left, right - tw)
         val y0 = y.coerceIn(labelText.textSize, height.toFloat())
+        c.drawText(text, x0, y0, haloText)
         c.drawText(text, x0, y0, labelText)
     }
 
@@ -182,7 +213,7 @@ class ChartView(ctx: Context) : View(ctx) {
 
         // Uitlezing bovenin: datum, eigen prijs, en het CBS-gemiddelde als dat er is.
         val text = buildString {
-            append(Dates.long(Dates.addDays(b.from, i)))
+            append(Dates.dayLabel(Dates.addDays(b.from, i), year = true))
             append("  ·  ")
             append(if (own > 0) "€ ${Price.format(own)}" else "geen meting")
             if (nat > 0) append("  ·  CBS ${Price.format(nat)}")

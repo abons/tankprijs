@@ -110,6 +110,8 @@ class MainActivity : Activity() {
     override fun onDestroy() {
         loadGen++
         stopLocating()
+        // Zonder luisteraar sluiten: die zou anders op een kapotte activity opnieuw gaan laden.
+        settingsDialog?.setOnDismissListener(null)
         settingsDialog?.dismiss()
         super.onDestroy()
     }
@@ -262,7 +264,9 @@ class MainActivity : Activity() {
         val b = board?.takeIf { s != null && it.matches(s) }
         val fuel = s?.fuel ?: AppPrefs.fuel(this)
         val radius = s?.radiusKm ?: AppPrefs.radius(this)
-        headerView.text = "${fuel.label} · $radius km · ${s?.place?.ifEmpty { "Mijn locatie" } ?: "kies een buurt"}  ▾"
+        // Zelfde kopregel als de PWA (main.ts), plus een pijltje omdat hij hier de instellingen opent.
+        headerView.text = if (s == null) "Tankprijs · kies je buurt  ▾"
+        else "${fuel.label} · $radius km · ${s.place.ifEmpty { "Mijn locatie" }}  ▾"
         headerView.contentDescription = "${headerView.text.toString().removeSuffix("  ▾")}. Tik om de instellingen te openen."
 
         statusView.text = status(b)

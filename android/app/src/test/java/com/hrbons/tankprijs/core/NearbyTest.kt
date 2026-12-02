@@ -22,8 +22,8 @@ class NearbyTest {
                 st("stale", 52.0907, 5.1215, 2000, 0, 0, 0, 0),    // geen prijs in de laatste 3 dagen
                 st("tieNear", 52.0908, 5.1214, 0, 0, 0, 2099, 0),
             )),
-            // Zelfde id in een tweede vak met een nieuwere prijs: die wint.
-            Tile("2026-11-28", 5, listOf(st("dear", 52.0910, 5.1214, 0, 0, 0, 0, 0))),
+            // Zelfde id in een tweede vak: het eerst gelezen vak wint, zoals in de PWA.
+            Tile("2026-11-28", 5, listOf(st("dear", 52.0910, 5.1214, 0, 0, 0, 0, 1000))),
         )
         val list = Nearby.collect(tiles, meta, c.first, c.second, 5.0)
         assertEquals(listOf("tieNear", "cheap", "dear", "stale"), list.map { it.id })
@@ -49,6 +49,9 @@ class NearbyTest {
         )
         assertEquals(listOf("'s-Hertogenbosch"), Places.search(places, "hertogen").map { it.name })
         assertEquals(listOf("'s-Hertogenbosch"), Places.search(places, "S HERT").map { it.name })
+        assertEquals(listOf("'s-Hertogenbosch"), Places.search(places, "'s-hertogenbosch").map { it.name })
+        assertEquals("s hertogenbosch", Places.fold("'s-Hertogenbosch"))
+        assertEquals("sudwest fryslan", Places.fold("Súdwest-Fryslân"))
         // Begint-met gaat voor bevat.
         assertEquals(listOf("Utrecht"), Places.search(places, "utr").map { it.name })
         assertEquals(listOf("Zoetermeer", "Nieuwegein").sorted(), Places.search(places, "e").filter { it.name in setOf("Zoetermeer", "Nieuwegein") }.map { it.name }.sorted())

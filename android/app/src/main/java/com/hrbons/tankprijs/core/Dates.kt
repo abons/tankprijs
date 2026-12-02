@@ -70,6 +70,25 @@ object Dates {
         return "$d ${monthAbbr(m)} $y"
     }
 
+    private val WEEKDAYS = arrayOf("zo", "ma", "di", "wo", "do", "vr", "za")
+
+    /** 1970-01-01 (dag 0) was een donderdag; zondag = 0, zoals `getUTCDay` in JavaScript. */
+    // ⚠️ Kotlin's `mod`, niet `Math.floorMod`: die bestaat op Android pas vanaf API 24.
+    private fun weekday(day: Int): Int = (day + 4).mod(7)
+
+    fun isMonday(day: Int): Boolean = weekday(day) == 1
+
+    /**
+     * `"wo 2 dec"`, met [year] `"wo 2 dec '26"`; leeg bij een ongeldige datum. Gelijk aan `dayLabel` in
+     * de PWA (chart.ts), zodat de uitlezing in beide dezelfde tekst toont.
+     */
+    fun dayLabel(iso: String, year: Boolean = false): String {
+        val n = dayNumber(iso) ?: return ""
+        val (y, m, d) = civilFromDays(n)
+        val yy = if (year) " '" + (y % 100).toString().padStart(2, '0') else ""
+        return "${WEEKDAYS[weekday(n)]} $d ${monthAbbr(m)}$yy"
+    }
+
     // ---------------------------------------------------------------------------------------------
 
     private fun two(v: Int) = if (v < 10) "0$v" else v.toString()
@@ -90,6 +109,9 @@ object Dates {
         val doe = yoe * 365 + yoe / 4 - yoe / 100 + doy
         return era * 146097 + doe - 719468
     }
+
+    /** (jaar, maand 1–12, dag 1–31) van een dagnummer, zonder tekst te ontleden. */
+    fun civil(day: Int): Triple<Int, Int, Int> = civilFromDays(day)
 
     private fun civilFromDays(day: Int): Triple<Int, Int, Int> {
         val z = day + 719468
