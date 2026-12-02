@@ -94,17 +94,18 @@ for (const page of PAGES) {
   const html = r.text;
   const at = html.indexOf("graphSettings");
   b.hasGraphSettings = at >= 0;
-  if (at >= 0) b.snippet = html.slice(at, at + 700);
+  if (at >= 0) b.snippet = html.slice(at, at + 400);
   b.title = /<title>([^<]*)<\/title>/i.exec(html)?.[1] ?? null;
   b.coords = [...html.matchAll(/(?:lat(?:itude)?|lng|lon(?:gitude)?)["']?\s*[:=]\s*["']?(-?\d{1,2}\.\d{3,})/gi)].slice(0, 6).map((m) => m[0]);
   b.postcode = /\b\d{4}\s?[A-Z]{2}\b/.exec(html.replace(/<[^>]+>/g, " "))?.[0] ?? null;
   b.charts = [];
-  for (const m of html.matchAll(/myChart_(\w+)/g)) {
-    const chunk = html.slice(m.index, m.index + 60_000);
-    const labels = /labels["']?\s*:\s*\[([^\]]*)\]/.exec(chunk);
-    const sets = /datasets["']?\s*:\s*\[\s*\[([^\]]*)\]\s*(?:,\s*\[([^\]]*)\])?/.exec(chunk);
-    const names = /datalabels["']?\s*:\s*\[([^\]]*)\]/.exec(chunk);
-    if (!labels || !sets || b.charts.some((c) => c.id === m[1])) continue;
+  for (const m of html.matchAll(/let\s+myChart_(\w+)\s*=/g)) {
+    const v = `myChart_${m[1]}`;
+    const chunk = html.slice(m.index, m.index + 80_000);
+    const labels = new RegExp(`${v}\\.labels\\s*=\\s*\\[([^\\]]*)\\]`).exec(chunk);
+    const sets = new RegExp(`${v}\\.datasets\\s*=\\s*\\[\\s*\\[([^\\]]*)\\]\\s*(?:,\\s*\\[([^\\]]*)\\])?`).exec(chunk);
+    const names = new RegExp(`${v}\\.datalabels\\s*=\\s*\\[([^\\]]*)\\]`).exec(chunk);
+    if (!labels || !sets) { b.charts.push({ id: m[1], unparsed: chunk.slice(0, 900) }); continue; }
     const L = list(labels[1]);
     const P = list(sets[1]);
     const A = sets[2] ? list(sets[2]) : [];
