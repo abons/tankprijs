@@ -1,7 +1,7 @@
 # Tankprijs — plan voor een lokale sessie
 
-Dit plan is opgesteld in een cloudsessie op 2026-12-02 en is bedoeld als startpunt voor een lokale
-Claude Code-sessie. Er is nog **niets gebouwd**. Alles onder "Niet geverifieerd" moet de lokale
+Dit plan is opgesteld in een cloudsessie op 2026-12-02. **De PWA en het Android-voorwerk zijn
+inmiddels gebouwd** (zie `README.md` en `todo.md`); het plan blijft de achtergrond bij de keuzes. Alles onder "Niet geverifieerd" moet de lokale
 sessie eerst zelf controleren; de cloudsessie mocht de databronnen niet bereiken.
 
 ## Doel
@@ -92,28 +92,41 @@ De cloudsessie kon `api.anwb.nl` en `opendata.cbs.nl` niet bereiken. Een lokale 
 4. Lees de gebruiksvoorwaarden van de ANWB-site na op geautomatiseerd ophalen en meld de eigenaar
    wat daar staat. Eén verzoek per dag is licht, maar het besluit is aan hem.
 
-### Bronnenonderzoek (2026-12-02): terugvullen per station kan niet
+### Bronnenonderzoek (2026-12-02): terugvullen kan mogelijk via brandstof-zoeker.nl
 
-Een zoektocht naar externe bronnen voor prijshistorie per station leverde niets bruikbaars op.
-Niet alles kon geopend worden (onder meer acm.nl, archive.org en de TomTom-documentatie waren
-geblokkeerd); wat daarover staat komt uit zoekresultaten.
+Twee zoekrondes vanuit de cloudsessie. Die kon bijna geen site zelf openen (alleen GitHub en een
+zoekmachine), dus alles hieronder komt uit zoekresultaten of uit de broncode van open-source
+clients en moet in een echte browser bevestigd worden. De prompt daarvoor staat in
+`docs/prompt-historie-zoeken.md`.
 
-- Geen openbare dataset of API met een jaar dagprijzen per Nederlands station gevonden. De enige
-  echte stationsreeks (DANS, P. Heijnen) loopt van 2005 tot april 2011.
-- `TechnologicNick/tanken` archiveert de ANWB elk uur, maar is een zelf te hosten server zonder
-  publieke dump. `petervroon-tech/Brandstof-informatie` verwijderde zelf verzonnen prijzen
-  (27 november 2026) en is geen bron.
+Kandidaten voor historie per station:
+
+1. **brandstof-zoeker.nl**: stationspagina's (`/station/<slug>-<id>/`) melden volgens meer dan tien
+   zoekresultaten een prijsgrafiek van precies één jaar, per brandstof. Onbekend: dagpunten of
+   alleen wijzigingen, hoe de grafiek zijn data krijgt, en de voorwaarden. Stations zijn te koppelen
+   via `GET /ajax/stations/?pageType=geo%2FpostalCode&type=…&latitude=…&longitude=…&radius=…`
+   (gelezen in de broncode van `myTselection/Carbu_com`): naam, adres, postcode, coördinaten, prijs
+   en datum. De herkomst is deels tankpastransacties, dus niet elke dag een waarneming.
+2. **bordertanker.nl**: lijst prijswijzigingen met datum en tijd per station; de site lijkt jong,
+   de diepte is waarschijnlijk korter dan een jaar.
+3. **pompwijzer.nl**: 30 dagen grafiek per station, en een API met een **tijdstempel per prijs**
+   (`api.pompwijzer.nl`, gelezen in `mienappels/NL-fuel-checker`). Dat geeft de ANWB niet.
+
+Verder:
+
+- Het ANWB-eindpunt heeft geen historie; de app kent alleen `/v3/all`, `/v3/details/FUEL_STATION/<id>`
+  en `/v3/fuel-prices` (gelezen in `TechnologicNick/tanken`). ANWB-id's hebben de vorm
+  `appitup_2913`: de data komt van DirectLease/app-it-up.
 - De ANWB levert **geen tijdstempel per prijs**: de datum in de grafiek is de dag van ophalen.
-- **Voorwaardenrisico**: Pumperly noemt het ANWB-eindpunt een commerciële API en andere projecten
-  waarschuwen dat hergebruik beperkt is. Dagelijks archiveren en publiceren kan in strijd zijn met
-  de voorwaarden. Beoordelen vóór de verzamelaar live gaat (staat in `todo.md`).
-- De ACM adviseerde volgens zoekresultaten op 5 november 2026 een meldplicht voor actuele
-  pompprijzen met een gratis open API voor erkende informatiediensten. Alleen een advies, zonder
-  wetsvoorstel of tijdlijn; op termijn mogelijk een officiële bron.
-- Wayback Machine en commerciële aanbieders met historie zijn niet gecontroleerd.
+- **Voorwaardenrisico**: voor zowel de ANWB als een terugvulbron geldt dat geautomatiseerd ophalen
+  en publiceren in strijd kan zijn met de voorwaarden. Lezen of toestemming vragen vóór gebruik.
+- De ACM adviseerde op 5 november 2026 een meldplicht met een open API voor erkende
+  informatiediensten. Alleen een advies, zonder wetsvoorstel of tijdlijn.
+- Geen openbare dump gevonden op GitHub; Kaggle, Zenodo e.d. en de Wayback Machine zijn niet ter
+  plekke doorzocht. De enige open stationsreeks (DANS, P. Heijnen) loopt van 2005 tot april 2011.
 
-Conclusie: per station alleen echt gemeten prijzen tonen, met het CBS-gemiddelde als aparte,
-duidelijk gelabelde referentielijn. Geen landelijke reeks naar een station toe schalen.
+Wordt er teruggevuld, dan zijn die punten waarnemingen uit een andere bron: markeer ze zo in de
+data en schaal nooit een landelijke reeks naar een station toe.
 
 ## Architectuur
 

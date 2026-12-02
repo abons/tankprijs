@@ -1,5 +1,5 @@
 import { addDays } from "./dates.js";
-import { tileKey } from "./geo.js";
+import { distanceKm, tileKey } from "./geo.js";
 import {
   CBS_FUELS,
   FUELS,
@@ -70,25 +70,55 @@ export function buildTiles(
   return tiles;
 }
 
+/** Stations met dezelfde plaatsnaam die verder dan dit uit elkaar liggen, zijn twee plaatsen. */
+const SAME_PLACE_KM = 15;
+
 /**
- * `places.json`: per plaatsnaam het gemiddelde van de coördinaten van zijn stations, op 3 decimalen
+ * `places.json`: per plaats het gemiddelde van de coördinaten van zijn stations, op 3 decimalen
  * (±100 m, genoeg voor een buurt), gesorteerd op naam zoals een Nederlandse lezer verwacht.
- * ⚠️ De naam alleen is de sleutel: twee plaatsen met dezelfde naam (Hengelo in Gelderland en in
- * Overijssel) worden één punt ertussenin. Het contract heeft (nog) geen veld om ze te onderscheiden.
+ *
+ * De naam alleen is geen sleutel: Nederland heeft dubbele plaatsnamen (Hengelo in Gelderland en in
+ * Overijssel), en één gemiddelde zou een punt ertussenin geven waar niemand woont. Stations met
+ * dezelfde naam worden daarom op afstand gegroepeerd; zijn er meer groepen, dan krijgt elke de
+ * dichtstbijzijnde andere plaats erbij: "Hengelo (bij Borne)". De vorm van het contract blijft
+ * `[naam, lat, lon]`.
  */
 export function buildPlaces(stations: readonly Station[]): Places {
-  const sums = new Map<string, { lat: number; lon: number; k: number }>();
+  interface Cluster { name: string; lat0: number; lon0: number; lat: number; lon: number; k: number }
+  const byName = new Map<string, Cluster[]>();
   for (const s of stations) {
     const name = s.c.trim();
     if (name === "") continue;
-    const acc = sums.get(name) ?? { lat: 0, lon: 0, k: 0 };
-    acc.lat += s.lat;
-    acc.lon += s.lon;
-    acc.k++;
-    sums.set(name, acc);
+    const clusters = byName.get(name) ?? [];
+    byName.set(name, clusters);
+    const hit = clusters.find((c) => distanceKm(c.lat0, c.lon0, s.lat, s.lon) <= SAME_PLACE_KM);
+    if (hit !== undefined) {
+      hit.lat += s.lat;
+      hit.lon += s.lon;
+      hit.k++;
+    } else {
+      clusters.push({ name, lat0: s.lat, lon0: s.lon, lat: s.lat, lon: s.lon, k: 1 });
+    }
   }
+  const all = [...byName.values()].flat().map((c) => ({ name: c.name, lat: c.lat / c.k, lon: c.lon / c.k }));
   const r3 = (x: number): number => Math.round(x * 1000) / 1000;
-  return [...sums]
-    .map(([name, a]): [string, number, number] => [name, r3(a.lat / a.k), r3(a.lon / a.k)])
-    .sort((x, y) => x[0].localeCompare(y[0], "nl"));
+  return all
+    .map((c): [string, number, number] => {
+      let label = c.name;
+      if ((byName.get(c.name)?.length ?? 1) > 1) {
+        let near: string | null = null;
+        let best = Infinity;
+        for (const o of all) {
+          if (o.name === c.name) continue;
+          const d = distanceKm(c.lat, c.lon, o.lat, o.lon);
+          if (d < best) {
+            best = d;
+            near = o.name;
+          }
+        }
+        if (near !== null) label = `${c.name} (bij ${near})`;
+      }
+      return [label, r3(c.lat), r3(c.lon)];
+    })
+    .sort((x, y) => x[0].localeCompare(y[0], "nl") || x[1] - y[1]);
 }

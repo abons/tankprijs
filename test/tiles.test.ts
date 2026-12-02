@@ -94,3 +94,19 @@ test("buildPlaces: gemiddelde per plaats op 3 decimalen, gesorteerd, zonder naam
   ]);
   assert.deepEqual(buildPlaces([]), []);
 });
+
+test("buildPlaces: dezelfde naam ver uit elkaar blijft twee plaatsen, met de buurplaats erbij", () => {
+  const st = (id: string, c: string, lat: number, lon: number) => ({ id, n: id, a: "", c, lat, lon });
+  const places = buildPlaces([
+    st("a", "Hengelo", 52.2658, 6.7931), // Overijssel
+    st("b", "Hengelo", 52.2701, 6.8003),
+    st("c", "Hengelo", 52.0506, 6.3097), // Gelderland
+    st("d", "Borne", 52.3, 6.75),
+    st("e", "Zelhem", 52.006, 6.348),
+  ]);
+  assert.deepEqual(places.map((p) => p[0]), ["Borne", "Hengelo (bij Borne)", "Hengelo (bij Zelhem)", "Zelhem"]);
+  const ov = places.find((p) => p[0] === "Hengelo (bij Borne)")!;
+  assert.equal(ov[1], 52.268);
+  // Twee stations van één plaats dicht bij elkaar blijven één regel zonder toevoeging.
+  assert.deepEqual(buildPlaces([st("a", "Utrecht", 52.09, 5.12), st("b", "Utrecht", 52.11, 5.07)]).map((p) => p[0]), ["Utrecht"]);
+});

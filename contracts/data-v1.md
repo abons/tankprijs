@@ -68,8 +68,25 @@ nodig als de gebruiker een buurt kiest.
 
 ## Voor een lezer
 
-- Stations binnen een straal: bepaal de vakken die de omhullende rechthoek van de cirkel raken,
-  haal die op, en filter op afstand (haversine).
-- De huidige prijs van een station is de laatste waarde ongelijk aan `0` in de laatste 3 dagen van
-  `p`; anders is er geen actuele prijs.
-- Teken een lijn door de bekende punten; onderbreek hem bij een gat van meer dan 7 dagen.
+- **Stations binnen een straal**: bepaal de vakken die de omhullende rechthoek van de cirkel raken,
+  haal die op, en filter op afstand (haversine, aardstraal 6371,0088 km). De rechthoek is
+  `dLat = straal / 111.195` en `dLon = dLat / max(0.01, cos(lat))`; de vakken lopen van
+  `floor((lat − dLat) / 0.2)` t/m `floor((lat + dLat) / 0.2)` en net zo voor de lengte, gesorteerd
+  eerst op `ty`, dan op `tx`. De referentie is `src/core/geo.ts`.
+- **Dubbele stations** uit overlappende verzoeken: het eerst gelezen exemplaar wint.
+- **Huidige prijs**: de laatste waarde ongelijk aan `0` in de laatste 3 dagen van `p`; anders is er
+  geen actuele prijs. Dat is gerekend vanaf `updated`, niet vanaf vandaag: valt de verzamelaar stil,
+  dan ziet een lezer dat alleen aan de datum, en hoort hij die te tonen.
+- **Lijn**: teken een lijn door de bekende punten en onderbreek hem als er tussen twee metingen
+  meer dan 7 dagen zonder prijs liggen. Een losse meting blijft zichtbaar als punt.
+- **Periodes**: 1M = 30, 3M = 90, 1J = 365 dagen, eindigend op de laatste dag van het venster.
+- **Wanneer opnieuw ophalen**: als `updated` nieuwer is dan wat bewaard is, of als buurt, straal of
+  brandstof veranderd zijn. Ga nooit terug in de tijd: een oudere `meta.json` (uit een cache)
+  vervangt geen nieuwere bewaarde stand.
+- **Lijn uit op datum, niet op index**: Pages bewaart bestanden tot 10 minuten, dus een nieuwe
+  `meta.json` kan naast een vak van de vorige publicatie staan. Gebruik `from` van het vak zelf.
+- **Ongeldige waarden**: een prijs die negatief of geen geheel getal is, telt als `0`; een station
+  of landelijke reeks waarvan de lengte niet klopt met `n`, wordt overgeslagen.
+- **Plaatsnamen** in `places.json` zijn niet uniek te maken op naam alleen: bij dubbele namen staat
+  de dichtstbijzijnde andere plaats erbij, bijvoorbeeld `Hengelo (bij Borne)`.
+- Een **404 op een vak** is geen fout maar een leeg vak.
