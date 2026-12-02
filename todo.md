@@ -3,22 +3,33 @@
 Alleen wat nog open is. De keuzes staan in `design.md`, de achtergrond in `plan.md`. De PWA is
 gebouwd en met demodata gecontroleerd; de Android-kant heeft een eigen lijst in `android/todo.md`.
 
-## Vóór livegang: bronnen verifiëren (de cloudsessie kon deze hosts niet bereiken)
+## Eerst: toestemming voor de bronnen (besluiten van de eigenaar, blokkeren livegang)
 
-- [ ] ANWB-eindpunt aanroepen
-      (`https://api.anwb.nl/routing/points-of-interest/v3/all?type-filter=FUEL_STATION&bounding-box-filter=50.7,3.3,53.6,7.3`)
-      en vastleggen: werkt het zonder sleutel, hoeveel stations met een prijs, de eenheid van
-      `value`, en of de id's (vorm `appitup_2913`) tussen twee aanroepen gelijk blijven.
-- [ ] `npm run collect` één keer lokaal draaien tegen de echte bron en het dagbestand bekijken.
-      Klopt de vorm niet met `src/core/anwb.ts`, pas dan de parser en de fixture aan.
+- [ ] **ANWB.** Het antwoord van het eindpunt bevat zelf een copyright-veld dat kopiëren,
+      herpubliceren en verspreiden verbiedt zonder schriftelijke toestemming van de ANWB (gezien in
+      de lokale sessie, 2026-12-02). De verzamelaar committen naar een publieke repo en publiceren
+      op Pages valt daaronder. Kiezen: schriftelijke toestemming vragen, een andere bron voor de
+      actuele prijs zoeken, of de app alleen voor eigen gebruik houden (private repo, geen
+      publieke Pages). **Tot dit besluit de branch `pwa` niet naar `main`: die push start de
+      dagelijkse verzamelaar.**
+- [ ] **brandstof-zoeker.nl (N-ovate BV)** voor het terugvullen van een jaar historie: de data
+      staat er (zie `plan.md` → Bronnenonderzoek), maar er zijn geen voorwaarden gepubliceerd en
+      `robots.txt` weert AI-crawlers. Toestemming of een export vragen; zonder ja niet ophalen.
+
+## Vóór livegang: bronnen verifiëren
+
+- [ ] `npm run collect` één keer lokaal draaien tegen de echte ANWB en het dagbestand bekijken.
+      Bekend uit de lokale sessie: het eindpunt werkt zonder sleutel, id's hebben de vorm
+      `appitup_3553`, er is geen tijdstempel per prijs. Nog vastleggen: de eenheid van `value`, het
+      aantal stations met een prijs, en of `src/core/anwb.ts` het copyright-veld en de rest van de
+      echte vorm goed verwerkt.
 - [ ] De drempels van het vangnet in `src/core/anwb.ts` ijken op het echte aantal (nu een gok:
-      minstens 1000 stations met een prijs bij de eerste run).
-- [ ] Eén echt, ingekort ANWB-antwoord als fixture naast de verzonnen fixture zetten.
+      minstens 1000 stations met een prijs bij de eerste run; App-it-up noemt 3750 stations).
+- [ ] Eén echt, ingekort ANWB-antwoord als fixture naast de verzonnen fixture zetten, alleen als de
+      toestemming dat toelaat.
 - [ ] Veldnamen en periodeformaat van CBS-tabel 80416ned controleren
       (`https://opendata.cbs.nl/ODataApi/odata/80416ned/TypedDataSet`); `src/core/cbs.ts` zoekt de
       kolommen op naam.
-- [ ] **Besluit van de eigenaar:** de gebruiksvoorwaarden van de ANWB nalezen op geautomatiseerd
-      ophalen en publiceren, en beslissen of de verzamelaar live mag.
 
 ## Livegang
 
@@ -31,13 +42,15 @@ gebouwd en met demodata gecontroleerd; de Android-kant heeft een eigen lijst in 
 - [ ] Nagaan of de dagelijkse commit van de bot voorkomt dat GitHub de geplande workflow na
       60 dagen uitschakelt.
 
-## Historie terugvullen (onderzoek, zie `plan.md` → Bronnenonderzoek)
+## Historie terugvullen (pas na toestemming, zie boven)
 
-- [ ] De prompt in `docs/prompt-historie-zoeken.md` draaien in een sessie met een echte browser:
-      bevestigen of brandstof-zoeker.nl een jaargrafiek per station heeft waarvan de data op te
-      halen is, en wat de voorwaarden zijn. Daarna bordertanker.nl en pompwijzer.nl.
-- [ ] **Besluit van de eigenaar** na die uitkomst: terugvullen of niet. Zo ja: teruggevulde punten
-      als waarneming uit een andere bron markeren (vraagt een uitbreiding van het datacontract).
+- [ ] Eenmalig script dat de stationspagina's van brandstof-zoeker.nl langzaam ophaalt,
+      `window.graphSettings` inleest en stations koppelt op postcode, huisnummer en coördinaten
+      binnen 100 m.
+- [ ] Datacontract uitbreiden zodat teruggevulde punten als waarneming uit een andere bron
+      herkenbaar zijn, en het gat van 24-08 t/m 28-10-2026 als gat getoond wordt.
+- [ ] Optioneel: bordertanker.nl en pompwijzer.nl in een browser nalopen (tijdstempel per prijs),
+      en een gratis sample bij xavvy aanvragen.
 
 ## Bekende zwakke plekken
 

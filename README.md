@@ -23,7 +23,8 @@ prijs** van je brandstof en het **prijsverloop over een jaar**, als grafiek per 
   is een contract tussen bouwstap, PWA en Android-app: [`contracts/data-v1.md`](contracts/data-v1.md).
 - De historie groeit vanaf de eerste dag; tot die tijd toont de grafiek het landelijke
   daggemiddelde van het CBS als referentielijn.
-- De ANWB-bron is geen officiële open API en kan zonder aankondiging stoppen.
+- De ANWB-bron is geen officiële open API: het antwoord verbiedt herpubliceren zonder schriftelijke
+  toestemming. Zolang die er niet is, gaat de verzamelaar niet live (zie `todo.md`).
 
 ## Bouwen
 

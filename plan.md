@@ -92,38 +92,61 @@ De cloudsessie kon `api.anwb.nl` en `opendata.cbs.nl` niet bereiken. Een lokale 
 4. Lees de gebruiksvoorwaarden van de ANWB-site na op geautomatiseerd ophalen en meld de eigenaar
    wat daar staat. Eén verzoek per dag is licht, maar het besluit is aan hem.
 
-### Bronnenonderzoek (2026-12-02): terugvullen kan mogelijk via brandstof-zoeker.nl
+### Bronnenonderzoek (2026-12-02)
 
-Twee zoekrondes vanuit de cloudsessie. Die kon bijna geen site zelf openen (alleen GitHub en een
-zoekmachine), dus alles hieronder komt uit zoekresultaten of uit de broncode van open-source
-clients en moet in een echte browser bevestigd worden. De prompt daarvoor staat in
-`docs/prompt-historie-zoeken.md`.
+Twee zoekrondes vanuit de cloudsessie (die bijna geen site kon openen) en daarna een lokale sessie
+met een echte browser. Wat hieronder "gezien" heet, is in die browsersessie op de pagina of in een
+netwerkverzoek waargenomen; de rest is afgeleid.
 
-Kandidaten voor historie per station:
+**Terugvullen per station kan grotendeels via brandstof-zoeker.nl (N-ovate BV), maar er is geen
+toestemming.**
 
-1. **brandstof-zoeker.nl**: stationspagina's (`/station/<slug>-<id>/`) melden volgens meer dan tien
-   zoekresultaten een prijsgrafiek van precies één jaar, per brandstof. Onbekend: dagpunten of
-   alleen wijzigingen, hoe de grafiek zijn data krijgt, en de voorwaarden. Stations zijn te koppelen
-   via `GET /ajax/stations/?pageType=geo%2FpostalCode&type=…&latitude=…&longitude=…&radius=…`
-   (gelezen in de broncode van `myTselection/Carbu_com`): naam, adres, postcode, coördinaten, prijs
-   en datum. De herkomst is deels tankpastransacties, dus niet elke dag een waarneming.
-2. **bordertanker.nl**: lijst prijswijzigingen met datum en tijd per station; de site lijkt jong,
-   de diepte is waarschijnlijk korter dan een jaar.
-3. **pompwijzer.nl**: 30 dagen grafiek per station, en een API met een **tijdstempel per prijs**
-   (`api.pompwijzer.nl`, gelezen in `mienappels/NL-fuel-checker`). Dat geeft de ANWB niet.
+- Gezien op twee Utrechtse stationspagina's (`/station/<slug>-<id>/`): kop "Prijsgeschiedenis",
+  "De prijsgrafiek loopt van 02 december 2025 tot en met 02 december 2026", met per prijs een bron
+  (bijvoorbeeld "Bron: Tinq"). De homepage noemt 3910 stations.
+- Er is geen API. De data staat inline in de pagina als `window.graphSettings`, één object per
+  brandstof: `{id:"myChart_euro95", datalabels:["Euro 95","Adviesprijs"], labels:["2025-12-02",…],
+  datasets:[["1.919",…],["2.185",…]]}`: dagprijzen als tekst, met de adviesprijs als tweede reeks.
+- Dekking: 294 à 295 punten over 366 dagen. Gaten: 29-05 t/m 05-06, 05-06 t/m 07/08-06 en
+  **24-08 t/m 28-10-2026 (65 dagen)**, bij beide stations gelijk (dat het voor de hele site geldt
+  is afgeleid). Brandstoffen per station: Euro 95, diesel, LPG en/of Super plus.
+- Koppelen: BP Cartesiusweg 140 ligt ±25 m van ANWB `appitup_3553`, met dezelfde prijs vandaag. Het
+  id in de slug is niet het ANWB-id; koppelen op postcode, huisnummer en coördinaten binnen 100 m
+  is afgeleid.
+- Voorwaarden: er is geen voorwaarden-, disclaimer- of colofonpagina (404). `robots.txt` staat
+  alles toe behalve `/ajax/`, maar **weert ClaudeBot, GPTBot, CCBot en andere AI-crawlers
+  volledig**. De prijzen komen van de ketens, dus databankrecht kan spelen.
+- Aanbevolen route: eerst toestemming of een export vragen aan N-ovate BV. Pas na een ja de
+  stationspagina's één keer langzaam ophalen, `graphSettings` inlezen, koppelen, en het gat van
+  24-08 t/m 28-10 zichtbaar laten.
 
-Verder:
+**De ANWB verbiedt hergebruik in het antwoord zelf.**
 
-- Het ANWB-eindpunt heeft geen historie; de app kent alleen `/v3/all`, `/v3/details/FUEL_STATION/<id>`
-  en `/v3/fuel-prices` (gelezen in `TechnologicNick/tanken`). ANWB-id's hebben de vorm
-  `appitup_2913`: de data komt van DirectLease/app-it-up.
-- De ANWB levert **geen tijdstempel per prijs**: de datum in de grafiek is de dag van ophalen.
-- **Voorwaardenrisico**: voor zowel de ANWB als een terugvulbron geldt dat geautomatiseerd ophalen
-  en publiceren in strijd kan zijn met de voorwaarden. Lezen of toestemming vragen vóór gebruik.
-- De ACM adviseerde op 5 november 2026 een meldplicht met een open API voor erkende
-  informatiediensten. Alleen een advies, zonder wetsvoorstel of tijdlijn.
-- Geen openbare dump gevonden op GitHub; Kaggle, Zenodo e.d. en de Wayback Machine zijn niet ter
-  plekke doorzocht. De enige open stationsreeks (DANS, P. Heijnen) loopt van 2005 tot april 2011.
+- Gezien: het antwoord van het ANWB-eindpunt bevat een copyright-veld: "No material… may be …
+  copied, … republished, … distributed … without the prior written approval of ANWB." Dat raakt de
+  dagelijkse verzamelaar en de publicatie op GitHub Pages rechtstreeks.
+- Het ANWB-id is het App-it-up-id: `appitup_3553` is id 3553 in
+  `tankservice.app-it-up.com/Tankservice/v2/places?fmt=web&country=NL&fuel=euro95&lang=nl`
+  (3750 stations, zonder prijzen). Per station bestaat ook
+  `api.anwb.nl/routing/points-of-interest/v3/details/FUEL_STATION/<id>`. Geen van beide heeft een
+  tijdstempel of historie.
+
+**Afgevallen** (gezien, tenzij anders vermeld):
+
+- ANWB en DirectLease/app-it-up in de Wayback Machine: 118 en 7 captures, geen stationsprijzen.
+  DirectLease `/v1/places/{id}` geeft 401; in de popup staan prijzen als afbeelding.
+- Tango en TinQ: alleen de actuele prijs. Tamoil en Argos: alleen een landelijke adviesprijs.
+  Shell en Esso: geen prijzen in de stationszoeker. United Consumers: alleen kortingen.
+- clever-tanken.de en mehr-tanken.de: geen Nederlandse stations. tankje.nl: geen historie.
+- TomTom: niet in het gratis of PAYG-aanbod, geen historie gedocumenteerd. HERE, OPIS, Kalibrate:
+  niets per Nederlands station gevonden. xavvy: Nederland genoemd, prijs en diepte op aanvraag.
+- Kaggle, Hugging Face, Zenodo, data.overheid.nl en ±15 GitHub-repo's: geen archief per station.
+- Niet geopend: tankplanner.nl (laadde niet), Circle K, bordertanker.nl en pompwijzer.nl (kwamen
+  in de eerdere cloudronde als kandidaat naar voren en zijn niet in de browser nagelopen).
+
+**ACM:** advies van 05-11-2026 (rapport ACM/26/202470): een verplichting om actuele prijsdata te
+delen is "zinvol", kosteloos en realtime via een centrale partij aan "erkende informatiediensten".
+Geen historie, open API, tijdlijn of wetsvoorstel genoemd; geen kabinetsreactie gevonden.
 
 Wordt er teruggevuld, dan zijn die punten waarnemingen uit een andere bron: markeer ze zo in de
 data en schaal nooit een landelijke reeks naar een station toe.
