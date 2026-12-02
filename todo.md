@@ -30,7 +30,6 @@ Er is nog niets gebouwd.
 - [ ] Manifest en iconen.
 - [ ] Controle in een echte browser op telefoonbreedte: eerste bezoek, offline openen, buurt zonder
       stations, station zonder prijs vandaag, grafiek met maar een paar dagen data.
-- [ ] Repo-instelling: Settings → Pages → Source = "GitHub Actions".
 - [ ] Live testen op Android en iOS (toevoegen aan beginscherm).
 - [ ] Nagaan of de dagelijkse commit van de bot voorkomt dat GitHub de geplande workflow na
       60 dagen uitschakelt.
