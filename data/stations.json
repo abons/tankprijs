@@ -3881,5 +3881,7 @@
 {"id":"appitup_46512","n":"Fieten Olie Dijkgraafweg","a":"Dijkgraafweg 8","c":"Apeldoorn","lat":52.19597,"lon":5.93866},
 {"id":"appitup_46516","n":"Tamoil Express Soetendaalsekade","a":"Soetendaalsekade 49B","c":"Rotterdam","lat":51.93901,"lon":4.48516},
 {"id":"appitup_46522","n":"Fieten Olie Rusluieweg","a":"Rusluieweg 2","c":"Vriezenveen","lat":52.40473,"lon":6.64445},
-{"id":"appitup_5283","n":"Shell Express Rijkerswoerd","a":"Marga Klompelaan 24","c":"Arnhem","lat":51.94682,"lon":5.88436}
+{"id":"appitup_5283","n":"Shell Express Rijkerswoerd","a":"Marga Klompelaan 24","c":"Arnhem","lat":51.94682,"lon":5.88436},
+{"id":"appitup_5438","n":"Total Boshouwers","a":"Emmaweg 1","c":"Brunssum","lat":50.93322,"lon":5.95082},
+{"id":"appitup_5698","n":"Fieten Olie","a":"De Meerpaal 11","c":"Drachten","lat":53.1105,"lon":6.05743}
 ]
