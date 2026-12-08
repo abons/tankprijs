@@ -3883,5 +3883,9 @@
 {"id":"appitup_46522","n":"Fieten Olie Rusluieweg","a":"Rusluieweg 2","c":"Vriezenveen","lat":52.40473,"lon":6.64445},
 {"id":"appitup_5283","n":"Shell Express Rijkerswoerd","a":"Marga Klompelaan 24","c":"Arnhem","lat":51.94682,"lon":5.88436},
 {"id":"appitup_5438","n":"Total Boshouwers","a":"Emmaweg 1","c":"Brunssum","lat":50.93322,"lon":5.95082},
-{"id":"appitup_5698","n":"Fieten Olie","a":"De Meerpaal 11","c":"Drachten","lat":53.1105,"lon":6.05743}
+{"id":"appitup_5698","n":"Fieten Olie","a":"De Meerpaal 11","c":"Drachten","lat":53.1105,"lon":6.05743},
+{"id":"appitup_4127","n":"Total Sterrenlaan","a":"Sterrenlaan 1","c":"Veldhoven","lat":51.41891,"lon":5.39401},
+{"id":"appitup_5263","n":"Shell Hogewei (A325 oz)","a":"Rijksweg A325 Oostzijde","c":"Elst","lat":51.93311,"lon":5.87798},
+{"id":"appitup_5908","n":"Kuster Energy","a":"G K v Hogendorpstraat 7","c":"Brummen","lat":52.09397,"lon":6.15223},
+{"id":"appitup_6635","n":"Argos Deppenbroek","a":"IJsselstraat 50","c":"Enschede","lat":52.24001,"lon":6.89231}
 ]
