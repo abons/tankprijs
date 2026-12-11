@@ -1077,7 +1077,7 @@
 {"id":"appitup_3343","n":"TinQ","a":"Concordiaweg 22","c":"Gorinchem","lat":51.83622,"lon":4.97519},
 {"id":"appitup_3346","n":"OK","a":"Diemerpolderweg 2","c":"Diemen","lat":52.34606,"lon":4.97792},
 {"id":"appitup_3348","n":"BP Express (N210 wz)","a":"M.A. Reinaldaweg 10 (N210 wz)","c":"Lopik","lat":51.97881,"lon":4.97778},
-{"id":"appitup_3349","n":"BP Kruisoord (A7 wz)","a":"Rijksweg A7 Westzijde","c":"Noordbeemster","lat":52.58081,"lon":4.97788},
+{"id":"appitup_3349","n":"Circle K Kruisoord (A7 wz)","a":"Rijksweg A7 Westzijde","c":"Noordbeemster","lat":52.58081,"lon":4.97788},
 {"id":"appitup_3350","n":"BP Express (N210 oz)","a":"M.A. Reinaldaweg 10 (N210 oz)","c":"Lopik","lat":51.9789,"lon":4.97821},
 {"id":"appitup_3353","n":"Total Bijleveld (A12 zz)","a":"Rijksweg A12 Zuidzijde","c":"Harmelen","lat":52.07996,"lon":4.97999},
 {"id":"appitup_3355","n":"TinQ","a":"v IJsendijkstraat 395","c":"Purmerend","lat":52.51674,"lon":4.98013},
@@ -3887,5 +3887,8 @@
 {"id":"appitup_4127","n":"Total Sterrenlaan","a":"Sterrenlaan 1","c":"Veldhoven","lat":51.41891,"lon":5.39401},
 {"id":"appitup_5263","n":"Shell Hogewei (A325 oz)","a":"Rijksweg A325 Oostzijde","c":"Elst","lat":51.93311,"lon":5.87798},
 {"id":"appitup_5908","n":"Kuster Energy","a":"G K v Hogendorpstraat 7","c":"Brummen","lat":52.09397,"lon":6.15223},
-{"id":"appitup_6635","n":"Argos Deppenbroek","a":"IJsselstraat 50","c":"Enschede","lat":52.24001,"lon":6.89231}
+{"id":"appitup_6635","n":"Argos Deppenbroek","a":"IJsselstraat 50","c":"Enschede","lat":52.24001,"lon":6.89231},
+{"id":"appitup_4523","n":"Tango","a":"Albert Plesmanstraat 20","c":"Barneveld","lat":52.12468,"lon":5.56632},
+{"id":"appitup_5388","n":"BP van den Belt","a":"Rondeweg 15","c":"IJsselmuiden","lat":52.57092,"lon":5.93375},
+{"id":"appitup_6968","n":"Esso Express Laarderweg","a":"Laarderweg 136","c":"Eemnes","lat":52.25458,"lon":5.24514}
 ]
