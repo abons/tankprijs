@@ -2976,7 +2976,7 @@
 {"id":"appitup_6496","n":"Total Express Lesscher","a":"Almeloseweg 175","c":"Harbrinkhoek","lat":52.38243,"lon":6.71273},
 {"id":"appitup_6497","n":"Argos Westsingel","a":"Westsingel 15","c":"Haaksbergen","lat":52.15339,"lon":6.71443},
 {"id":"appitup_6498","n":"Esso Mennink-Veldboom","a":"Stationsstraat 37","c":"Winterswijk","lat":51.96805,"lon":6.71589},
-{"id":"appitup_6500","n":"Total Veenborg (A7 nz)","a":"Rijksweg A7 Noordzijde","c":"Scharmer","lat":53.18722,"lon":6.71637},
+{"id":"appitup_6500","n":"Fieten Olie Veenborg (A7 nz)","a":"Rijksweg A7 Noordzijde","c":"Scharmer","lat":53.18722,"lon":6.71637},
 {"id":"appitup_6501","n":"TinQ (N360 nz)","a":"Rijksweg 113 (N360 nz)","c":"Ten Post","lat":53.28771,"lon":6.71715},
 {"id":"appitup_6502","n":"De Vossenbrink","a":"Vossenbrinkweg 3","c":"Delden","lat":52.25971,"lon":6.71892},
 {"id":"appitup_6503","n":"OK","a":"Burg de Kockstraat 73","c":"Oosterhesselen","lat":52.75406,"lon":6.7191},
@@ -3890,5 +3890,7 @@
 {"id":"appitup_6635","n":"Argos Deppenbroek","a":"IJsselstraat 50","c":"Enschede","lat":52.24001,"lon":6.89231},
 {"id":"appitup_4523","n":"Tango","a":"Albert Plesmanstraat 20","c":"Barneveld","lat":52.12468,"lon":5.56632},
 {"id":"appitup_5388","n":"BP van den Belt","a":"Rondeweg 15","c":"IJsselmuiden","lat":52.57092,"lon":5.93375},
-{"id":"appitup_6968","n":"Esso Express Laarderweg","a":"Laarderweg 136","c":"Eemnes","lat":52.25458,"lon":5.24514}
+{"id":"appitup_6968","n":"Esso Express Laarderweg","a":"Laarderweg 136","c":"Eemnes","lat":52.25458,"lon":5.24514},
+{"id":"appitup_1707","n":"Tango Nwe Damlaan ZZ","a":"Nieuwe Damlaan 100","c":"Schiedam","lat":51.92455,"lon":4.37738},
+{"id":"appitup_3384","n":"Lukoil","a":"Almkerkseweg 3c","c":"Woudrichem","lat":51.80836,"lon":4.99683}
 ]
