@@ -2889,7 +2889,7 @@
 {"id":"appitup_6391","n":"Fieten Olie","a":"Iependijk 66","c":"Goor","lat":52.23117,"lon":6.59548},
 {"id":"appitup_6392","n":"Tango","a":"Stouweweg 4b","c":"Wierden","lat":52.36509,"lon":6.59595},
 {"id":"appitup_6393","n":"Tango","a":"Stelling 4","c":"Hardenberg","lat":52.57505,"lon":6.59785},
-{"id":"appitup_6394","n":"TinQ","a":"Energieweg 1-3","c":"Tynaarlo","lat":53.08541,"lon":6.59892},
+{"id":"appitup_6394","n":"SuperTank","a":"Energieweg 1-3","c":"Tynaarlo","lat":53.08541,"lon":6.59892},
 {"id":"appitup_6395","n":"Fieten Olie","a":"Bornholmstraat 56","c":"Groningen","lat":53.20602,"lon":6.59893},
 {"id":"appitup_6396","n":"AVIA Groningerweg","a":"Groningerweg 2","c":"Bedum","lat":53.2891,"lon":6.59985},
 {"id":"appitup_6397","n":"Weitzelpoort","a":"Handelsweg 1","c":"Vriezenveen","lat":52.41233,"lon":6.60024},
@@ -3142,7 +3142,7 @@
 {"id":"appitup_6695","n":"Total","a":"Atlantislaan 1","c":"Stadskanaal","lat":52.99263,"lon":6.96253},
 {"id":"appitup_6696","n":"Shell Ten Thij","a":"Gronausestraat 1000","c":"Enschede","lat":52.21566,"lon":6.96408},
 {"id":"appitup_6697","n":"OK Express","a":"Pekelwerk 42","c":"Nieuwe Pekela","lat":53.08423,"lon":6.9654},
-{"id":"appitup_6699","n":"BP Express","a":"Steenhouwer 33","c":"Stadskanaal","lat":52.98125,"lon":6.97029},
+{"id":"appitup_6699","n":"Tamoil","a":"Steenhouwer 33","c":"Stadskanaal","lat":52.98125,"lon":6.97029},
 {"id":"appitup_6700","n":"Halma","a":"Dordseweg 47","c":"Weiteveen","lat":52.67048,"lon":6.9728},
 {"id":"appitup_6701","n":"Fieten Olie Gronausestraat","a":"Gronausestraat 1317","c":"Glanerbrug","lat":52.21533,"lon":6.97488},
 {"id":"appitup_6702","n":"Fieten Olie (N371)","a":"Kerkstraat 270 (N731)","c":"Glanerbrug","lat":52.22317,"lon":6.97601},
@@ -3892,5 +3892,8 @@
 {"id":"appitup_5388","n":"BP van den Belt","a":"Rondeweg 15","c":"IJsselmuiden","lat":52.57092,"lon":5.93375},
 {"id":"appitup_6968","n":"Esso Express Laarderweg","a":"Laarderweg 136","c":"Eemnes","lat":52.25458,"lon":5.24514},
 {"id":"appitup_1707","n":"Tango Nwe Damlaan ZZ","a":"Nieuwe Damlaan 100","c":"Schiedam","lat":51.92455,"lon":4.37738},
-{"id":"appitup_3384","n":"Lukoil","a":"Almkerkseweg 3c","c":"Woudrichem","lat":51.80836,"lon":4.99683}
+{"id":"appitup_3384","n":"Lukoil","a":"Almkerkseweg 3c","c":"Woudrichem","lat":51.80836,"lon":4.99683},
+{"id":"appitup_2773","n":"Shell Hazeldonk (A16 oz)","a":"Rijksweg A16 Oostzijde","c":"Breda","lat":51.49748,"lon":4.74239},
+{"id":"appitup_2814","n":"TinQ","a":"Irenestraat 10","c":"'t Zand","lat":52.83541,"lon":4.75535},
+{"id":"appitup_3358","n":"Tango","a":"Energieweg 117a","c":"Meerkerk","lat":51.89996,"lon":4.98168}
 ]
