@@ -11,6 +11,24 @@ gebouwd en met demodata gecontroleerd; de Android-kant heeft een eigen lijst in 
 - [ ] **brandstof-zoeker.nl (N-ovate BV)**: toestemming of een export vragen voor het terugvullen
       van een jaar historie. `robots.txt` weert AI-crawlers; er zijn geen voorwaarden gepubliceerd.
 
+## Prijs klopt niet met de pomp (2026-12-20)
+
+- [ ] **Pompmeting afwachten (eigenaar)**: Tango Spijkenisse (Borgtweg 101, `appitup_7284`) toonde op
+      2026-12-18 15:42 Euro 95 = 2,009; de app had 1,789 (dagbestand 17-12), de ANWB gaf op 12-19
+      1,829. Als de eigenaar bij een pomp staat: prijs plus tijd van 2-3 stations doorgeven, dan
+      naast de ANWB leggen op hetzelfde moment.
+- [ ] De ANWB-bron is sinds 12-12 onbetrouwbaar: 1700-2400 stations per dag >0,15 verschil, Euro 95
+      en diesel lopen uiteen (Berkman diesel 2,119 > Euro 95 1,879; Tamoil Euro 98 < Euro 95), geen
+      dubbele prijzen per brandstof, geen tijdstempel per prijs. Dus geen parserfout. Opties:
+      eerlijk labelen in de app ("ANWB-melding, kan afwijken"); stations met onmogelijke
+      combinaties markeren; andere bron (Tango-eigen `/api/poi/locations` is een POST met
+      onbekende velden, niet gedocumenteerd: eerst toestemming).
+- [ ] Meetdatum/-tijd tonen in de app (`measuredAt` in het dagbestand of `meta.json`: nieuw
+      contractversienummer). GitHub-runs starten 4-17 uur na de cron (12-18: 16:28 UTC), dus de
+      "dagmeting" ligt op wisselende tijden.
+- [ ] Twee runs op één dag overschrijven elkaar (4, 8, 16 dec): laatste wint. Zie ook de zwakke
+      plekken hieronder.
+
 ## Bronnen (gecontroleerd op 2026-12-02, zie `plan.md` → Proef)
 
 - [ ] Eén keer nagaan of ANWB-id's over dagen gelijk blijven (twee dagbestanden naast elkaar leggen).
