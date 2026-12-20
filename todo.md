@@ -23,7 +23,7 @@ gebouwd en met demodata gecontroleerd; de Android-kant heeft een eigen lijst in 
       eerlijk labelen in de app ("ANWB-melding, kan afwijken"); stations met onmogelijke
       combinaties markeren; andere bron (Tango-eigen `/api/poi/locations` is een POST met
       onbekende velden, niet gedocumenteerd: eerst toestemming).
-- [ ] Meetdatum/-tijd tonen in de app (`measuredAt` in het dagbestand of `meta.json`: nieuw
+- [ ] Meetdatum/-tijd tonen in de app (`measuredAt` in het dagbestand of een apart metabestand: nieuw
       contractversienummer). GitHub-runs starten 4-17 uur na de cron (12-18: 16:28 UTC), dus de
       "dagmeting" ligt op wisselende tijden.
 - [ ] Twee runs op één dag overschrijven elkaar (4, 8, 16 dec): laatste wint. Zie ook de zwakke
