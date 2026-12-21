@@ -38,14 +38,9 @@ gebouwd en met demodata gecontroleerd; de Android-kant heeft een eigen lijst in 
       binnen 100 m.
 - [ ] Datacontract uitbreiden zodat teruggevulde punten als waarneming uit een andere bron
       herkenbaar zijn, en het gat van 24-08 t/m 28-10-2026 als gat getoond wordt.
-- [ ] Optioneel: bordertanker.nl en pompwijzer.nl in een browser nalopen (tijdstempel per prijs),
-      en een gratis sample bij xavvy aanvragen.
 
 ## Bekende zwakke plekken
 
-- [ ] Uit de review (2026-12-02): een push naar `main` terwijl de dagelijkse run loopt, kan daarna
-      een publicatie zonder de meting van die dag deployen (de historie blijft heel; de volgende
-      run herstelt het). En een tweede wachtende run vervangt een eerdere wachtende run.
 - [ ] Uit de review: het vangnet laat een antwoord met net meer dan de helft van de stations door,
       en een tweede run op dezelfde dag kan daarmee een volledige meting overschrijven. Overwegen:
       een dagbestand alleen vervangen door een voller antwoord. Twee runs op één dag kwamen al voor
@@ -59,8 +54,6 @@ gebouwd en met demodata gecontroleerd; de Android-kant heeft een eigen lijst in 
 - [ ] `places.json` komt bij het allereerste bezoek niet in de service-worker-cache.
 - [ ] Plaatsnamen met wisselende hoofdletters in de bron zouden dubbel in `places.json` komen;
       bekijken zodra er echte data is.
-- [ ] De workflow commit de dagmeting vóór de tests draaien: bij rode tests staat de data wel op
-      `main`, maar is er geen deploy. Zo bedoeld; bevestigen bij de eerste storing.
 
 ## Fase 2 — native Android
 
