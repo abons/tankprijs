@@ -3,11 +3,6 @@
 Alleen wat nog open is. De keuzes staan in `design.md`, de achtergrond in `plan.md`. De PWA is
 gebouwd en met demodata gecontroleerd; de Android-kant heeft een eigen lijst in `android/todo.md`.
 
-## Toestemming voor de bronnen (de eigenaar regelt dit zelf)
-
-- [ ] **brandstof-zoeker.nl (N-ovate BV)**: toestemming of een export vragen voor het terugvullen
-      van een jaar historie. `robots.txt` weert AI-crawlers; er zijn geen voorwaarden gepubliceerd.
-
 ## Prijs klopt niet met de pomp (2026-12-20)
 
 - [ ] **Pompmeting afwachten (eigenaar)**: Tango Spijkenisse (Borgtweg 101, `appitup_7284`) toonde op
@@ -36,7 +31,7 @@ gebouwd en met demodata gecontroleerd; de Android-kant heeft een eigen lijst in 
 - [ ] Nagaan of de dagelijkse commit van de bot voorkomt dat GitHub de geplande workflow na
       60 dagen uitschakelt.
 
-## Historie terugvullen (pas na toestemming, zie boven)
+## Historie terugvullen (alleen als de eigenaar erom vraagt; er wordt geen toestemming gevraagd)
 
 - [ ] Eenmalig script dat de stationspagina's van brandstof-zoeker.nl langzaam ophaalt,
       `window.graphSettings` inleest en stations koppelt op postcode, huisnummer en coördinaten
