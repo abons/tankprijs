@@ -5,9 +5,6 @@ gebouwd en met demodata gecontroleerd; de Android-kant heeft een eigen lijst in 
 
 ## Toestemming voor de bronnen (de eigenaar regelt dit zelf)
 
-- [ ] **ANWB**: schriftelijke toestemming vragen. Het antwoord bevat een copyright-veld dat
-      kopiëren, herpubliceren en verspreiden zonder die toestemming verbiedt. De verzamelaar draait
-      intussen op verzoek van de eigenaar.
 - [ ] **brandstof-zoeker.nl (N-ovate BV)**: toestemming of een export vragen voor het terugvullen
       van een jaar historie. `robots.txt` weert AI-crawlers; er zijn geen voorwaarden gepubliceerd.
 
@@ -26,20 +23,14 @@ gebouwd en met demodata gecontroleerd; de Android-kant heeft een eigen lijst in 
 - [ ] Meetdatum/-tijd tonen in de app (`measuredAt` in het dagbestand of een apart metabestand: nieuw
       contractversienummer). GitHub-runs starten 4-17 uur na de cron (12-18: 16:28 UTC), dus de
       "dagmeting" ligt op wisselende tijden.
-- [ ] Twee runs op één dag overschrijven elkaar (4, 8, 16 dec): laatste wint. Zie ook de zwakke
-      plekken hieronder.
 
 ## Bronnen (gecontroleerd op 2026-12-02, zie `plan.md` → Proef)
 
-- [ ] Eén keer nagaan of ANWB-id's over dagen gelijk blijven (twee dagbestanden naast elkaar leggen).
 - [ ] De ANWB liep bij twee van de drie vergeleken stations een prijswijziging achter op
       brandstof-zoeker. Na een paar weken bekijken hoe vaak de dagmeting een dag naijlt.
 
 ## Livegang
 
-- [ ] De live pagina zelf openen: de cloudsessie zag de deploy slagen (2026-12-02, met 3882
-      stations en 593 kaartvakken) maar kon `abons.github.io` niet bereiken.
-- [ ] De eerste geplande run (10:37 UTC) bekijken: komt er een tweede dagbestand en een deploy?
 - [ ] Op Android en iOS: openen, buurt kiezen, toevoegen aan het beginscherm, offline openen.
 - [ ] Opentijd meten op een echte telefoon (de 44 ms is een desktop tegen localhost).
 - [ ] Nagaan of de dagelijkse commit van de bot voorkomt dat GitHub de geplande workflow na
@@ -62,7 +53,8 @@ gebouwd en met demodata gecontroleerd; de Android-kant heeft een eigen lijst in 
       run herstelt het). En een tweede wachtende run vervangt een eerdere wachtende run.
 - [ ] Uit de review: het vangnet laat een antwoord met net meer dan de helft van de stations door,
       en een tweede run op dezelfde dag kan daarmee een volledige meting overschrijven. Overwegen:
-      een dagbestand alleen vervangen door een voller antwoord.
+      een dagbestand alleen vervangen door een voller antwoord. Twee runs op één dag kwamen al voor
+      (4, 8 en 16 dec): de laatste wint.
 - [ ] Uit de review: bij een volledige wissel van ANWB-id's verdubbelt de stationslijst op dag één
       en blokkeert het vangnet daarna elke run.
 - [ ] De testvectoren voor `tilesAround` vangen een verkeerde constante niet (met 100 in plaats
@@ -70,8 +62,6 @@ gebouwd en met demodata gecontroleerd; de Android-kant heeft een eigen lijst in 
 - [ ] Het automatisch opnieuw proberen bij het `online`-event werkte in twee testruns niet; de knop
       "Opnieuw proberen" wel. Uitzoeken op een echt toestel.
 - [ ] `places.json` komt bij het allereerste bezoek niet in de service-worker-cache.
-- [ ] Twee verschillen tussen PWA en Android (sorteren bij gelijke prijs en afstand; de plaatsnaam
-      na "Gebruik mijn locatie"): gelijktrekken en in het contract of de vectoren vastleggen.
 - [ ] Plaatsnamen met wisselende hoofdletters in de bron zouden dubbel in `places.json` komen;
       bekijken zodra er echte data is.
 - [ ] De workflow commit de dagmeting vóór de tests draaien: bij rode tests staat de data wel op
