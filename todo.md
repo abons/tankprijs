@@ -3,7 +3,7 @@
 Alleen wat nog open is. De keuzes staan in `design.md`, de achtergrond in `plan.md`. De PWA is
 gebouwd en met demodata gecontroleerd; de Android-kant heeft een eigen lijst in `android/todo.md`.
 
-## Prijs klopt niet met de pomp (2026-12-20)
+## Hier begint de volgende sessie
 
 - [ ] **Pompmeting afwachten (eigenaar)**: Tango Spijkenisse (Borgtweg 101, `appitup_7284`) toonde op
       2026-12-18 15:42 Euro 95 = 2,009; de app had 1,789 (dagbestand 17-12), de ANWB gaf op 12-19
@@ -18,6 +18,10 @@ gebouwd en met demodata gecontroleerd; de Android-kant heeft een eigen lijst in 
 - [ ] Meetdatum/-tijd tonen in de app (`measuredAt` in het dagbestand of een apart metabestand: nieuw
       contractversienummer). GitHub-runs starten 4-17 uur na de cron (12-18: 16:28 UTC), dus de
       "dagmeting" ligt op wisselende tijden.
+- [ ] Plaatsnamen met wisselende hoofdletters in de bron staan dubbel in de live `places.json`
+      (gezien 2026-12-21: "Wijk bij Duurstede" en "Wijk Bij Duurstede").
+
+## Openstaand
 
 ## Bronnen (gecontroleerd op 2026-12-02, zie `plan.md` → Proef)
 
@@ -52,8 +56,6 @@ gebouwd en met demodata gecontroleerd; de Android-kant heeft een eigen lijst in 
 - [ ] Het automatisch opnieuw proberen bij het `online`-event werkte in twee testruns niet; de knop
       "Opnieuw proberen" wel. Uitzoeken op een echt toestel.
 - [ ] `places.json` komt bij het allereerste bezoek niet in de service-worker-cache.
-- [ ] Plaatsnamen met wisselende hoofdletters in de bron zouden dubbel in `places.json` komen;
-      bekijken zodra er echte data is.
 
 ## Fase 2 — native Android
 

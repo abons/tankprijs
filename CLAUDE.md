@@ -26,7 +26,9 @@ Doc-split zoals de zusters: `README.md` (wat, hoe bouwen), dit bestand (regels),
   bevat een copyright-veld dat herpubliceren verbiedt zonder schriftelijke toestemming. De
   verzamelaar draait op zijn verzoek; breid het ophalen niet uit (vaker, meer velden, andere
   eindpunten) zonder het te vragen. Van brandstof-zoeker.nl zijn alleen drie pagina's opgehaald als
-  proef; in bulk terugvullen gebeurt pas als de eigenaar daarom vraagt.
+  proef; in bulk terugvullen gebeurt pas als de eigenaar daarom vraagt. Sinds 2026-12-21: de app is
+  voor privégebruik en de eigenaar vraagt geen toestemming (ANWB, brandstof-zoeker); de tekst in
+  `README.md` blijft staan voor het geval de app ooit wordt uitgebracht.
 - **De bronnen zijn op 2026-12-02 vanaf een GitHub-runner gecontroleerd**: de ANWB-parser en de
   CBS-parser kloppen met het echte antwoord (zie `plan.md` → Proef). Verandert een bron van vorm,
   dan wordt de verzamelaar rood in plaats van onzin te schrijven; laat dat zo.
