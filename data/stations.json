@@ -2431,7 +2431,7 @@
 {"id":"appitup_5673","n":"TinQ","a":"Hoogstraat 23","c":"Beesel","lat":51.27086,"lon":6.04815},
 {"id":"appitup_5674","n":"OK de Kreilen (N31 nz)","a":"Waldwei (N31 nz)","c":"Opeinde","lat":53.14354,"lon":6.04822},
 {"id":"appitup_5675","n":"Total Express","a":"Hovenstraat 100","c":"Landgraaf","lat":50.91552,"lon":6.04818},
-{"id":"appitup_5676","n":"Lukoil","a":"Molenweg 1b","c":"Heerde","lat":52.39969,"lon":6.0484},
+{"id":"appitup_5676","n":"Fieten Olie","a":"Molenweg 1b","c":"Heerde","lat":52.39969,"lon":6.0484},
 {"id":"appitup_5677","n":"Esso de Weel (N556)","a":"Venloseweg 16 (N556)","c":"Sevenum","lat":51.41086,"lon":6.04882},
 {"id":"appitup_5678","n":"Esso Vissers Olie","a":"Stationsstraat 90","c":"Horst","lat":51.44048,"lon":6.04882},
 {"id":"appitup_5681","n":"BP","a":"Provincialeweg 19 (N275)","c":"Maasbree","lat":51.35501,"lon":6.04976},
@@ -3895,5 +3895,6 @@
 {"id":"appitup_3384","n":"Lukoil","a":"Almkerkseweg 3c","c":"Woudrichem","lat":51.80836,"lon":4.99683},
 {"id":"appitup_2773","n":"Shell Hazeldonk (A16 oz)","a":"Rijksweg A16 Oostzijde","c":"Breda","lat":51.49748,"lon":4.74239},
 {"id":"appitup_2814","n":"TinQ","a":"Irenestraat 10","c":"'t Zand","lat":52.83541,"lon":4.75535},
-{"id":"appitup_3358","n":"Tango","a":"Energieweg 117a","c":"Meerkerk","lat":51.89996,"lon":4.98168}
+{"id":"appitup_3358","n":"Tango","a":"Energieweg 117a","c":"Meerkerk","lat":51.89996,"lon":4.98168},
+{"id":"appitup_2480","n":"Tango Beethovenlaan","a":"Beethovenlaan 74","c":"Waddinxveen","lat":52.05014,"lon":4.64193}
 ]
