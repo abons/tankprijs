@@ -20,8 +20,6 @@ gebouwd en met demodata gecontroleerd; de Android-kant heeft een eigen lijst in 
 - [ ] Meettijd tonen in de app, naast de datum (`measuredAt` in het dagbestand of een apart
       metabestand: nieuw contractversienummer). GitHub-runs starten 4-17 uur na de cron (12-18:
       16:28 UTC), dus de "dagmeting" ligt op wisselende tijden.
-- [ ] Plaatsnamen met wisselende hoofdletters in de bron staan dubbel in de live `places.json`
-      (gezien 2026-12-21: "Wijk bij Duurstede" en "Wijk Bij Duurstede").
 
 ## Livegang
 
@@ -40,14 +38,5 @@ gebouwd en met demodata gecontroleerd; de Android-kant heeft een eigen lijst in 
 
 ## Bekende zwakke plekken
 
-- [ ] Uit de review: het vangnet laat een antwoord met net meer dan de helft van de stations door,
-      en een tweede run op dezelfde dag kan daarmee een volledige meting overschrijven. Overwegen:
-      een dagbestand alleen vervangen door een voller antwoord. Twee runs op één dag kwamen al voor
-      (4, 8 en 16 dec): de laatste wint.
-- [ ] Uit de review: bij een volledige wissel van ANWB-id's verdubbelt de stationslijst op dag één
-      en blokkeert het vangnet daarna elke run.
-- [ ] De testvectoren voor `tilesAround` vangen een verkeerde constante niet (met 100 in plaats
-      van 111,195 km per graad slagen ze nog). Een vector toevoegen op een vakgrens.
 - [ ] Het automatisch opnieuw proberen bij het `online`-event werkte in twee testruns niet; de knop
       "Opnieuw proberen" wel. Uitzoeken op een echt toestel.
-- [ ] `places.json` komt bij het allereerste bezoek niet in de service-worker-cache.
