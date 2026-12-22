@@ -56,6 +56,10 @@ Komt er verdacht weinig terug, dan schrijft de verzamelaar niets en wordt de run
 prijzen geteld en niet op stations: een bron die wel stations maar geen (of onzinnige) prijzen
 geeft, zou anders een dag vol nullen committen.
 
+Ook geweigerd: een antwoord waarin meer dan de helft van de id's onbekend is (een wissel van ANWB-id's
+zou de lijst verdubbelen). Een tweede run op dezelfde dag vervangt het dagbestand alleen als hij
+minstens zoveel prijzen heeft.
+
 ## Android leest met een eigen JSON-lezer
 
 `org.json` is op de JVM-testclasspath een stub. Een kleine lezer in pure Kotlin laat de unittests

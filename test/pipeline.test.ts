@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, test } from "node:test";
@@ -89,6 +89,23 @@ test("collect → publish-data: geldige bestanden volgens contracts/data-v1.md",
 
   const places = json<Places>(join(out, "places.json"));
   assert.deepEqual(places.map((p) => p[0]), ["Amsterdam", "Groningen", "Utrecht"]);
+});
+
+test("collect: een armere tweede run van dezelfde dag laat het dagbestand staan", () => {
+  const data = join(tmp, "armer");
+  const day = join(data, "days", `${amsterdamDate(Date.now())}.json`);
+  assert.equal(run("collect.mjs", ...FIX, "--data", data, "--allow-few").status, 0);
+  const full = readFileSync(day, "utf8");
+
+  const poor = JSON.parse(readFileSync("test/fixtures/anwb-verzonnen.json", "utf8")) as { value: { prices?: unknown[] }[] };
+  poor.value.find((r) => (r.prices?.length ?? 0) > 0)!.prices = [];
+  const file = join(tmp, "armer.json");
+  writeFileSync(file, JSON.stringify(poor));
+
+  const r = run("collect.mjs", "--anwb", file, "--cbs", "test/fixtures/cbs-verzonnen.json", "--data", data, "--allow-few");
+  assert.equal(r.status, 0, r.stderr);
+  assert.match(r.stdout, /behouden/);
+  assert.equal(readFileSync(day, "utf8"), full);
 });
 
 test("publish-data: zonder data/ een geldige lege publicatie", () => {

@@ -86,11 +86,17 @@ const SAME_PLACE_KM = 15;
 export function buildPlaces(stations: readonly Station[]): Places {
   interface Cluster { name: string; lat0: number; lon0: number; lat: number; lon: number; k: number }
   const byName = new Map<string, Cluster[]>();
+  // De bron schrijft dezelfde plaats niet altijd met dezelfde hoofdletters ("Wijk Bij Duurstede"):
+  // groeperen zonder hoofdletters, tonen in de meest voorkomende schrijfwijze.
+  const key = (name: string): string => name.toLocaleLowerCase("nl");
+  const spellings = new Map<string, Map<string, number>>();
   for (const s of stations) {
     const name = s.c.trim();
     if (name === "") continue;
-    const clusters = byName.get(name) ?? [];
-    byName.set(name, clusters);
+    const seen = spellings.get(key(name)) ?? new Map<string, number>();
+    spellings.set(key(name), seen.set(name, (seen.get(name) ?? 0) + 1));
+    const clusters = byName.get(key(name)) ?? [];
+    byName.set(key(name), clusters);
     const hit = clusters.find((c) => distanceKm(c.lat0, c.lon0, s.lat, s.lon) <= SAME_PLACE_KM);
     if (hit !== undefined) {
       hit.lat += s.lat;
@@ -100,12 +106,18 @@ export function buildPlaces(stations: readonly Station[]): Places {
       clusters.push({ name, lat0: s.lat, lon0: s.lon, lat: s.lat, lon: s.lon, k: 1 });
     }
   }
-  const all = [...byName.values()].flat().map((c) => ({ name: c.name, lat: c.lat / c.k, lon: c.lon / c.k }));
+  // Bij gelijke stand wint de schrijfwijze met de minste hoofdletters.
+  const capitals = (name: string): number => name.length - name.replace(/\p{Lu}/gu, "").length;
+  const spelled = (k: string): string =>
+    [...(spellings.get(k) ?? [])].sort((x, y) => y[1] - x[1] || capitals(x[0]) - capitals(y[0]))[0]?.[0] ?? k;
+  const all = [...byName].flatMap(([k, clusters]) =>
+    clusters.map((c) => ({ name: spelled(k), lat: c.lat / c.k, lon: c.lon / c.k })),
+  );
   const r3 = (x: number): number => Math.round(x * 1000) / 1000;
   return all
     .map((c): [string, number, number] => {
       let label = c.name;
-      if ((byName.get(c.name)?.length ?? 1) > 1) {
+      if ((byName.get(key(c.name))?.length ?? 1) > 1) {
         let near: string | null = null;
         let best = Infinity;
         for (const o of all) {

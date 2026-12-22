@@ -88,5 +88,6 @@ nodig als de gebruiker een buurt kiest.
 - **Ongeldige waarden**: een prijs die negatief of geen geheel getal is, telt als `0`; een station
   of landelijke reeks waarvan de lengte niet klopt met `n`, wordt overgeslagen.
 - **Plaatsnamen** in `places.json` zijn niet uniek te maken op naam alleen: bij dubbele namen staat
-  de dichtstbijzijnde andere plaats erbij, bijvoorbeeld `Hengelo (bij Borne)`.
+  de dichtstbijzijnde andere plaats erbij, bijvoorbeeld `Hengelo (bij Borne)`. Schrijfwijzen die alleen
+  in hoofdletters verschillen, zijn één plaats.
 - Een **404 op een vak** is geen fout maar een leeg vak.

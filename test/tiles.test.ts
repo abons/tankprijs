@@ -95,6 +95,13 @@ test("buildPlaces: gemiddelde per plaats op 3 decimalen, gesorteerd, zonder naam
   assert.deepEqual(buildPlaces([]), []);
 });
 
+test("buildPlaces: alleen andere hoofdletters is dezelfde plaats, in de meest voorkomende schrijfwijze", () => {
+  const at = (id: string, c: string) => st(id, c, 51.97, 5.32);
+  const names = (...c: string[]) => buildPlaces(c.map((x, i) => at(String(i), x))).map((p) => p[0]);
+  assert.deepEqual(names("Wijk Bij Duurstede", "Wijk bij Duurstede"), ["Wijk bij Duurstede"]);
+  assert.deepEqual(names("Wijk Bij Duurstede", "Wijk Bij Duurstede", "Wijk bij Duurstede"), ["Wijk Bij Duurstede"]);
+});
+
 test("buildPlaces: dezelfde naam ver uit elkaar blijft twee plaatsen, met de buurplaats erbij", () => {
   const st = (id: string, c: string, lat: number, lon: number) => ({ id, n: id, a: "", c, lat, lon });
   const places = buildPlaces([

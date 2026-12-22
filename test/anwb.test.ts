@@ -90,6 +90,13 @@ test("parseAnwb: een prijs in centen valt helemaal weg, en dan ziet het vangnet 
   assert.notEqual(implausible(counts, 1800), null);
 });
 
+test("implausible: vooral onbekende id's bij een bestaande lijst wordt geweigerd", () => {
+  const counts: AnwbCounts = { rows: 0, stations: 4000, withPrice: 4000, prices: 0, skippedPrices: 0, foreign: 0, invalid: 0 };
+  assert.match(implausible(counts, 4000, 2001) ?? "", /onbekend id/);
+  assert.equal(implausible(counts, 4000, 2000), null);
+  assert.equal(implausible(counts, 0, 4000), null);
+});
+
 test("implausible: lege lijst vraagt een echt landelijk antwoord, daarna minstens de helft", () => {
   const c = (withPrice: number): AnwbCounts => ({ rows: 0, stations: withPrice, withPrice, prices: 0, skippedPrices: 0, foreign: 0, invalid: 0 });
   assert.match(implausible(c(MIN_FIRST_RUN - 1), 0) ?? "", /lege stationslijst/);

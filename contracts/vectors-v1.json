@@ -35,6 +35,14 @@
  ],
  "tilesAround": [
   {
+   "lat": 52.047,
+   "lon": 5.25,
+   "radiusKm": 5,
+   "keys": [
+    "260_17"
+   ]
+  },
+  {
    "lat": 52.0907,
    "lon": 5.1214,
    "radiusKm": 5,

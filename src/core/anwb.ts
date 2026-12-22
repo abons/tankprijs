@@ -127,7 +127,11 @@ export const MIN_FIRST_RUN = 1000;
  * De maat is het aantal stations *met een prijs*: een ANWB die wel stations maar geen prijzen meer
  * geeft (of prijzen in een andere eenheid) zou anders een dag vol nullen opleveren.
  */
-export function implausible(counts: AnwbCounts, knownStations: number): string | null {
+export function implausible(counts: AnwbCounts, knownStations: number, unknownStations = 0): string | null {
+  // Nieuwe id's voor bestaande stations zouden de alleen-aanvullen-lijst verdubbelen.
+  if (knownStations > 0 && unknownStations > counts.stations / 2) {
+    return `${unknownStations} van de ${counts.stations} stations hebben een onbekend id (zijn de id's gewisseld?)`;
+  }
   if (knownStations === 0 && counts.withPrice < MIN_FIRST_RUN) {
     return `maar ${counts.withPrice} stations met een prijs bij een lege stationslijst (minimaal ${MIN_FIRST_RUN})`;
   }

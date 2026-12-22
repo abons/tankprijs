@@ -77,7 +77,8 @@ console.log(
     `${counts.prices} prijzen, ${counts.skippedPrices} prijzen overgeslagen, ${counts.foreign} buitenland, ${counts.invalid} onbruikbaar`,
 );
 
-const why = implausible(counts, known.length);
+const knownIds = new Set(known.map((s) => s.id));
+const why = implausible(counts, known.length, found.filter((s) => !knownIds.has(s.id)).length);
 if (why !== null) {
   if (!opt["allow-few"]) {
     console.error(`Verdacht antwoord van de ANWB: ${why}. Niets geschreven.`);
@@ -91,11 +92,15 @@ const day = makeDayFile(stations, found);
 mkdirSync(join(dataDir, "days"), { recursive: true });
 const dayPath = join(dataDir, "days", `${today}.json`);
 const again = existsSync(dayPath);
+// Een tweede run op dezelfde dag vervangt de meting alleen als hij niet armer is: anders wist een half
+// antwoord dat net door het vangnet komt een volledige dag.
+const priceCount = (d) => Object.values(d).reduce((sum, row) => sum + row.filter((p) => p > 0).length, 0);
+const keep = again && priceCount(day) < priceCount(readJson(dayPath, {}));
 writeFileSync(stationsPath, stationsText(stations));
-writeFileSync(dayPath, objText(day));
+if (!keep) writeFileSync(dayPath, objText(day));
 console.log(
   `${stationsPath}: ${stations.length} stations (${added} nieuw, ${updated} bijgewerkt); ` +
-    `${dayPath}${again ? " overschreven" : ""}: ${Object.keys(day).join(", ") || "geen brandstoffen"}`,
+    `${dayPath}${keep ? " behouden (de eerdere meting van vandaag is voller)" : `${again ? " overschreven" : ""}: ${Object.keys(day).join(", ") || "geen brandstoffen"}`}`,
 );
 
 // ---- CBS (niet fataal) ------------------------------------------------------------------------

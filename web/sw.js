@@ -19,7 +19,11 @@ self.addEventListener("install", (e) => {
   self.skipWaiting();
   // `cache: "reload"`: Pages geeft de bestanden 10 minuten max-age, en een gewone `addAll` pakt daardoor
   // een oud `app.js` uit de HTTP-cache naast nieuwe HTML (bij e-charge gezien: tikken deden niets).
-  e.waitUntil(caches.open(VERSION).then((c) => c.addAll(SHELL.map((url) => new Request(url, { cache: "reload" })))));
+  const shell = caches.open(VERSION).then((c) => c.addAll(SHELL.map((url) => new Request(url, { cache: "reload" }))));
+  // De plaatsnamen vraagt de app bij het eerste bezoek al vóór deze worker de pagina bestuurt, dus die
+  // komen anders niet in het vangnet. Mislukt dit, dan installeert de worker gewoon.
+  const places = caches.open(DATA).then((c) => c.add(new Request("data/places.json", { cache: "no-cache" }))).catch(() => {});
+  e.waitUntil(Promise.all([shell, places]));
 });
 
 self.addEventListener("activate", (e) => {
