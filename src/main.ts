@@ -1,5 +1,5 @@
 import { CHART_W, dayLabel, priceChart, type PriceChart } from "./core/chart.js";
-import { addDays, amsterdamDate, dayDiff, dayMs } from "./core/dates.js";
+import { addDays, amsterdamDate, clockTime, dayDiff, dayMs } from "./core/dates.js";
 import { tilesAround } from "./core/geo.js";
 import { byPrice, nearby, nearestCity, parsePlaces, parseTile, searchPlaces, withDistance, type Near } from "./core/nearby.js";
 import { formatMilli } from "./core/price.js";
@@ -258,7 +258,8 @@ function renderStatus(): void {
     return;
   }
   const age = dayDiff(shown.updated, amsterdamDate(Date.now()));
-  let html = `Prijzen van ${esc(dayLabel(shown.updated))}`;
+  const time = clockTime(shown.measuredAt);
+  let html = `Prijzen van ${esc(dayLabel(shown.updated))}${time === null ? "" : `, opgehaald om ${time}`}`;
   if (net === "failed") {
     html =
       `<span class="warn">Verversen lukte niet (geen verbinding?). Je ziet de bewaarde prijzen van ${esc(dayLabel(shown.updated))}.</span> ` +
@@ -315,16 +316,17 @@ function parseMeta(v: unknown): Meta {
     throw new Error("meta.json: onbekende vorm");
   }
   if (typeof m.n !== "number" || !Number.isInteger(m.n) || m.n < 1) throw new Error("meta.json: n");
-  return { v: 1, updated: m.updated!, from: m.from!, n: m.n, nat: typeof m.nat === "object" && m.nat !== null ? m.nat : {}, demo: m.demo === true };
+  const measuredAt = typeof m.measuredAt === "string" ? m.measuredAt : undefined;
+  return { v: 1, updated: m.updated!, measuredAt, from: m.from!, n: m.n, nat: typeof m.nat === "object" && m.nat !== null ? m.nat : {}, demo: m.demo === true };
 }
 
 /** Vakken die deze sessie al zijn opgehaald, per publicatie: een andere straal kost dan geen verzoek. */
 const tileCache = new Map<string, Tile | null>();
 
-async function loadTiles(fuel: Fuel, keys: string[], updated: string): Promise<Tile[]> {
+async function loadTiles(fuel: Fuel, keys: string[], publication: string): Promise<Tile[]> {
   const tiles = await Promise.all(
     keys.map(async (key) => {
-      const id = `${updated}/${fuel}/${key}`;
+      const id = `${publication}/${fuel}/${key}`;
       const hit = tileCache.get(id);
       if (hit !== undefined) return hit;
       const raw = await getJson(`data/${fuel}/${key}.json`);
@@ -360,12 +362,12 @@ async function refresh(): Promise<void> {
     if (my !== seq) return;
     lastCheck = Date.now();
     const have = shown !== null && shown.key === key;
-    if (have && shown!.updated >= meta.updated && shown!.from === meta.from && shown!.demo === (meta.demo === true)) {
+    if (have && shown!.updated >= meta.updated && shown!.measuredAt === meta.measuredAt && shown!.from === meta.from && shown!.demo === (meta.demo === true)) {
       net = fromCache ? "failed" : "idle";
       renderStatus();
       return;
     }
-    const tiles = await loadTiles(fuel, tilesAround(place.lat, place.lon, radius), meta.updated);
+    const tiles = await loadTiles(fuel, tilesAround(place.lat, place.lon, radius), `${meta.updated} ${meta.measuredAt ?? ""}`);
     if (my !== seq) return;
     // Een vak dat nog van de vorige publicatie is (de server wisselt niet alle bestanden in één
     // tel): de set krijgt dan de oudste datum, zodat de volgende keer openen opnieuw vraagt.
@@ -385,6 +387,8 @@ async function refresh(): Promise<void> {
     shown = {
       key,
       updated,
+      // Alleen als alle vakken van deze publicatie zijn; anders klopt het tijdstip niet bij de prijzen.
+      ...(updated === meta.updated && meta.measuredAt !== undefined ? { measuredAt: meta.measuredAt } : {}),
       from: meta.from,
       n: meta.n,
       nat: Array.isArray(nat) && nat.some((v) => v > 0) ? nat : null,

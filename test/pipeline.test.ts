@@ -59,6 +59,7 @@ test("collect → publish-data: geldige bestanden volgens contracts/data-v1.md",
   const meta = json<Meta>(join(out, "meta.json"));
   assert.equal(meta.v, 1);
   assert.equal(meta.updated, today);
+  assert.match(meta.measuredAt ?? "", /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/);
   assert.equal(meta.n, 366);
   for (const [fuel, series] of Object.entries(meta.nat)) {
     assert.ok((CBS_FUELS as readonly string[]).includes(fuel), fuel);

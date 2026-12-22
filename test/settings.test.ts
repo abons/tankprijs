@@ -100,6 +100,8 @@ const SET: SavedSet = {
 
 test("parseSaved: heen en terug, ook zonder landelijke reeks en met demo", () => {
   assert.deepEqual(parseSaved(serializeSaved(SET)), SET);
+  const timed: SavedSet = { ...SET, measuredAt: "2026-12-02T15:09:33Z" };
+  assert.deepEqual(parseSaved(serializeSaved(timed)), timed);
   const anders: SavedSet = { ...SET, nat: null, demo: true, stations: [] };
   assert.deepEqual(parseSaved(serializeSaved(anders)), anders);
 });

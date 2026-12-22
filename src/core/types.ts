@@ -57,6 +57,9 @@ export type DayFile = Partial<Record<Fuel, Milli[]>>;
 /** `data/cbs.json`: datum (jjjj-mm-dd) → prijzen in de volgorde van `CBS_FUELS`. */
 export type CbsFile = Record<string, Milli[]>;
 
+/** `data/times.json`: datum (jjjj-mm-dd) → wanneer het dagbestand is opgehaald (ISO 8601, UTC). */
+export type TimesFile = Record<string, string>;
+
 // ---------------------------------------------------------------------------------------------
 // Gepubliceerd (build/data/, door de bouwstap; het contract)
 // ---------------------------------------------------------------------------------------------
@@ -67,6 +70,8 @@ export interface Meta {
   v: 1;
   /** Datum van de laatste verzameling (jjjj-mm-dd, Europe/Amsterdam) = laatste dag van het venster. */
   updated: string;
+  /** Wanneer de prijzen van `updated` zijn opgehaald (ISO 8601, UTC). Ontbreekt als dat niet bekend is. */
+  measuredAt?: string;
   /** Eerste dag van het venster (jjjj-mm-dd). */
   from: string;
   /** Aantal dagen in het venster; index 0 = `from`, index n-1 = `updated`. */

@@ -51,7 +51,7 @@ for (const f of dayNames) {
   if (window.has(date)) days[date] = readJson(join(daysDir, f), {});
 }
 
-const meta = buildMeta(updated, cbs);
+const meta = buildMeta(updated, cbs, undefined, readJson(join(opt.data, "times.json"), {})[updated]);
 const tiles = buildTiles(stations, days, updated);
 const places = buildPlaces(stations);
 write(join(opt.out, "meta.json"), meta);

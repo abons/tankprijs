@@ -97,7 +97,11 @@ const again = existsSync(dayPath);
 const priceCount = (d) => Object.values(d).reduce((sum, row) => sum + row.filter((p) => p > 0).length, 0);
 const keep = again && priceCount(day) < priceCount(readJson(dayPath, {}));
 writeFileSync(stationsPath, stationsText(stations));
-if (!keep) writeFileSync(dayPath, objText(day));
+if (!keep) {
+  writeFileSync(dayPath, objText(day));
+  const timesPath = join(dataDir, "times.json");
+  writeFileSync(timesPath, objText({ ...readJson(timesPath, {}), [today]: new Date().toISOString().replace(/\.\d+Z$/, "Z") }));
+}
 console.log(
   `${stationsPath}: ${stations.length} stations (${added} nieuw, ${updated} bijgewerkt); ` +
     `${dayPath}${keep ? " behouden (de eerdere meting van vandaag is voller)" : `${again ? " overschreven" : ""}: ${Object.keys(day).join(", ") || "geen brandstoffen"}`}`,

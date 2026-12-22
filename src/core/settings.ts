@@ -80,6 +80,8 @@ export interface SavedSet {
   key: string;
   /** Laatste dag van het venster (`meta.updated`). */
   updated: string;
+  /** `meta.measuredAt`, als de publicatie dat had. */
+  measuredAt?: string;
   from: string;
   n: number;
   /** Landelijke reeks voor deze brandstof, lengte `n`, of `null` als het CBS hem niet heeft. */
@@ -134,6 +136,7 @@ export function serializeSaved(s: SavedSet): string {
     sv: SAVED_V,
     key: s.key,
     updated: s.updated,
+    measuredAt: s.measuredAt,
     from: s.from,
     n: s.n,
     demo: s.demo,
@@ -161,5 +164,6 @@ export function parseSaved(raw: string | null): SavedSet | null {
     if (p === null) continue;
     stations.push({ id: t.id, n: str(t.n), a: str(t.a), c: str(t.c), lat: t.lat, lon: t.lon, p });
   }
-  return { key: v.key, updated: v.updated, from: v.from, n, nat, demo: v.demo === true, stations };
+  const measuredAt = str(v.measuredAt);
+  return { key: v.key, updated: v.updated, ...(measuredAt === "" ? {} : { measuredAt }), from: v.from, n, nat, demo: v.demo === true, stations };
 }

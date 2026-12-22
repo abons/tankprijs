@@ -35,6 +35,8 @@ is dan wat hij bewaard heeft.
 
 - `nat`: landelijk daggemiddelde van het CBS, lengte `n`. Alleen voor `EURO95`, `DIESEL` en
   `AUTOGAS`; een brandstof zonder reeks ontbreekt. Het CBS loopt achter, dus de laatste dagen zijn `0`.
+- `measuredAt` (optioneel): wanneer de prijzen van `updated` zijn opgehaald, ISO 8601 in UTC
+  (`2026-12-21T19:56:44Z`).
 - `demo` (optioneel, `true`): de data is verzonnen. Een lezer moet dat zichtbaar maken.
 
 ### `data/<FUEL>/<ty>_<tx>.json`

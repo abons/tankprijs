@@ -29,14 +29,14 @@ export function windowDates(updated: string, n: number = WINDOW_DAYS): string[] 
 const milli = (v: unknown): Milli => (typeof v === "number" && Number.isInteger(v) && v > 0 ? v : 0);
 
 /** `meta.json`. Een CBS-brandstof zonder één bekende dag in het venster ontbreekt in `nat`. */
-export function buildMeta(updated: string, cbs: CbsFile, n: number = WINDOW_DAYS): Meta {
+export function buildMeta(updated: string, cbs: CbsFile, n: number = WINDOW_DAYS, measuredAt?: string): Meta {
   const dates = windowDates(updated, n);
   const nat: Partial<Record<Fuel, Milli[]>> = {};
   CBS_FUELS.forEach((fuel, k) => {
     const series = dates.map((d) => milli(cbs[d]?.[k]));
     if (series.some((p) => p > 0)) nat[fuel] = series;
   });
-  return { v: 1, updated, from: dates[0] ?? updated, n, nat };
+  return { v: 1, updated, ...(measuredAt === undefined ? {} : { measuredAt }), from: dates[0] ?? updated, n, nat };
 }
 
 /**

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { addDays, amsterdamDate, dayDiff, dayMs } from "../src/core/dates.js";
+import { addDays, amsterdamDate, dayDiff, dayMs, clockTime } from "../src/core/dates.js";
 
 /** De kalenderdag in Nederland. Het dagbestand heet naar deze datum, dus een uur ernaast is een dag ernaast. */
 
@@ -45,4 +45,10 @@ test("addDays en dayDiff: jaargrens, schrikkeldag, zomertijd", () => {
   assert.equal(dayDiff("2026-03-28", "2026-03-30"), 2);
   assert.equal(dayDiff("2027-12-02", "2028-12-02"), 366);
   assert.equal(dayDiff("2026-12-02", "2025-12-02"), -365);
+});
+
+test("clockTime: Nederlandse winter- en zomertijd, en onzin is null", () => {
+  assert.equal(clockTime("2026-12-21T19:56:44Z"), "20:56");
+  assert.equal(clockTime("2026-07-01T22:05:00Z"), "00:05");
+  for (const bad of [undefined, "", "gisteren", "2026-12-21"]) assert.equal(clockTime(bad), null);
 });

@@ -22,3 +22,12 @@ export const addDays = (iso: string, k: number): string => new Date(dayMs(iso) +
 
 /** Aantal dagen van [a] naar [b] (positief als b later is). */
 export const dayDiff = (a: string, b: string): number => Math.round((dayMs(b) - dayMs(a)) / DAY_MS);
+
+const CLOCK = new Intl.DateTimeFormat("nl-NL", { timeZone: "Europe/Amsterdam", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+
+/** Een ISO-tijdstip als "uu:mm" in Nederlandse tijd, of `null` als het geen tijdstip is. */
+export function clockTime(iso: unknown): string | null {
+  if (typeof iso !== "string" || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(iso)) return null;
+  const ms = Date.parse(iso);
+  return Number.isNaN(ms) ? null : CLOCK.format(ms);
+}
