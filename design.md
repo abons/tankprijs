@@ -40,7 +40,11 @@ dichtstbijzijnde andere plaats erbij ("Hengelo (bij Borne)").
 Anders dan e-charge. Met een los `app.js` tekende Chrome in 3 van 8 metingen eerst de lege schil en
 pas een beeld later de prijzen. Ingevoegd is het één verzoek van ±33 kB en vallen first paint en de
 eerste prijs samen (gemeten: mediaan 44 ms bij een tweede bezoek op een desktop tegen localhost,
-184 ms met de processor vier keer vertraagd; niet op een telefoon gemeten).
+184 ms met de processor vier keer vertraagd).
+
+Op een telefoon (2026-12-22, moto g9 play, Firefox 162, live site, schermopname, mediaan van 5): van
+eerste beeldverandering tot prijzen 1,18 s met Firefox koud gestart, 0,13 s met Firefox al open (een
+nieuw tabblad). Vrijwel alles van het eerste is het starten van de browser.
 
 ## De bewaarde set is klein en mag verdwijnen
 

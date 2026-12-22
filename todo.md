@@ -17,16 +17,13 @@ gebouwd en met demodata gecontroleerd; de Android-kant heeft een eigen lijst in 
       eerlijk labelen in de app ("ANWB-melding, kan afwijken"); stations met onmogelijke
       combinaties markeren; andere bron (Tango-eigen `/api/poi/locations` is een POST met
       onbekende velden, niet gedocumenteerd: eerst toestemming).
-- [ ] Meettijd tonen in de app, naast de datum (`measuredAt` in het dagbestand of een apart
-      metabestand: nieuw contractversienummer). GitHub-runs starten 4-17 uur na de cron (12-18:
-      16:28 UTC), dus de "dagmeting" ligt op wisselende tijden.
 
 ## Livegang
 
-- [ ] Op Android en iOS: openen, buurt kiezen, toevoegen aan het beginscherm, offline openen.
-- [ ] Opentijd meten op een echte telefoon (de 44 ms is een desktop tegen localhost).
+- [ ] Op iOS: openen, buurt kiezen, toevoegen aan het beginscherm, offline openen. (Android gedaan in
+      Firefox op de testmobiel, 2026-12-22; Chrome is niet getest.)
 - [ ] Nagaan of de dagelijkse commit van de bot voorkomt dat GitHub de geplande workflow na
-      60 dagen uitschakelt.
+      60 dagen uitschakelt. De documentatie zegt niet wat als activiteit telt (nagelezen 2026-12-22).
 
 ## Historie terugvullen (alleen als de eigenaar erom vraagt; er wordt geen toestemming gevraagd)
 
@@ -35,8 +32,3 @@ gebouwd en met demodata gecontroleerd; de Android-kant heeft een eigen lijst in 
       binnen 100 m.
 - [ ] Datacontract uitbreiden zodat teruggevulde punten als waarneming uit een andere bron
       herkenbaar zijn.
-
-## Bekende zwakke plekken
-
-- [ ] Het automatisch opnieuw proberen bij het `online`-event werkte in twee testruns niet; de knop
-      "Opnieuw proberen" wel. Uitzoeken op een echt toestel.
