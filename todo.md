@@ -9,24 +9,19 @@ gebouwd en met demodata gecontroleerd; de Android-kant heeft een eigen lijst in 
       2026-12-18 15:42 Euro 95 = 2,009; de app had 1,789 (dagbestand 17-12), de ANWB gaf op 12-19
       1,829. Als de eigenaar bij een pomp staat: prijs plus tijd van 2-3 stations doorgeven, dan
       naast de ANWB leggen op hetzelfde moment.
+      Brandstof-zoeker er meteen naast: de ANWB liep op 12-02 bij 2 van 3 stations een wijziging
+      achter (`plan.md` → Proef); hoe vaak de dagmeting een dag naijlt is nog niet bekeken.
 - [ ] De ANWB-bron is sinds 12-12 onbetrouwbaar: 1700-2400 stations per dag >0,15 verschil, Euro 95
       en diesel lopen uiteen (Berkman diesel 2,119 > Euro 95 1,879; Tamoil Euro 98 < Euro 95), geen
       dubbele prijzen per brandstof, geen tijdstempel per prijs. Dus geen parserfout. Opties:
       eerlijk labelen in de app ("ANWB-melding, kan afwijken"); stations met onmogelijke
       combinaties markeren; andere bron (Tango-eigen `/api/poi/locations` is een POST met
       onbekende velden, niet gedocumenteerd: eerst toestemming).
-- [ ] Meetdatum/-tijd tonen in de app (`measuredAt` in het dagbestand of een apart metabestand: nieuw
-      contractversienummer). GitHub-runs starten 4-17 uur na de cron (12-18: 16:28 UTC), dus de
-      "dagmeting" ligt op wisselende tijden.
+- [ ] Meettijd tonen in de app, naast de datum (`measuredAt` in het dagbestand of een apart
+      metabestand: nieuw contractversienummer). GitHub-runs starten 4-17 uur na de cron (12-18:
+      16:28 UTC), dus de "dagmeting" ligt op wisselende tijden.
 - [ ] Plaatsnamen met wisselende hoofdletters in de bron staan dubbel in de live `places.json`
       (gezien 2026-12-21: "Wijk bij Duurstede" en "Wijk Bij Duurstede").
-
-## Openstaand
-
-## Bronnen (gecontroleerd op 2026-12-02, zie `plan.md` → Proef)
-
-- [ ] De ANWB liep bij twee van de drie vergeleken stations een prijswijziging achter op
-      brandstof-zoeker. Na een paar weken bekijken hoe vaak de dagmeting een dag naijlt.
 
 ## Livegang
 
@@ -41,7 +36,7 @@ gebouwd en met demodata gecontroleerd; de Android-kant heeft een eigen lijst in 
       `window.graphSettings` inleest en stations koppelt op postcode, huisnummer en coördinaten
       binnen 100 m.
 - [ ] Datacontract uitbreiden zodat teruggevulde punten als waarneming uit een andere bron
-      herkenbaar zijn, en het gat van 24-08 t/m 28-10-2026 als gat getoond wordt.
+      herkenbaar zijn.
 
 ## Bekende zwakke plekken
 
@@ -56,7 +51,3 @@ gebouwd en met demodata gecontroleerd; de Android-kant heeft een eigen lijst in 
 - [ ] Het automatisch opnieuw proberen bij het `online`-event werkte in twee testruns niet; de knop
       "Opnieuw proberen" wel. Uitzoeken op een echt toestel.
 - [ ] `places.json` komt bij het allereerste bezoek niet in de service-worker-cache.
-
-## Fase 2 — native Android
-
-- [ ] Zie `android/todo.md`. Eerste punt daar: er is nog nooit een `gradlew` gedraaid.
