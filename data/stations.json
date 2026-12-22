@@ -3430,7 +3430,7 @@
 {"id":"appitup_7249","n":"Postma","a":"Súderein 44","c":"Tytsjerk","lat":53.19906,"lon":5.92599},
 {"id":"appitup_7250","n":"Postma","a":"Meander 36","c":"Surhuisterveen","lat":53.18096,"lon":6.18438},
 {"id":"appitup_7251","n":"TanQyou","a":"Tolwei 21","c":"De Westereen","lat":53.24381,"lon":6.03819},
-{"id":"appitup_7252","n":"BP Express","a":"Marconistraat 2","c":"Buitenpost","lat":53.25711,"lon":6.14257},
+{"id":"appitup_7252","n":"Fieten Olie","a":"Marconistraat 2","c":"Buitenpost","lat":53.25711,"lon":6.14257},
 {"id":"appitup_7253","n":"Fieten Olie","a":"Brongersmaweg 2","c":"Kollumerpomp","lat":53.30182,"lon":6.19611},
 {"id":"appitup_7254","n":"TanQyou","a":"Simmerwei 3","c":"Westergeest","lat":53.28284,"lon":6.08979},
 {"id":"appitup_7255","n":"OK","a":"Noarder Stasjonsstrjitte 40","c":"De Westereen","lat":53.251,"lon":6.037},
@@ -3896,5 +3896,6 @@
 {"id":"appitup_2773","n":"Shell Hazeldonk (A16 oz)","a":"Rijksweg A16 Oostzijde","c":"Breda","lat":51.49748,"lon":4.74239},
 {"id":"appitup_2814","n":"TinQ","a":"Irenestraat 10","c":"'t Zand","lat":52.83541,"lon":4.75535},
 {"id":"appitup_3358","n":"Tango","a":"Energieweg 117a","c":"Meerkerk","lat":51.89996,"lon":4.98168},
-{"id":"appitup_2480","n":"Tango Beethovenlaan","a":"Beethovenlaan 74","c":"Waddinxveen","lat":52.05014,"lon":4.64193}
+{"id":"appitup_2480","n":"Tango Beethovenlaan","a":"Beethovenlaan 74","c":"Waddinxveen","lat":52.05014,"lon":4.64193},
+{"id":"appitup_5454","n":"Shell","a":"Flevoweg 2","c":"Vollenhove","lat":52.68267,"lon":5.9586}
 ]
