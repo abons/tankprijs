@@ -11,6 +11,8 @@ gebouwd en met demodata gecontroleerd; de Android-kant heeft een eigen lijst in 
       naast de ANWB leggen op hetzelfde moment.
       Brandstof-zoeker er meteen naast: de ANWB liep op 12-02 bij 2 van 3 stations een wijziging
       achter (`plan.md` → Proef); hoe vaak de dagmeting een dag naijlt is nog niet bekeken.
+- [ ] Op een toestel kijken of de statusregel "opgehaald om HH:MM" verschijnt (`measuredAt` staat
+      sinds de run van 2026-12-22 live; de regel zelf is nog niet op een scherm gezien).
 - [ ] De ANWB-bron is sinds 12-12 onbetrouwbaar: 1700-2400 stations per dag >0,15 verschil, Euro 95
       en diesel lopen uiteen (Berkman diesel 2,119 > Euro 95 1,879; Tamoil Euro 98 < Euro 95), geen
       dubbele prijzen per brandstof, geen tijdstempel per prijs. Dus geen parserfout. Opties:

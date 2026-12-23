@@ -44,6 +44,9 @@ SDK op 2026-12-02; zie `README.md` → *Wat is geverifieerd*.
 - [ ] Draaien van het scherm terwijl de instellingen open zijn: dialoog verdwijnt, keuzes zijn al
       bewaard; geen lek of crash.
 
+- [ ] Tweede (handmatige) verzameling op dezelfde dag: `Sync.refresh` leest `measuredAt` niet en houdt
+      de eerste prijzen; de PWA haalt ze opnieuw op (`core/Sync.kt`, `contracts/data-v1.md`).
+
 ## 2. Widget (ongetest)
 
 - [ ] Plaatsen (2×1). Klipt de derde regel op een 1-cel-hoge widget? Anders `minHeight` of
