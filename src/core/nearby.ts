@@ -1,7 +1,7 @@
 import { dayDiff } from "./dates.js";
 import { distanceKm } from "./geo.js";
 import { currentPrice } from "./price.js";
-import type { Milli, Places, Tile, TileStation } from "./types.js";
+import type { Meta, Milli, Places, Tile, TileStation } from "./types.js";
 
 /**
  * Van opgehaalde kaartvakken naar de lijst op het scherm, en van een getypte naam naar een plaats.
@@ -138,5 +138,11 @@ export function parseTile(v: unknown): Tile | null {
     const text = (x: unknown): string => (typeof x === "string" ? x : "");
     s.push({ id: r.id, n: text(r.n), a: text(r.a), c: text(r.c), lat: r.lat, lon: r.lon, p: r.p as Milli[] });
   }
-  return { v: 1, from: t.from, n: t.n, s };
+  return { v: 1, from: t.from, n: t.n, ...(typeof t.measuredAt === "string" ? { measuredAt: t.measuredAt } : {}), s };
 }
+
+/**
+ * Of een vak van een andere meting van dezelfde dag is dan [meta] (bewaarde kopie, achterlopende CDN):
+ * de einddatum is dan gelijk, alleen `measuredAt` verschilt.
+ */
+export const otherMeasurement = (tile: Tile, meta: Meta): boolean => tile.measuredAt !== meta.measuredAt;

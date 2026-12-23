@@ -61,6 +61,7 @@ test("collect → publish-data: geldige bestanden volgens contracts/data-v1.md",
   assert.equal(meta.updated, today);
   assert.match(meta.measuredAt ?? "", /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/);
   assert.equal(meta.n, 366);
+  assert.equal(json<{ measuredAt?: string }>(join(out, "EURO95", readdirSync(join(out, "EURO95"))[0]!)).measuredAt, meta.measuredAt);
   for (const [fuel, series] of Object.entries(meta.nat)) {
     assert.ok((CBS_FUELS as readonly string[]).includes(fuel), fuel);
     assert.equal(series.length, meta.n);

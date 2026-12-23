@@ -51,6 +51,7 @@ export function buildTiles(
   days: Readonly<Record<string, DayFile | undefined>>,
   updated: string,
   n: number = WINDOW_DAYS,
+  measuredAt?: string,
 ): Map<string, Tile> {
   const dates = windowDates(updated, n);
   const from = dates[0] ?? updated;
@@ -63,7 +64,7 @@ export function buildTiles(
       if (!p.some((x) => x > 0)) return;
       const key = `${fuel}/${tileKey(s.lat, s.lon)}`;
       let tile = tiles.get(key);
-      if (tile === undefined) tiles.set(key, (tile = { v: 1, from, n, s: [] }));
+      if (tile === undefined) tiles.set(key, (tile = { v: 1, from, n, ...(measuredAt === undefined ? {} : { measuredAt }), s: [] }));
       tile.s.push({ id: s.id, n: s.n, a: s.a, c: s.c, lat: s.lat, lon: s.lon, p });
     });
   }

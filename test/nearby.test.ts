@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { alignSeries, fold, nearby, nearestCity, parsePlaces, parseTile, searchPlaces } from "../src/core/nearby.js";
+import { alignSeries, fold, nearby, nearestCity, otherMeasurement, parsePlaces, parseTile, searchPlaces } from "../src/core/nearby.js";
 import type { Places, Tile, TileStation } from "../src/core/types.js";
 
 const FROM = "2026-11-23";
@@ -108,4 +108,13 @@ test("parsePlaces en parseTile: wat de vorm niet heeft, valt weg", () => {
   const t = parseTile({ v: 1, from: FROM, n: N, s: [st("a", 1, [1]), { id: "zonder positie", p: [] }, null, { ...st("b", 1, [1]), n: 5 }] });
   assert.deepEqual(t?.s.map((s) => s.id), ["a", "b"]);
   assert.equal(t?.s[1]!.n, "", "een naam die geen tekst is wordt leeg, niet een getal");
+});
+
+test("otherMeasurement: een vak van een eerdere meting van dezelfde dag, ook na parseTile", () => {
+  const meta = { v: 1 as const, updated: "2026-12-22", from: FROM, n: N, nat: {}, measuredAt: "2026-12-22T15:00:00Z" };
+  const tile = (measuredAt?: string): Tile => parseTile({ v: 1, from: FROM, n: N, measuredAt, s: [] })!;
+  assert.equal(otherMeasurement(tile("2026-12-22T15:00:00Z"), meta), false);
+  assert.equal(otherMeasurement(tile("2026-12-22T11:00:00Z"), meta), true);
+  assert.equal(otherMeasurement(tile(), meta), true);
+  assert.equal(otherMeasurement(tile(), { ...meta, measuredAt: undefined }), false);
 });

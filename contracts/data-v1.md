@@ -21,7 +21,7 @@ lezer breekt, krijgt een nieuw versienummer (`v`) en een nieuw pad.
 ### `data/meta.json`
 
 Het eerste en kleinste verzoek. Een lezer haalt de vakken alleen opnieuw op als `updated` nieuwer
-is dan wat hij bewaard heeft.
+is dan wat hij bewaard heeft (of, als hij wil, bij een latere `measuredAt`).
 
 ```json
 {
@@ -36,7 +36,8 @@ is dan wat hij bewaard heeft.
 - `nat`: landelijk daggemiddelde van het CBS, lengte `n`. Alleen voor `EURO95`, `DIESEL` en
   `AUTOGAS`; een brandstof zonder reeks ontbreekt. Het CBS loopt achter, dus de laatste dagen zijn `0`.
 - `measuredAt` (optioneel): wanneer de prijzen van `updated` zijn opgehaald, ISO 8601 in UTC
-  (`2026-12-21T19:56:44Z`).
+  (`2026-12-21T19:56:44Z`). Elk vak van dezelfde publicatie draagt dezelfde waarde; verschilt die, dan
+  is het vak van een andere meting van die dag.
 - `demo` (optioneel, `true`): de data is verzonnen. Een lezer moet dat zichtbaar maken.
 
 ### `data/<FUEL>/<ty>_<tx>.json`
@@ -83,7 +84,8 @@ nodig als de gebruiker een buurt kiest.
   meer dan 7 dagen zonder prijs liggen. Een losse meting blijft zichtbaar als punt.
 - **Periodes**: 1M = 30, 3M = 90, 1J = 365 dagen, eindigend op de laatste dag van het venster.
 - **Wanneer opnieuw ophalen**: als `updated` nieuwer is dan wat bewaard is, of als buurt, straal of
-  brandstof veranderd zijn. Ga nooit terug in de tijd: een oudere `meta.json` (uit een cache)
+  brandstof veranderd zijn. Een tweede verzameling op dezelfde dag (handmatige start) verandert alleen
+  `measuredAt`; de PWA haalt dan opnieuw op, de Android-app nog niet. Ga nooit terug in de tijd: een oudere `meta.json` (uit een cache)
   vervangt geen nieuwere bewaarde stand.
 - **Lijn uit op datum, niet op index**: Pages bewaart bestanden tot 10 minuten, dus een nieuwe
   `meta.json` kan naast een vak van de vorige publicatie staan. Gebruik `from` van het vak zelf.

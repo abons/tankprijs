@@ -1,7 +1,7 @@
 import { CHART_W, dayLabel, priceChart, type PriceChart } from "./core/chart.js";
 import { addDays, amsterdamDate, clockTime, dayDiff, dayMs } from "./core/dates.js";
 import { tilesAround } from "./core/geo.js";
-import { byPrice, nearby, nearestCity, parsePlaces, parseTile, searchPlaces, withDistance, type Near } from "./core/nearby.js";
+import { byPrice, nearby, nearestCity, otherMeasurement, parsePlaces, parseTile, searchPlaces, withDistance, type Near } from "./core/nearby.js";
 import { formatMilli } from "./core/price.js";
 import {
   PERIODS,
@@ -323,7 +323,8 @@ function parseMeta(v: unknown): Meta {
 /** Vakken die deze sessie al zijn opgehaald, per publicatie: een andere straal kost dan geen verzoek. */
 const tileCache = new Map<string, Tile | null>();
 
-async function loadTiles(fuel: Fuel, keys: string[], publication: string): Promise<Tile[]> {
+async function loadTiles(fuel: Fuel, keys: string[], meta: Meta): Promise<Tile[]> {
+  const publication = `${meta.updated} ${meta.measuredAt ?? ""}`;
   const tiles = await Promise.all(
     keys.map(async (key) => {
       const id = `${publication}/${fuel}/${key}`;
@@ -333,7 +334,7 @@ async function loadTiles(fuel: Fuel, keys: string[], publication: string): Promi
       const tile = raw === null ? null : parseTile(raw);
       if (raw !== null && tile === null) throw new Error(`vak ${key}: onbekende vorm`);
       // Een kopie uit het vangnet kan van een oudere publicatie zijn: niet onthouden, straks opnieuw vragen.
-      if (!fromCache) tileCache.set(id, tile);
+      if (!fromCache && (tile === null || !otherMeasurement(tile, meta))) tileCache.set(id, tile);
       return tile;
     }),
   );
@@ -367,7 +368,7 @@ async function refresh(): Promise<void> {
       renderStatus();
       return;
     }
-    const tiles = await loadTiles(fuel, tilesAround(place.lat, place.lon, radius), `${meta.updated} ${meta.measuredAt ?? ""}`);
+    const tiles = await loadTiles(fuel, tilesAround(place.lat, place.lon, radius), meta);
     if (my !== seq) return;
     // Een vak dat nog van de vorige publicatie is (de server wisselt niet alle bestanden in één
     // tel): de set krijgt dan de oudste datum, zodat de volgende keer openen opnieuw vraagt.
@@ -387,8 +388,9 @@ async function refresh(): Promise<void> {
     shown = {
       key,
       updated,
-      // Alleen als alle vakken van deze publicatie zijn; anders klopt het tijdstip niet bij de prijzen.
-      ...(updated === meta.updated && meta.measuredAt !== undefined ? { measuredAt: meta.measuredAt } : {}),
+      // Alleen als alle vakken van deze meting zijn; anders klopt het tijdstip niet bij de prijzen, en zonder
+      // tijdstip vraagt de volgende verversing ze opnieuw.
+      ...(updated === meta.updated && meta.measuredAt !== undefined && !tiles.some((t) => otherMeasurement(t, meta)) ? { measuredAt: meta.measuredAt } : {}),
       from: meta.from,
       n: meta.n,
       nat: Array.isArray(nat) && nat.some((v) => v > 0) ? nat : null,

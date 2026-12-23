@@ -26,7 +26,9 @@ Besloten door de eigenaar. De cron staat op 10:37 UTC (11:37 in de winter, 12:37
 een minuut die niet druk is bij GitHub.
 
 GitHub start de run vaak uren later. Daarom bewaart de verzamelaar het tijdstip in `data/times.json`
-en toont de app "opgehaald om". Het is het moment van ophalen, niet van de prijs aan de pomp.
+en toont de app "opgehaald om". Het is het moment van ophalen, niet van de prijs aan de pomp. Elk vak draagt hetzelfde tijdstip als
+`meta.json`: bij een tweede run op dezelfde dag is de einddatum van een oud vak gelijk, en zonder dit
+zouden oude prijzen de nieuwe tijd krijgen.
 
 ## Buurt: één keer kiezen, daarna bewaard
 

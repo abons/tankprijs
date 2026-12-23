@@ -99,6 +99,8 @@ export interface Tile {
   v: 1;
   from: string;
   n: number;
+  /** Als `meta.measuredAt`: van welke meting de prijzen in dit vak zijn. */
+  measuredAt?: string;
   s: TileStation[];
 }
 
