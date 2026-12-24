@@ -2976,7 +2976,7 @@
 {"id":"appitup_6496","n":"Total Express Lesscher","a":"Almeloseweg 175","c":"Harbrinkhoek","lat":52.38243,"lon":6.71273},
 {"id":"appitup_6497","n":"Argos Westsingel","a":"Westsingel 15","c":"Haaksbergen","lat":52.15339,"lon":6.71443},
 {"id":"appitup_6498","n":"Esso Mennink-Veldboom","a":"Stationsstraat 37","c":"Winterswijk","lat":51.96805,"lon":6.71589},
-{"id":"appitup_6500","n":"Fieten Olie Veenborg (A7 nz)","a":"Rijksweg A7 Noordzijde","c":"Scharmer","lat":53.18722,"lon":6.71637},
+{"id":"appitup_6500","n":"Total Energies Veenborg (A7 nz)","a":"Rijksweg A7 Noordzijde","c":"Scharmer","lat":53.18722,"lon":6.71637},
 {"id":"appitup_6501","n":"TinQ (N360 nz)","a":"Rijksweg 113 (N360 nz)","c":"Ten Post","lat":53.28771,"lon":6.71715},
 {"id":"appitup_6502","n":"De Vossenbrink","a":"Vossenbrinkweg 3","c":"Delden","lat":52.25971,"lon":6.71892},
 {"id":"appitup_6503","n":"OK","a":"Burg de Kockstraat 73","c":"Oosterhesselen","lat":52.75406,"lon":6.7191},
@@ -3124,7 +3124,7 @@
 {"id":"appitup_6675","n":"AVIA de Elsmors (N733)","a":"Enschedesestraat 150 (N733)","c":"Oldenzaal","lat":52.29075,"lon":6.92964},
 {"id":"appitup_6676","n":"Argos","a":"Enschedesestraat 48-50","c":"Oldenzaal","lat":52.3006,"lon":6.93113},
 {"id":"appitup_6677","n":"Shell Meedenertol (A7 zz)","a":"Rijksweg A7 Zuidzijde","c":"Scheemda","lat":53.18072,"lon":6.93176},
-{"id":"appitup_6678","n":"BP Roode Til (A7 nz)","a":"Rijksweg A7 Noordzijde","c":"Scheemda","lat":53.18204,"lon":6.93308},
+{"id":"appitup_6678","n":"Fieten Olie Roode Til (A7 nz)","a":"Rijksweg A7 Noordzijde","c":"Scheemda","lat":53.18204,"lon":6.93308},
 {"id":"appitup_6679","n":"Tango","a":"Oliemolenstraat 4","c":"Oldenzaal","lat":52.31893,"lon":6.93488},
 {"id":"appitup_6680","n":"AVIA XPress Zeesluizen","a":"Zeesluizen 4","c":"Farmsum","lat":53.32192,"lon":6.93576},
 {"id":"appitup_6681","n":"Argos Het Weeld","a":"Het Weeld 218","c":"Emmen","lat":52.79217,"lon":6.94029},
@@ -3897,5 +3897,7 @@
 {"id":"appitup_2814","n":"TinQ","a":"Irenestraat 10","c":"'t Zand","lat":52.83541,"lon":4.75535},
 {"id":"appitup_3358","n":"Tango","a":"Energieweg 117a","c":"Meerkerk","lat":51.89996,"lon":4.98168},
 {"id":"appitup_2480","n":"Tango Beethovenlaan","a":"Beethovenlaan 74","c":"Waddinxveen","lat":52.05014,"lon":4.64193},
-{"id":"appitup_5454","n":"Shell","a":"Flevoweg 2","c":"Vollenhove","lat":52.68267,"lon":5.9586}
+{"id":"appitup_5454","n":"Shell","a":"Flevoweg 2","c":"Vollenhove","lat":52.68267,"lon":5.9586},
+{"id":"appitup_2979","n":"TinQ (A12 zz)","a":"Verlengde Tuurluur 2","c":"Waarder","lat":52.06483,"lon":4.82346},
+{"id":"appitup_5425","n":"Total Express Terhoevenderweg (N581)","a":"Terhoevenderweg 200 (N581)","c":"Heerlen","lat":50.92033,"lon":5.94573}
 ]
