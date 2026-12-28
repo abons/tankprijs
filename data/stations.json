@@ -3899,5 +3899,6 @@
 {"id":"appitup_2480","n":"Tango Beethovenlaan","a":"Beethovenlaan 74","c":"Waddinxveen","lat":52.05014,"lon":4.64193},
 {"id":"appitup_5454","n":"Shell","a":"Flevoweg 2","c":"Vollenhove","lat":52.68267,"lon":5.9586},
 {"id":"appitup_2979","n":"TinQ (A12 zz)","a":"Verlengde Tuurluur 2","c":"Waarder","lat":52.06483,"lon":4.82346},
-{"id":"appitup_5425","n":"Total Express Terhoevenderweg (N581)","a":"Terhoevenderweg 200 (N581)","c":"Heerlen","lat":50.92033,"lon":5.94573}
+{"id":"appitup_5425","n":"Total Express Terhoevenderweg (N581)","a":"Terhoevenderweg 200 (N581)","c":"Heerlen","lat":50.92033,"lon":5.94573},
+{"id":"appitup_2361","n":"Shell Dokweg","a":"Dokweg 11","c":"IJmuiden","lat":52.45825,"lon":4.5979}
 ]
